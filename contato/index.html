@@ -1,324 +1,104 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Jardim Sonoro</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.1/css/bootstrap.min.css">
-<link href="https://fonts.googleapis.com/css?family=Josefin+Sans&display=swap" rel="stylesheet">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
-<script type='text/javascript' src="https://netdna.bootstrapcdn.com/bootstrap/3.0.1/js/bootstrap.min.js"></script>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#06070c">
+<title>Contato e suporte · Jardim Sonoro</title>
+<meta name="description" content="Fale com a Jardim Sonoro: suporte dos aplicativos, dúvidas, parcerias. Contact and support.">
+<link rel="canonical" href="https://jardimsonoro.com/contato/">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#06070c;--panel:#0d111d;--line:#1c2234;--text:#e8e5dc;--dim:#9aa0b5;--cyan:#8fd3ff;--amber:#ffb347;--violet:#b29cff;
+  --lilac:#d9d1ff;--mint:#c6ead6;--peach:#ffd6c2;--ink:#161615;--gutter:clamp(20px,5vw,72px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sky);color:var(--text);font:400 clamp(17px,.3vw + 16px,19px)/1.65 'Ubuntu',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff6 50%,transparent),radial-gradient(1px 1px at 78% 8%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 44% 62%,#8fd3ff55 50%,transparent),radial-gradient(1px 1px at 90% 70%,#fff4 50%,transparent),radial-gradient(1.5px 1.5px at 24% 88%,#ffb34755 50%,transparent);
+  background-size:520px 520px,610px 610px,730px 730px,480px 480px,570px 570px}
+a{color:var(--text);text-decoration:underline;text-decoration-color:#9aa0b580;text-underline-offset:4px;transition:color .2s}
+a:hover{color:var(--cyan);text-decoration-color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+mark{background:var(--lilac);color:var(--ink);padding:0 .14em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.m2{background:var(--mint)} mark.m3{background:var(--peach)}
+.top{display:flex;gap:.6em;align-items:center;padding:22px var(--gutter)}
+.brand{font-weight:700;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.brand-sub{font-size:.8rem;font-weight:500;text-decoration:none;background:var(--lilac);color:var(--ink);padding:.18em .55em;border-radius:.35em}
+main{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 80px;position:relative}
+.orrery{position:absolute;right:-12%;top:-30px;width:min(70vw,520px);aspect-ratio:1;opacity:.8;pointer-events:none;z-index:0}
+.orb{fill:none;stroke:#8d93a8;stroke-opacity:.35;stroke-width:1.2}
+.ring{animation:turn var(--d) linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+.hero{position:relative;z-index:1;padding:clamp(40px,9vh,110px) 0 0;max-width:760px}
+.eyebrow{margin:0 0 1.2em;font-size:.78rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+h1{margin:0;font-weight:300;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.02em}
+h1 b{font-weight:700;letter-spacing:-.035em}
+.lead{margin:1.2em 0 0;font-size:clamp(20px,1.6vw + 14px,28px);line-height:1.35;max-width:24em}
+.lead small{display:block;margin-top:.6em;font-size:.62em;color:var(--dim);line-height:1.5}
+.ways{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:clamp(40px,8vh,80px) 0 0}
+.way{display:flex;flex-direction:column;gap:.2em;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:#0d111dcc;text-decoration:none;min-height:120px;transition:border-color .2s,transform .3s cubic-bezier(.22,1,.36,1)}
+.way:hover{border-color:var(--c);transform:translateY(-3px)}
+.way .k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c);font-weight:500}
+.way .v{font-size:1.25rem;font-weight:500;color:var(--text);overflow-wrap:anywhere}
+.way .d{font-size:.92rem;color:var(--dim);line-height:1.45}
+.chapter{position:relative;z-index:1;margin-top:clamp(56px,10vh,110px);max-width:640px}
+.label{margin:0 0 1.4em;font-size:.78rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:14px}
+.label::after{content:"";width:48px;height:1px;background:var(--line)}
+form{display:grid;gap:18px}
+label{display:grid;gap:.4em;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+input,textarea{font:inherit;font-size:1.05rem;letter-spacing:0;text-transform:none;color:var(--text);background:var(--panel);border:1px solid #2a3350;border-radius:14px;padding:.8em 1em;min-height:48px;width:100%}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:2px;border-color:var(--cyan)}
+button{justify-self:start;font:inherit;font-weight:500;min-height:52px;padding:.6em 1.8em;border:0;border-radius:16px;background:var(--lilac);color:var(--ink);cursor:pointer;transition:background .2s}
+button:hover{background:var(--mint)}
+.apps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.apps li{padding:14px 18px;border-left:2px solid var(--line);color:#cfd2dd}
+.apps a{font-weight:500}
+.foot{padding:30px var(--gutter) 50px;color:var(--dim);font-size:.9rem;max-width:1180px;margin:0 auto}
+.foot a{color:var(--dim)}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="/">Jardim Sonoro</a><a class="brand-sub" href="/contato/">Contato</a></header>
+<main>
+  <svg class="orrery" viewBox="-300 -300 600 600" aria-hidden="true">
+    <circle class="orb" r="120"/><circle class="orb" r="190"/><circle class="orb" r="260"/>
+    <g class="ring" style="--d:42s"><circle cx="120" r="6" fill="#8fd3ff"/></g>
+    <g class="ring" style="--d:66s"><circle cx="-190" r="8" fill="#ffb347"/></g>
+    <g class="ring" style="--d:78s"><circle cy="260" r="5" fill="#b29cff"/></g>
+    <circle r="9" fill="#e8e5dc"/>
+  </svg>
 
-<style media="screen" type="text/css">
-    
-    body{
-    background-color: white;
-        position: fixed; 
-  top: -50%; 
-  left: -50%; 
-  width: 200%; 
-  height: 200%;
-  
-    }
-    .mySlides img {
-        position: absolute; 
-  top: 0; 
-  left: 0; 
-  right: 0; 
-  bottom: 0; 
-  margin: auto; 
-  min-width: 50%;
-  min-height: 50%;
-  opacity: 1;
-}
-h2 {
-      color: green;
-      font-family: 'Josefin Sans', sans-serif;
-    }
-    
-    p {
-    font-size: 16px;
-      font-family: 'Josefin Sans', sans-serif;
-    }
+  <section class="hero">
+    <p class="eyebrow">Contato · Support</p>
+    <h1>Fale com o <b>jardim.</b></h1>
+    <p class="lead">Dúvidas sobre um <mark>aplicativo</mark>, um problema para resolver ou uma ideia <mark class="m2">para tocar juntos</mark>. Respondemos pessoalmente.
+      <small>Questions, bug reports or ideas about our apps? Write to us in English or Portuguese.</small></p>
+  </section>
 
-h3 {
-      color: white;
-      font-family: 'Josefin Sans', sans-serif;
-    }
-    
-h1 {
-    color: linear-gradient(48deg, #1e9d7c, #1e6f9d);
--webkit-animation: AnimationName 20s ease infinite;
--moz-animation: AnimationName 20s ease infinite;
-animation: AnimationName 20s ease infinite;
-}
+  <nav class="ways" aria-label="Formas de contato">
+    <a class="way" style="--c:var(--cyan)" href="mailto:oi@jardimsonoro.com"><span class="k">E-mail</span><span class="v">oi@jardimsonoro.com</span><span class="d">Suporte, imprensa e parcerias.</span></a>
+    <a class="way" style="--c:var(--amber)" href="https://www.instagram.com/jardimsonoro.rio" rel="noopener"><span class="k">Instagram</span><span class="v">@jardimsonoro.rio</span><span class="d">Novidades, bastidores e sons do jardim.</span></a>
+  </nav>
 
+  <section class="chapter" aria-labelledby="f">
+    <h2 class="label" id="f">Mensagem</h2>
+    <form action="https://formspree.io/frederico@jardimsonoro.com" method="POST">
+      <label>Nome<input name="name" type="text" autocomplete="name" required></label>
+      <label>E-mail<input name="_replyto" type="email" autocomplete="email" inputmode="email" required></label>
+      <label>Mensagem<textarea name="message" required></textarea></label>
+      <input type="hidden" name="_next" value="https://jardimsonoro.com/obrigado.html">
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
 
-
-    .footer {
-   position:fixed;
-   left:0px;
-   top:0px;
-   width:100%;
-   height:100%;
-   min-height:490px;
-   text-align: center;
-   background-color: rgba(0,0,0,.1);
-   
-}
-
-.box img {
-    width:100%;
-    min-width:200px;
-    opacity: 0.7;
-}
-
-.box {
-   position:relative;
-   
-margin: auto;
-top:30%;
-   width:60%;
-   min-width:250px;
-    
-    max-height:400px;
-  
-   
-}
-
-
-
-.animate-fast {
-    -webkit-animation: fadeIn 0.5s ease-in;
-    animation: fadeIn 0.5s ease-in;
-}
-
-.animate-one {
-    -webkit-animation: fadeIn 1s ease-in;
-    animation: fadeIn 1s ease-in;
-}
-
-
-.animate-two {
-    -webkit-animation: fadeIn 2s ease-in;
-    animation: fadeIn 4s ease-in;
-}
-
-.animate-four {
-    -webkit-animation: fadeIn 4s ease-in;
-    animation: fadeIn 8s ease-in;
-}
-
-.animate-out {
-    -webkit-transition: opacity 1s;
-    transition: opacity 1s;
-    opacity: 0;
-}
-
-
-@-webkit-keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.animate-two {
-    -webkit-animation: fadeIn 3s ease-in;
-    animation: fadeIn 3s ease-in;
-}
-
-
-</style>
-
-
-</head>
-<body class="animate-one">
-<div class="layer animate-one">
-
-<div class="animate-one">
- <div class="mySlides">
-  <img src="img/01.jpg">
- </div>
-
- <div class="mySlides">
-  <img src="img/02.jpg">
- </div>
-
-  <div class="mySlides">
-  <img src="img/03.jpg">
-  </div>
-
-      <div class="mySlides">
-        <img src="img/04.jpg">
-      </div>
-
-      <div class="mySlides">
-            <img src="img/05.jpg">
-          </div>
-
-          <div class="mySlides">
-                <img src="img/06.jpg">
-              </div>
-
-              <div class="mySlides">
-                    <img src="img/07.jpg">
-                  </div>
-
-                  <div class="mySlides">
-                        <img src="img/08.jpg">
-                      </div>
-
-                      <div class="mySlides">
-                            <img src="img/09.jpg">
-                          </div>
-
-                          <div class="mySlides">
-                                <img src="img/10.jpg">
-                              </div>
-
-                              <div class="mySlides">
-                                    <img src="img/11.jpg">
-                                  </div>
-
-                                  <div class="mySlides">
-                                        <img src="img/12.jpg">
-                                      </div>
-
-                                      <div class="mySlides">
-                                            <img src="img/13.jpg">
-                                          </div>
-                                          <div class="mySlides">
-                                                <img src="img/14.jpg">
-                                              </div>
-                                              <div class="mySlides">
-                                                    <img src="img/15.jpg">
-                                                  </div>
-                                                  <div class="mySlides">
-                                                        <img src="img/16.jpg">
-                                                      </div>
-                                                      <div class="mySlides">
-                                                            <img src="img/17.jpg">
-                                                          </div>
-                                                          <div class="mySlides">
-                                                                <img src="img/18.jpg">
-                                                              </div>
-                                                              <div class="mySlides">
-                                                                    <img src="img/19.jpg">
-                                                                  </div>
-                                                                  <div class="mySlides">
-                                                                        <img src="img/20.jpg">
-                                                                      </div>
-
-
-
-
-                                                                  
-
- <div style="text-align:center">
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span> 
-   <span class="dot"></span>
-   <span class="dot"></span>
- </div>
- 
-</div>
-
- <div class="footer">
-    <div class="box">
-    <div class="animate-two">
-        <a href="#email" data-toggle="modal"><img src="jardimsonoro.png" alt="Jardim Sonoro"></a>
-       </div>
-</div>      
-    </div>
-    
-</div>
-
-
-
-<div id="email" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">X</button>
-          <h2 id="myModalLabel">Formulário de Contato</h2>
-        </div>
-        <div class="modal-body">
-          <form class="form-horizontal col-sm-12" action="https://formspree.io/frederico@jardimsonoro.com" method="POST">
-            <div class="form-group">
-              <input class="form-control required" placeholder="Nome" data-placement="top" data-trigger="manual" data-content="Nome completo" type="text" name="name">
-            </div>
-            
-            <div class="form-group">
-              <input class="form-control email" placeholder="Email" data-placement="top" data-trigger="manual" data-content="email" type="email" name="_replyto">
-            </div>
-            
-            <div class="form-group">
-              <textarea class="form-control" placeholder="Menssagem" data-placement="top" data-trigger="manual" style="height: 120px;" name="message"></textarea>
-            </div>
-  
-            <input type="hidden" name="_next" value="https://jardimsonoro.com/obrigado.html" />
-            
-            <div class="form-group">
-              <input type="submit" value="Enviar"class="btn btn-success btn-lg pull-left"></input>
-              <p class="help-block pull-left text-danger hide" id="form-error">&nbsp; Erro</p>
-              <button class="btn btn-lg pull-right" data-dismiss="modal" aria-hidden="true">Cancelar</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-
-    
-</body>
-
-
-<script>
-var slideIndex = 0;
-showSlides();
-
-function showSlides() {
-  var i;
-  var slides = document.getElementsByClassName("mySlides");
-  var dots = document.getElementsByClassName("dot");
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
-  }
-  slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}    
-  for (i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
-  slides[slideIndex-1].style.display = "block";  
-  dots[slideIndex-1].className += " active";
-  setTimeout(showSlides, 150); // Change image every 2 seconds
-}
-</script>
-
-<script>
-window.addEventListener("beforeunload", function () {
-  document.body.classList.add("animate-out");
-});
-</script>
-</html> 
+  <section class="chapter" aria-labelledby="a">
+    <h2 class="label" id="a">Suporte dos aplicativos</h2>
+    <ul class="apps">
+      <li><a href="/harmonices/">Harmonices Looper</a> · Mac e iPad. <a href="/harmonices/privacy/">Política de privacidade</a>.</li>
+      <li><a href="/audio/">Todos os plug-ins</a> · Audio Unit, VST3 e CLAP.</li>
+    </ul>
+    <p style="color:var(--dim);font-size:.95rem;margin-top:1.6em">Ao relatar um problema, conte o aparelho e a versão do sistema, o programa que usou (por exemplo GarageBand, Logic ou AUM) e o que esperava ouvir. Não coletamos nenhum dado dos aplicativos: só sabemos o que você nos contar.</p>
+  </section>
+</main>
+<footer class="foot">Jardim Sonoro Produções Ltda · Rio de Janeiro · <a href="/">início</a></footer>
+</body></html>
