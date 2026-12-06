@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EEE1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1D1B" media="(prefers-color-scheme: dark)">
+<title>Download for Linux · Tonsetzer</title>
+<meta name="description" content="Tonsetzer for Linux, free: a Flatpak or a tarball, for x86_64 and Arm.">
+<link rel="canonical" href="https://jardimsonoro.com/tonsetzer/download/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261206a">
+</head>
+<body>
+<header class="top">
+  <a class="house" href="/">Jardim Sonoro</a>
+  <nav aria-label="Pages"><a href="../">Tonsetzer</a><a href="../download/">Download</a><a href="../privacy/">Privacy</a><a href="../licence/">Licence</a><a href="/contato/">Support</a></nav>
+</header>
+<main class="page"><div class="wrap">
+<h1>Tonsetzer for Linux</h1>
+<p>Version 0.2.0. Free to use, at home or at work, under the <a href="../licence/">licence</a>. PipeWire or ALSA, Wayland or X11, CLAP plug-ins, MIDI keyboards.</p>
+
+<h2>Flatpak</h2>
+<p>The easiest way: it runs on any distribution with Flatpak, and brings what it needs.</p>
+<ul>
+  <li><a href="Tonsetzer-0.2.0-x86_64.flatpak"><b>Tonsetzer-0.2.0-x86_64.flatpak</b></a> · most PCs (10 MB)</li>
+  <li><a href="Tonsetzer-0.2.0-aarch64.flatpak"><b>Tonsetzer-0.2.0-aarch64.flatpak</b></a> · Arm (9 MB)</li>
+</ul>
+<pre><code>flatpak install --user Tonsetzer-0.2.0-x86_64.flatpak
+flatpak run com.jardimsonoro.Tonsetzer</code></pre>
+<p>It needs the Freedesktop 24.08 runtime; Flatpak offers to fetch it from Flathub if it is missing.</p>
+
+<h2>Tarball</h2>
+<p>The program and its launcher, nothing else. Unpack it and run <code>./install.sh</code>: it puts Tonsetzer in <code>~/.local</code> (or, as root, in <code>/usr/local</code>), with its icon and its file type.</p>
+<ul>
+  <li><a href="Tonsetzer-0.2.0-linux-x86_64.tar.gz"><b>Tonsetzer-0.2.0-linux-x86_64.tar.gz</b></a> (14 MB)</li>
+  <li><a href="Tonsetzer-0.2.0-linux-aarch64.tar.gz"><b>Tonsetzer-0.2.0-linux-aarch64.tar.gz</b></a> (13 MB)</li>
+</ul>
+<pre><code>tar xzf Tonsetzer-0.2.0-linux-x86_64.tar.gz
+cd Tonsetzer-0.2.0-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
+<p>It needs a graphics driver with Vulkan or OpenGL, and glibc 2.39 or newer (Ubuntu 24.04, Fedora 40, Debian 13 and later).</p>
+
+<h2>Checksums</h2>
+<p>SHA-256, also in <a href="SHA256SUMS">SHA256SUMS</a>:</p>
+<pre><code>81f0fdd3bbbc78bd0fda3077713adcdc908267f49f68df8ed4e4083c605abaee  Tonsetzer-0.2.0-linux-x86_64.tar.gz
+099307a823576ee0be3d4124ddd6a5703c224e24669eb65d13248571f7a12c19  Tonsetzer-0.2.0-linux-aarch64.tar.gz
+90fb6ff7b36b5a09e3fe93ae47965cf5b3d2c78cfb4feb8c7e8e9e7a490603af  Tonsetzer-0.2.0-x86_64.flatpak
+14f84bbed1211124873569bcbb8f1c4eec4c9ee21a1176e7152fbb74502ff177  Tonsetzer-0.2.0-aarch64.flatpak</code></pre>
+
+<p class="stamp">Mac, iPad and iPhone: on the App Store. Questions: <a href="/contato/">support</a>.</p>
+</div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="fin" aria-hidden="true"><span class="bar thin"></span><span class="bar thick"></span></p>
+    <p class="small">Jardim Sonoro Produções Ltda · Rio de Janeiro, Brazil</p>
+    <nav class="links" aria-label="More"><a href="../">Tonsetzer</a><a href="/audio/">All plug-ins</a><a href="/contato/">Support</a></nav>
+  </div>
+</footer>
+</body>
+</html>
