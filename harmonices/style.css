@@ -136,3 +136,5 @@ h1 .w2{display:block;font-weight:700;margin-top:.04em;letter-spacing:-.035em}
   :root{--dim:#c5c9d8;--line:#4a5370}
   .orb{stroke-opacity:.7}
 }
+/* rehearsal marks, in the sky's manner: a letter in an orbit (Tonsetzer boxes its letters) */
+.label .mk{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--dim);border-radius:50%;font-size:.8rem;letter-spacing:0;color:var(--text);font-weight:500}
