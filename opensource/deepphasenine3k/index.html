@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepPhaseNine3K — 24-notch phaser after Audio Ease Deep Phase Nine</title>
+<meta name="description" content="Up to 24 notches per channel, from Audio Ease&#x27;s Deep Phase Nine. DeepPhaseNine3K is Audio Ease&#x27;s Deep Phase Nine, rebuilt from the original binary: up to…">
+<link rel="canonical" href="https://jardimsonoro.com/opensource/deepphasenine3k/">
+<meta property="og:title" content="DeepPhaseNine3K — 24-notch phaser after Audio Ease Deep Phase Nine">
+<meta property="og:description" content="Up to 24 notches per channel, from Audio Ease&#x27;s Deep Phase Nine. DeepPhaseNine3K is Audio Ease&#x27;s Deep Phase Nine, rebuilt from the original binary: up to…">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://jardimsonoro.com/opensource/deepphasenine3k/">
+<meta property="og:image" content="https://jardimsonoro.com/opensource/shots/deepphasenine3k-1600.webp">
+<meta property="og:site_name" content="Jardim Sonoro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/opensource/style.css?v=20261114c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DeepPhaseNine3K", "url": "https://jardimsonoro.com/opensource/deepphasenine3k/", "description": "Up to 24 notches per channel, from Audio Ease's Deep Phase Nine. DeepPhaseNine3K is Audio Ease's Deep Phase Nine, rebuilt from the original binary: up to…", "image": "https://jardimsonoro.com/opensource/shots/deepphasenine3k-1600.webp", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "24-notch phaser", "operatingSystem": "macOS, Windows, Linux", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Jardim Sonoro", "url": "https://jardimsonoro.com/"}, "publisher": {"@type": "Organization", "name": "Jardim Sonoro", "url": "https://jardimsonoro.com/"}, "sameAs": ["https://github.com/nagualcode/nautilus3000"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Jardim Sonoro", "item": "https://jardimsonoro.com/"}, {"@type": "ListItem", "position": 2, "name": "Open Source", "item": "https://jardimsonoro.com/opensource/"}, {"@type": "ListItem", "position": 3, "name": "DeepPhaseNine3K", "item": "https://jardimsonoro.com/opensource/deepphasenine3k/"}]}</script>
+</head>
+<body class="has-open">
+
+<header class="header">
+  <nav class="nav"><p class="logo"><a href="/">Jardim Sonoro</a><a href="/opensource/"><span class="badge">Open Source</span></a></p></nav>
+</header>
+
+<main>
+  <section class="about" id="about">
+    <h4>About</h4>
+    <p class="lead">An <mark class="hl hl-1">Electroacoustic Garden</mark> for <mark class="hl hl-2">synthesis</mark> and <mark class="hl hl-3">transformation</mark> of sound. <span class="quiet">Open source.</span></p>
+  </section>
+
+  <nav class="filters" aria-label="Filter plug-ins by kind"><button class="chip on" type="button" data-cat="all" aria-pressed="true">All <span>11</span></button><button class="chip" type="button" data-cat="synth" aria-pressed="false">Synthesizers <span>1</span></button><button class="chip" type="button" data-cat="fx" aria-pressed="false">Effects <span>7</span></button><button class="chip" type="button" data-cat="master" aria-pressed="false">Mastering <span>3</span></button></nav>
+
+  <div class="grid" id="plugins" data-title="Jardim Sonoro: Open Source — audio plug-ins" data-desc="Open-source audio plug-ins for macOS, Windows and Linux: a Juno-106, Tom Erbe&#x27;s SoundHack, the granular th0nk, Audio Ease classics rebuilt bit for bit from their binaries, and mastering tools. Written in Rust.">
+    <article class="plug" id="youth106" data-repo="youth106" data-cat="synth">
+      <a class="card" href="/opensource/youth106/" aria-expanded="false" aria-controls="d-youth106">
+        <span class="thumb"><img src="/opensource/shots/youth106-800.webp" alt="Youth106 interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Synthesizers</span></span>
+        <h2 class="cname">Youth106</h2>
+        <span class="short">The Juno-106: one oscillator, one filter and that chorus.</span>
+      </a>
+    </article>
+    <article class="plug" id="soundhack3000" data-repo="soundhack3000" data-cat="fx">
+      <a class="card" href="/opensource/soundhack3000/" aria-expanded="false" aria-controls="d-soundhack3000">
+        <span class="thumb"><img src="/opensource/shots/soundhack3000-800.webp" alt="SoundHack3000 interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Effects</span></span>
+        <h2 class="cname">SoundHack3000</h2>
+        <span class="short">Tom Erbe&#x27;s SoundHack: seven spectral machines behind one selector.</span>
+      </a>
+    </article>
+    <article class="plug" id="th0nk3000" data-repo="th0nk3000" data-cat="fx">
+      <a class="card" href="/opensource/th0nk3000/" aria-expanded="false" aria-controls="d-th0nk3000">
+        <span class="thumb"><img src="/opensource/shots/th0nk3000-800.webp" alt="th0nk3000 interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Effects</span></span>
+        <h2 class="cname">th0nk3000</h2>
+        <span class="short">The cult Mac OS 9 granular app, reverse-engineered and back.</span>
+      </a>
+    </article>
+    <article class="plug" id="riverrun3k" data-repo="nautilus3000" data-cat="fx" data-asset="riverrun">
+      <a class="card" href="/opensource/riverrun3k/" aria-expanded="false" aria-controls="d-riverrun3k">
+        <span class="thumb"><img src="/opensource/shots/riverrun3k-800.webp" alt="RiverRun3K interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Effects</span></span>
+        <h2 class="cname">RiverRun3K</h2>
+        <span class="short">Audio Ease&#x27;s granular river, rebuilt bit for bit from the binary.</span>
+      </a>
+    </article>
+    <article class="plug open" id="deepphasenine3k" data-repo="nautilus3000" data-cat="fx" data-asset="deepphasenine">
+      <a class="card" href="/opensource/deepphasenine3k/" aria-expanded="true" aria-controls="d-deepphasenine3k">
+        <span class="thumb"><img src="/opensource/shots/deepphasenine3k-800.webp" alt="DeepPhaseNine3K interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Effects</span></span>
+        <h2 class="cname">DeepPhaseNine3K</h2>
+        <span class="short">Up to 24 notches per channel, from Audio Ease&#x27;s Deep Phase Nine.</span>
+      </a>
+      <div class="detail" id="d-deepphasenine3k">
+        <a class="close" href="/opensource/" aria-label="Close DeepPhaseNine3K and return to all plug-ins">&times;</a>
+        <h4>Effects</h4>
+        <h1 class="name">DeepPhaseNine3K</h1>
+        <p class="headline">Up to 24 notches per channel, from Audio Ease&#x27;s Deep Phase Nine.</p>
+        <div class="cols">
+          <div class="text"><p>DeepPhaseNine3K is Audio Ease&#x27;s Deep Phase Nine, rebuilt from the original binary: up to 24 notches per channel, a beat-synced LFO with one-shot sweeps, and the original look-ahead limiter.</p><p>Its output matches the original bit for bit.</p></div>
+          <div class="aside">
+            <p class="tagline"><span class="loopCol">“Eight times more phaser than anyone asked for.”</span></p>
+            <ul class="specs">
+              <li>_ Audio Ease Deep Phase Nine, 2000</li>
+              <li>_ 24-notch phaser</li>
+              <li>_ Up to 24 notches per channel · beat sync</li><li>_ Bit-identical to the original: 39 of 39 tests</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="ui"><img src="/opensource/shots/deepphasenine3k-800.webp" srcset="/opensource/shots/deepphasenine3k-800.webp 800w, /opensource/shots/deepphasenine3k-1600.webp 1600w" sizes="(max-width:900px) 100vw, 70vw" alt="DeepPhaseNine3K interface" loading="lazy"></figure>
+        <div class="get">
+          <div class="get-head">
+            <span class="get-label">Download</span>
+          </div>
+          <div class="dls">
+            <a class="dl" data-os="mac" href="https://github.com/nagualcode/nautilus3000/releases/latest">macOS</a>
+            <a class="dl" data-os="linux" href="https://github.com/nagualcode/nautilus3000/releases/latest">Linux</a>
+            <a class="dl" data-os="win" href="https://github.com/nagualcode/nautilus3000/releases/latest">Windows</a>
+            <a class="dl" href="https://github.com/nagualcode/nautilus3000">Source code</a>
+          </div>
+          <p class="ver" data-ver>Latest release on GitHub</p>
+        </div>
+      </div>
+    </article>
+    <article class="plug" id="roger3k" data-repo="rocketscience3000" data-cat="fx" data-asset="roger">
+      <a class="card" href="/opensource/roger3k/" aria-expanded="false" aria-controls="d-roger3k">
+        <span class="thumb"><img src="/opensource/shots/roger3k-800.webp" alt="Roger3K interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Effects</span></span>
+        <h2 class="cname">Roger3K</h2>
+        <span class="short">A vowel filter with three voices that babbles in tempo.</span>
+      </a>
+    </article>
+    <article class="plug" id="follo3k" data-repo="rocketscience3000" data-cat="fx" data-asset="follo">
+      <a class="card" href="/opensource/follo3k/" aria-expanded="false" aria-controls="d-follo3k">
+        <span class="thumb"><img src="/opensource/shots/follo3k-800.webp" alt="Follo3K interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Effects</span></span>
+        <h2 class="cname">Follo3K</h2>
+        <span class="short">A resonant band that follows how hard you play.</span>
+      </a>
+    </article>
+    <article class="plug" id="orbit3k" data-repo="rocketscience3000" data-cat="fx" data-asset="orbit">
+      <a class="card" href="/opensource/orbit3k/" aria-expanded="false" aria-controls="d-orbit3k">
+        <span class="thumb"><img src="/opensource/shots/orbit3k-800.webp" alt="Orbit3K interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Effects</span></span>
+        <h2 class="cname">Orbit3K</h2>
+        <span class="short">A sound flying around a virtual room, with real Doppler.</span>
+      </a>
+    </article>
+    <article class="plug" id="magnitude" data-repo="magnitude" data-cat="master">
+      <a class="card" href="/opensource/magnitude/" aria-expanded="false" aria-controls="d-magnitude">
+        <span class="thumb"><img src="/opensource/shots/magnitude-800.webp" alt="Magnitude interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Mastering</span></span>
+        <h2 class="cname">Magnitude</h2>
+        <span class="short">Upward mastering compressor: lifts the quiet, leaves the peaks.</span>
+      </a>
+    </article>
+    <article class="plug" id="sunbliss" data-repo="sunbliss" data-cat="master">
+      <a class="card" href="/opensource/sunbliss/" aria-expanded="false" aria-controls="d-sunbliss">
+        <span class="thumb"><img src="/opensource/shots/sunbliss-800.webp" alt="Sunbliss interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Mastering</span></span>
+        <h2 class="cname">Sunbliss</h2>
+        <span class="short">Converter-style mastering clipper and soft saturation.</span>
+      </a>
+    </article>
+    <article class="plug" id="periscope3k" data-repo="nautilus3000" data-cat="master" data-asset="periscope">
+      <a class="card" href="/opensource/periscope3k/" aria-expanded="false" aria-controls="d-periscope3k">
+        <span class="thumb"><img src="/opensource/shots/periscope3k-800.webp" alt="Periscope3K interface" loading="lazy" decoding="async"></span>
+        <span class="meta"><span class="kind">Mastering</span></span>
+        <h2 class="cname">Periscope3K</h2>
+        <span class="short">32 zoomable linear-phase bands, with the spectrum behind the faders.</span>
+      </a>
+    </article>
+  </div>
+
+  <section id="footer" class="bottom">
+    <div class="social-icons">
+      <a href="https://www.instagram.com/jardimsonoro.rio" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#aaa" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 2 .2 2.4.4.5.2.9.4 1.3.8s.6.8.8 1.3c.2.4.3 1.2.4 2.4.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 2-.4 2.4-.2.5-.4.9-.8 1.3s-.8.6-1.3.8c-.4.2-1.2.3-2.4.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-2-.2-2.4-.4a3.7 3.7 0 01-2.1-2.1c-.2-.4-.3-1.2-.4-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-2 .4-2.4A3.7 3.7 0 014.8 2.3c.4-.2 1.2-.3 2.4-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .1-1.6.2-2 .3a2 2 0 00-1.1 1.1c-.1.4-.2 1-.3 2-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1 .2 1.6.3 2a2 2 0 001.1 1.1c.4.1 1 .2 2 .3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.1 1.6-.2 2-.3a2 2 0 001.1-1.1c.1-.4.2-1 .3-2 .1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1-.2-1.6-.3-2a2 2 0 00-1.1-1.1c-.4-.1-1-.2-2-.3-1.2-.1-1.6-.1-4.7-.1zM12 6.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zm0 1.8a3.7 3.7 0 100 7.4 3.7 3.7 0 000-7.4zm5.4-1.9a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"/></svg></a>
+      <a href="https://x.com/jardimsonoro" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#aaa" viewBox="0 0 24 24"><path d="M22.25 2l-7.56 8.87L23.5 22h-5.25l-5.83-6.88L6.5 22H.5l8.14-9.55L.5 2h5.25l5.25 6.18L17.5 2z"/></svg></a>
+    </div>
+    <p>© 2026 <a href="https://jardimsonoro.com">Jardim Sonoro</a> · Rio de Janeiro, Brasil.</p>
+    <p class="fine">Open source, provided as-is. See each repository for its license. Product names are trademarks of their owners, used only to describe what each project models. No affiliation.</p>
+  </section>
+</main>
+
+
+<div class="fixedBg" id="fixedBg" aria-hidden="true"><div class="container"></div></div>
+
+<script src="/opensource/app.js?v=20261114" defer></script>
+</body>
+</html>
