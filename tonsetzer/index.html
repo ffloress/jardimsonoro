@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/bravura-tonsetzer.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261206a">
+<link rel="stylesheet" href="style.css?v=20261207a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tonsetzer Musikkomponist DAW","url":"https://jardimsonoro.com/tonsetzer/","image":"https://jardimsonoro.com/tonsetzer/img/score.webp","applicationCategory":"MultimediaApplication","applicationSubCategory":"Digital audio workstation","operatingSystem":"macOS, iPadOS, iOS, Linux","publisher":{"@type":"Organization","name":"Jardim Sonoro","url":"https://jardimsonoro.com/"}}</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <header class="top">
   <a class="house" href="/">Jardim Sonoro</a>
   <nav aria-label="Sections">
-    <a href="#a">Score</a><a href="#c">Ton</a><a href="#d">Klang</a><a href="#e">Sätze</a><a href="#f">Mixer</a><a href="#h">Get it</a>
+    <a href="#a">Staff</a><a href="#b">Sätze</a><a href="#c">Klang</a><a href="#d">Effects</a><a href="#f">Get it</a>
   </nav>
   <button class="sound" id="sound" type="button" aria-pressed="false" title="Sound">
     <span class="sound-dot" aria-hidden="true"></span><span class="sound-word">Sound off</span>
@@ -58,29 +58,19 @@
   </div>
 </section>
 
-<!-- A · systems -->
+<!-- A · the staff -->
 <section class="sec" id="a" aria-labelledby="a-h">
   <div class="wrap">
     <header class="head"><span class="mark" aria-hidden="true">A</span>
-      <h2 id="a-h">Music in lines</h2></header>
-    <p class="prose">Many music programs show a song as one long row that you scroll sideways. Tonsetzer breaks the song into lines, as sheet music does. When a line is full, the song continues on the next line below. You read it from top to bottom, like a page.</p>
+      <h2 id="a-h">The Staff</h2></header>
+    <p class="prose">Tonsetzer breaks a song into lines, as sheet music does, and you read it from top to bottom. Write notes with a click, or press <b>REC</b> and play: they appear on the staff as you play.</p>
     <figure class="demo paper-demo">
       <div class="bar-row">
         <button class="chip play" type="button" data-play="systems" aria-label="Play">▶</button>
         <label class="slide"><span>BARS PER LINE</span><input id="bpl" type="range" min="2" max="8" value="4"><output id="bpl-out">4</output></label>
       </div>
       <div class="systems" id="systems" role="img" aria-label="Eight bars of a melody, broken into systems"></div>
-      <figcaption>Move the slider to change how many bars fit on one line. Press ▶ to hear the melody.</figcaption>
     </figure>
-  </div>
-</section>
-
-<!-- B · write or play -->
-<section class="sec" id="b" aria-labelledby="b-h">
-  <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">B</span>
-      <h2 id="b-h">Writing and recording notes</h2></header>
-    <p class="prose">There are two ways to put notes on the staff. The first is to write them: choose a note length and click the staff. A pale note shows where it will go before you click. The second is to play them: press <b>REC</b>, wait for one bar of counting, then play. The notes appear on the staff as you play. The eraser removes the notes you drag it over.</p>
     <figure class="demo paper-demo">
       <div class="bar-row writebar">
         <div class="values" role="radiogroup" aria-label="Note value">
@@ -98,41 +88,37 @@
       </div>
       <div class="writer" id="writer"></div>
       <div class="minikeys" id="minikeys" aria-label="Keys to play while recording"></div>
-      <figcaption>You can also play with the keys <kbd>A</kbd> to <kbd>K</kbd> on your computer keyboard. In Tonsetzer, red is used only while recording.</figcaption>
+      <figcaption>Choose a note length and click the staff, or press REC and play with the keys <kbd>A</kbd> to <kbd>K</kbd>.</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- C · TON -->
+<!-- B · Sätze -->
+<section class="sec" id="b" aria-labelledby="b-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">B</span>
+      <h2 id="b-h"><i>Sätze</i>: parts of a song</h2></header>
+    <p class="prose">A <i>Satz</i> is one part of a song, such as the verse or the chorus. Link it wherever it repeats: change it once, and every copy changes.</p>
+    <figure class="demo paper-demo">
+      <div class="bar-row">
+        <button class="chip play" type="button" data-play="song" aria-label="Play the song">▶</button>
+        <span class="chip static on">SONG</span>
+      </div>
+      <div class="song" id="song"></div>
+      <div class="satz-edit"><span class="satz-label">HOOK</span><div id="hook-edit"></div></div>
+      <figcaption>Click a note in HOOK to raise it. Every copy of HOOK in the song follows.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- C · KLANG -->
 <section class="sec" id="c" aria-labelledby="c-h">
   <div class="wrap">
     <header class="head"><span class="mark" aria-hidden="true">C</span>
-      <h2 id="c-h"><i>Ton</i>: the on-screen keyboard</h2></header>
-    <p class="prose">Ton is a keyboard on the screen, for playing with the mouse or with your fingers. Touching a key near its top plays the note louder; near its bottom, softer. The box at the left shows the name of the chord you are playing.</p>
-    <p class="prose">Ton can change the notes before they are recorded. <b class="c-blue">SCALE</b> moves every note into the chosen scale. <b class="c-orange">CHORDS</b> turns one key into a whole chord. <b class="c-green">ARP</b> plays the notes of a chord one after another; <b>SWING</b> makes that rhythm uneven, as in many dance styles. What you hear is what gets recorded.</p>
-    <figure class="demo ton-demo">
-      <div class="ton-row">
-        <div class="chordbox" id="chordbox" aria-live="polite"><input id="chord-in" type="text" spellcheck="false" autocomplete="off" placeholder="CHORD" aria-label="Chord: type one to see it on the keys"></div>
-        <button class="chip" type="button" id="ton-mode">OFF</button>
-        <button class="chip opt" type="button" id="ton-opt" disabled aria-label="Stage option">SCALE · STYLE</button>
-        <button class="chip" type="button" id="ton-arp" aria-pressed="false">ARP</button>
-        <button class="chip" type="button" id="ton-swing" disabled>SWING 50%</button>
-      </div>
-      <div class="ton" id="ton" aria-label="Two octaves of keys"></div>
-      <figcaption>Hold a few keys and read the chord name in the box. You can also type a chord name, such as <kbd>Dm7</kbd> or <kbd>Bb/D</kbd>, to see its notes on the keys.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- D · KLANG -->
-<section class="sec" id="d" aria-labelledby="d-h">
-  <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">D</span>
-      <h2 id="d-h"><i>Klang</i>: the instruments</h2></header>
-    <p class="prose">Tonsetzer comes with its own instruments: orchestra, pianos, guitars, synthesizers and drums. Each instrument has a card with a few controls and a drawing. When you move a control, the drawing changes with it. Below are two cards to try.</p>
+      <h2 id="c-h"><i>Klang</i>: the instruments</h2></header>
+    <p class="prose">Tonsetzer comes with a variety of symphonic instruments, pianos, guitars, Kraft drums and big-sounding synthesizers, designed for exploring sound and matching your creativity.</p>
     <div class="cards">
-      <figure class="card" id="card-violin">
-        <div class="card-top"><span class="card-name">Violin</span><span class="card-tag">SYMPHONISCH</span></div>
+      <figure class="card" id="card-violin" aria-label="Violin">
         <div class="card-art"><svg viewBox="0 0 200 150" aria-hidden="true">
           <circle class="v-body1" cx="82" cy="98" r="38"/><circle class="v-body2" cx="82" cy="52" r="28"/>
           <rect class="v-neck" x="78" y="4" width="8" height="70"/>
@@ -146,10 +132,8 @@
           <label>CONTACT<input type="range" min="0" max="1" step="0.01" value="0.4" data-k="contact"></label>
           <label>VIBRATO<input type="range" min="0" max="1" step="0.01" value="0.35" data-k="vib"></label>
         </div>
-        <figcaption>Hold the button to play a note. BOW is how hard the bow presses. CONTACT is where the bow touches the string: near the neck the sound is soft, near the bridge it is sharper.</figcaption>
       </figure>
-      <figure class="card" id="card-timp">
-        <div class="card-top"><span class="card-name">Timpani</span><span class="card-tag">SYMPHONISCH</span></div>
+      <figure class="card" id="card-timp" aria-label="Timpani">
         <div class="card-art"><svg viewBox="0 0 200 150" role="button" tabindex="0" aria-label="Strike the drumhead" class="timp-svg">
           <rect class="t-kettle" x="30" y="78" width="140" height="56" rx="4"/>
           <ellipse class="t-head" cx="100" cy="78" rx="70" ry="22"/>
@@ -161,119 +145,71 @@
           <label>RING<input type="range" min="0" max="1" step="0.01" value="0.6" data-k="ring"></label>
           <label>SPOT<input type="range" min="0" max="1" step="0.01" value="0.25" data-k="spot"></label>
         </div>
-        <figcaption>Click the drum to strike it. SPOT is where the mallet hits: near the edge the note is clear, near the centre it is dull.</figcaption>
       </figure>
-      <figure class="card wide" id="card-schranz">
-        <div class="card-top"><span class="card-name">Schranz</span><span class="card-tag">TAKT</span></div>
+      <figure class="card wide" id="card-schranz" aria-label="Schranz">
         <div class="stage" id="stage" aria-label="Eight drum parts on a stage: click one to play it, drag it to move it"></div>
-        <figcaption>Schranz is an electronic drum set. Click a shape to play it, and drag it to move it. Left and right sets where you hear it. Higher makes it lighter, lower makes it heavier. When two shapes touch, playing one also sounds the other.</figcaption>
       </figure>
     </div>
-    <div class="index" aria-label="The instruments, by folder">
-      <p class="index-note">The instruments are kept in seven folders.</p>
-      <dl>
-        <dt>Symphonisch</dt><dd>Violin · Viola · Cello · Double bass · Flute · Oboe · Clarinet · Bassoon · Horn · Trumpet · Trombone · Tuba · Glockenspiel · Marimba · Vibraphone · Timpani · two harps · two harpsichords · Clavichord</dd>
-        <dt>Klavier</dt><dd>Grand · Leipzig · Studio · Upright · Klass · Honky-Tonk · Prepared · Psaltery</dd>
-        <dt>Pluck</dt><dd>Alhambra, a classical guitar · Fullerton, an electric guitar</dd>
-        <dt>Synthesizer</dt><dd>Elektrone, electric pianos · Hammond, an organ · Harmonica · Bassgrund, a bass · Welthizer, a synthesizer</dd>
-        <dt>Maschinen</dt><dd>Fragmenton, a sampler with eight slots</dd>
-        <dt>Takt</dt><dd>Six kits (Acoustic · Tekno · Kingston · Studio · Audubon · Warehouse) · Schranz · Schlag · Uakti · Xylophone · Tubular bells · Hand chimes · Tongue drum</dd>
-        <dt>Plugins</dt><dd>Instruments from other companies: Audio Units on Apple devices, CLAP on Mac and Linux.</dd>
-      </dl>
-    </div>
   </div>
 </section>
 
-<!-- E · Sätze -->
-<section class="sec" id="e" aria-labelledby="e-h">
+<!-- D · effects and the mixer -->
+<section class="sec" id="d" aria-labelledby="d-h">
   <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">E</span>
-      <h2 id="e-h"><i>Sätze</i>: parts of a song</h2></header>
-    <p class="prose">A <i>Satz</i> is one part of a song, such as the verse or the chorus, with its own score. A Satz can be placed inside another one as a link, as many times as you need. If you change the Satz, every place that links to it changes too. With <b>SONG</b> turned on, the parts play one after another.</p>
-    <figure class="demo paper-demo">
-      <div class="bar-row">
-        <button class="chip play" type="button" data-play="song" aria-label="Play the song">▶</button>
-        <span class="chip static on">SONG</span>
-      </div>
-      <div class="song" id="song"></div>
-      <div class="satz-edit"><span class="satz-label">HOOK</span><div id="hook-edit"></div></div>
-      <figcaption>Click a note in HOOK to move it one step higher. Every copy of HOOK in the song changes too.</figcaption>
+    <header class="head"><span class="mark" aria-hidden="true">D</span>
+      <h2 id="d-h">Effects and the mixer</h2></header>
+    <p class="prose">The built-in effects take a song all the way to a professional master: a luxurious reverb, drives, limiters and clippers, and a technical, detailed mixer.</p>
+    <figure class="demo shot">
+      <img src="img/widerschall.webp" width="1000" height="525" loading="lazy" alt="Widerschall, the reverb: a map of the room, its decay, grain and motion, and the mix">
     </figure>
-  </div>
-</section>
-
-<!-- F · mixer -->
-<section class="sec" id="f" aria-labelledby="f-h">
-  <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">F</span>
-      <h2 id="f-h">The mixer</h2></header>
-    <p class="prose">Each track has a strip in the mixer, with a fader for its volume. A track can also send its notes to another track instead of playing them itself, for example to a vocoder. Volume and other controls can change over time by drawing a line on the track.</p>
     <figure class="demo mixer-demo">
       <div class="bar-row"><button class="chip play" type="button" data-play="mixer" aria-label="Play">▶</button></div>
       <div class="mixer" id="mixer"></div>
-      <figcaption>Drag the faders to change each volume. Click the output box of Welthizer to send its notes to the vocoder.</figcaption>
+      <figcaption>Drag the faders. Click the output of Welthizer to send its notes to the vocoder.</figcaption>
     </figure>
-    <div class="fx">
-      <p class="index-note">Tonsetzer also has its own effects, in six folders.</p>
-      <dl>
-        <dt>Driverstärker</dt><dd>Valvo · Harmoniek · Mercury: distortion</dd>
-        <dt>Dynamik</dt><dd>Kompressor · Kraftband · Klipper · Limiter: volume control</dd>
-        <dt>Equalizen</dt><dd>Prisma · Filter: tone control</dd>
-        <dt>Diffusion</dt><dd>Widerschall, a reverb · Nebel, a delay</dd>
-        <dt>Oszillatoren</dt><dd>Impulsgeber, which moves other controls over time</dd>
-        <dt>Tools</dt><dd>KeinNoise, which removes electrical hum · Tuner · Gate</dd>
-      </dl>
+  </div>
+</section>
+
+<!-- the app on two screens -->
+<section class="devices" aria-label="Tonsetzer on an iPad and a MacBook">
+  <div class="wrap">
+    <div class="desk">
+      <figure class="macbook">
+        <div class="lid"><div class="glass"><img src="img/screen-mac.webp" width="1600" height="1000" loading="lazy" alt="Tonsetzer on a MacBook: the score, with TON open below it"></div></div>
+        <div class="base" aria-hidden="true"><span class="notch"></span></div>
+      </figure>
+      <figure class="ipad">
+        <div class="glass"><img src="img/screen-ipad.webp" width="900" height="1200" loading="lazy" alt="Tonsetzer on an iPad: the score, with TON open below it"></div>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- G · other things -->
-<section class="sec" id="g" aria-labelledby="g-h">
+<!-- E · extras -->
+<section class="sec" id="e" aria-labelledby="e-h">
   <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">G</span>
-      <h2 id="g-h">Saving and sharing</h2></header>
+    <header class="head"><span class="mark" aria-hidden="true">E</span>
+      <h2 id="e-h">And a lot of extra features</h2></header>
     <ul class="facts">
-      <li><b>Audio.</b> The whole song, chosen tracks, or each track as its own file, in WAV or AIFF.</li>
-      <li><b>Notes.</b> MIDI files, MusicXML for notation programs, and PDF for printing.</li>
-      <li><b>Several projects.</b> Each project opens in its own window. You can copy from one and paste into another.</li>
+      <li>MIDI files, MusicXML for notation programs, and PDF for printing</li>
+      <li>More than 50 built-in instruments</li>
+      <li>15 built-in effects</li>
+      <li>A MIDI arpeggiator</li>
+      <li>MIDI chord generators</li>
+      <li>Interface colours: five papers, light and dark</li>
     </ul>
   </div>
 </section>
 
-<!-- H · where -->
-<section class="sec" id="h" aria-labelledby="h-h">
+<!-- F · where -->
+<section class="sec" id="f" aria-labelledby="f-h">
   <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">H</span>
-      <h2 id="h-h">Where to get it</h2></header>
-    <div class="where">
-      <div class="place">
-        <svg viewBox="0 0 60 40" aria-hidden="true"><rect x="2" y="6" width="34" height="24" rx="2"/><rect x="40" y="8" width="16" height="24" rx="3"/><rect x="24" y="16" width="10" height="20" rx="2" class="fill"/></svg>
-        <h3>Mac · iPad · iPhone</h3>
-        <p>One app for all three, bought once on the App Store.</p>
-        <p class="when">App Store · coming soon</p>
-      </div>
-      <div class="place">
-        <svg viewBox="0 0 60 40" aria-hidden="true"><rect x="2" y="4" width="26" height="15"/><rect x="31" y="4" width="26" height="15"/><rect x="2" y="22" width="26" height="15"/><rect x="31" y="22" width="26" height="15"/></svg>
-        <h3>Windows</h3>
-        <p>A paid version is planned.</p>
-        <p class="when">Later</p>
-      </div>
-      <div class="place">
-        <svg viewBox="0 0 60 40" aria-hidden="true"><circle cx="30" cy="20" r="16"/><circle cx="30" cy="20" r="6" class="fill"/></svg>
-        <h3>Linux</h3>
-        <p>Free to use. For PCs with x86_64 or Arm processors.</p>
-        <p class="when"><a href="download/">Download</a></p>
-      </div>
+    <header class="head"><span class="mark" aria-hidden="true">F</span>
+      <h2 id="f-h">Where to get it</h2></header>
+    <div class="badges">
+      <a href="https://apps.apple.com/app/id0000000000"><img src="img/badge-app-store.svg" width="180" height="60" alt="Download on the App Store"></a>
+      <a href="https://flathub.org/apps/com.jardimsonoro.Tonsetzer"><img src="img/badge-flathub.svg" width="180" height="60" alt="Get it on Flathub"></a>
     </div>
-      </div>
-</section>
-
-<!-- I · privacy -->
-<section class="sec quiet" id="i" aria-labelledby="i-h">
-  <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">I</span>
-      <h2 id="i-h">Privacy</h2></header>
-    <p class="prose">Tonsetzer uses the microphone only to record into the tracks you choose. Your recordings stay on your device, where you save them. There is no account, no tracking and no advertising. <a href="privacy/">Privacy policy</a>.</p>
   </div>
 </section>
 
@@ -282,11 +218,12 @@
 <footer class="foot">
   <div class="wrap">
     <p class="fin" aria-hidden="true"><span class="bar thin"></span><span class="bar thick"></span></p>
-    <p><b>Tonsetzer</b> is made by <a href="/">Jardim Sonoro</a>, in Rio de Janeiro.</p>
+    <p><b>Tonsetzer</b> is made by <a href="/">Jardim Sonoro</a>.</p>
+    <p class="small">Tonsetzer uses the microphone only to record into the tracks you choose. Your recordings stay on your device. There is no account, no tracking and no advertising. <a href="privacy/">Privacy policy</a>.</p>
     <nav class="links" aria-label="More"><a href="/audio/">All plug-ins</a><a href="/harmonices/">Harmonices</a><a href="/contato/">Support</a><a href="privacy/">Privacy</a><a href="licence/">Licence</a></nav>
   </div>
 </footer>
 
-<script src="app.js?v=20261206a" defer></script>
+<script src="app.js?v=20261207a" defer></script>
 </body>
 </html>
