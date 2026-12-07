@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070c">
-<title>Harmonices Looper · A memory that drifts like the sky</title>
-<meta name="description" content="Harmonices Looper is a drifting memory station for Mac and iPad: prime-length delays that never line up, granular clouds and pulsar loops, played in a sky instead of on knobs.">
+<title>Harmonices Looper</title>
+<meta name="description" content="Harmonices Looper is a delay and looper for Mac, iPad, iPhone and Linux. Everything you play goes into one long memory, read back by delay lines of prime lengths, so the repeats drift and do not line up.">
 <link rel="canonical" href="https://jardimsonoro.com/harmonices/">
-<meta property="og:title" content="Harmonices Looper · A memory that drifts like the sky">
-<meta property="og:description" content="Prime-length delays that never line up, played in a sky instead of on knobs. For Mac and iPad.">
+<meta property="og:title" content="Harmonices Looper">
+<meta property="og:description" content="A delay and looper for Mac, iPad, iPhone and Linux, played in a sky instead of on knobs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jardimsonoro.com/harmonices/">
 <meta property="og:image" content="https://jardimsonoro.com/harmonices/img/og.png">
@@ -19,13 +19,11 @@
 <link rel="apple-touch-icon" href="img/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261206a">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Harmonices Looper","url":"https://jardimsonoro.com/harmonices/","image":"https://jardimsonoro.com/harmonices/img/og.png","applicationCategory":"MultimediaApplication","applicationSubCategory":"Delay · looper · granular","operatingSystem":"macOS, iPadOS, Linux","author":{"@type":"Organization","name":"Jardim Sonoro","url":"https://jardimsonoro.com/"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261207a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Harmonices Looper","url":"https://jardimsonoro.com/harmonices/","image":"https://jardimsonoro.com/harmonices/img/og.png","applicationCategory":"MultimediaApplication","applicationSubCategory":"Delay · looper","operatingSystem":"macOS, iPadOS, iOS, Linux","author":{"@type":"Organization","name":"Jardim Sonoro","url":"https://jardimsonoro.com/"}}</script>
 </head>
 <body>
-
-<a class="skip" href="#listen">Skip to the sound samples</a>
 
 <header class="top">
   <a class="brand" href="/">Jardim Sonoro</a>
@@ -34,150 +32,53 @@
 
 <main>
 
-  <!-- HERO: the page is an orrery; its rings turn at prime periods -->
   <section class="hero" aria-labelledby="h1">
-    <svg class="orrery" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="sun"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffb347"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
-      </defs>
-      <circle r="34" fill="url(#sun)"/>
-      <g class="ring" style="--d:12s"><circle r="62" class="orb"/><circle cx="62" r="5" fill="#8fd3ff"/></g>
-      <g class="ring" style="--d:18s"><circle r="96" class="orb"/><circle cx="96" r="6" fill="#b29cff"/></g>
-      <g class="ring" style="--d:30s"><circle r="132" class="orb"/><circle cx="132" r="4.5" fill="#ecd696"/></g>
-      <g class="ring" style="--d:42s"><circle r="170" class="orb"/><circle cx="170" r="7" fill="#ffb347"/></g>
-      <g class="ring" style="--d:66s"><circle r="212" class="orb"/><circle cx="212" r="5" fill="#8fd3ff"/></g>
-      <g class="ring" style="--d:78s"><circle r="256" class="orb"/><circle cx="256" r="6.5" fill="#b29cff"/></g>
-      <g transform="rotate(-17)"><ellipse rx="140" ry="48" fill="none" stroke="#ffb347" stroke-width="2.5" opacity=".75"/></g>
-    </svg>
-
-    <div class="hero-text">
-      <p class="eyebrow">Mac · iPad · Linux</p>
-      <h1 id="h1"><span class="w1">Harmonices</span> <span class="w2">Looper</span></h1>
-      <p class="lead">A memory that <mark>drifts like the sky</mark>. Prime-length delays that never line up, played in an orrery instead of on knobs.</p>
-      <p class="cta">
-        <span class="btn btn-soon" role="note"><span class="btn-k">Mac &amp; iPad</span> App Store · coming soon</span>
-        <span class="btn btn-soon" role="note"><span class="btn-k">Linux, free</span> Download · coming soon</span>
-      </p>
+    <img class="icon" src="img/icon-512.png" width="112" height="112" alt="">
+    <h1 id="h1">Harmonices Looper</h1>
+    <p class="lead">A delay and looper for Mac, iPad, iPhone and Linux. What you play goes into one long memory, and delay lines of different prime lengths read it back, so the repeats drift against each other and never line up the same way twice.</p>
+    <!-- Store links: add the href once the listings are live. -->
+    <div class="badges">
+      <a class="badge" aria-disabled="true"><img src="img/badge-app-store.svg" width="180" height="60" alt="Download on the App Store (coming soon)"></a>
+      <a class="badge" aria-disabled="true"><img src="img/badge-flathub.svg" width="180" height="60" alt="Get it on Flathub (coming soon)"></a>
     </div>
   </section>
 
-  <!-- 01 · what it is -->
-  <section class="chapter" id="what" aria-labelledby="what-h">
-    <h2 id="what-h" class="label"><span class="mk" aria-hidden="true">A</span>What it is</h2>
-    <p class="big">A sound memory of <mark>no fixed opinion</mark> about its own length. Feed it a guitar, a voice, a synth, a kettle, and it keeps the sound <mark class="m2">and keeps changing its mind</mark> about it.</p>
-    <p class="body">It is good at ambient, drones, guitar-and-weather, voice pieces, slow electroacoustic work and evenings when you had planned to go to bed early. It is not good at being told what to do. This is by design.</p>
-  </section>
-
-  <!-- 02 · primes -->
-  <section class="chapter" id="primes" aria-labelledby="primes-h">
-    <h2 id="primes-h" class="label"><span class="mk" aria-hidden="true">B</span>Why it never repeats</h2>
-    <p class="big">Every echo line is a <mark class="m3">different prime</mark> long. Primes, being famously antisocial, refuse to line up.</p>
-    <figure class="strip">
-      <svg id="strip" viewBox="0 0 1000 150" role="img" aria-label="Four rows of echoes repeating every 2, 3, 5 and 7 seconds. They all coincide only once in 210 seconds."></svg>
-      <figcaption>Four lines with echoes every 2, 3, 5 and 7 seconds. They land together once in 210 s. With 11 and 13 added, once in 30,030 s: <strong>eight hours and twenty minutes</strong>. Every program is built on this arithmetic, and you have an evening.</figcaption>
+  <section class="devices" aria-label="Harmonices Looper on an iPad and an iPhone">
+    <figure class="ipad">
+      <div class="glass"><img src="img/screen-ipad.webp" width="1600" height="1112" alt="Harmonices Looper on an iPad held sideways: the dial of programs in the middle, a body on each orbit to the left and right, the row with REC below, and the settings along the bottom."></div>
+    </figure>
+    <figure class="iphone">
+      <div class="glass"><span class="island" aria-hidden="true"></span><img src="img/screen-iphone.webp" width="786" height="1704" alt="Harmonices Looper on an iPhone held upright: the same sky, arranged in a column."></div>
     </figure>
   </section>
 
-  <!-- 03 · listen -->
-  <section class="chapter" id="listen" aria-labelledby="listen-h">
-    <h2 id="listen-h" class="label"><span class="mk" aria-hidden="true">C</span>Listen</h2>
-    <p class="big">A pad, <mark>untouched</mark>. Then the same pad, handed to the sky.</p>
-    <p class="body small">Each sound below was played on a synthesizer, written into the memory and left to drift. Rendered offline by the app's own engine: no extra reverb, no mastering, no editing. What you hear is what the memory made of it. Headphones help.</p>
+  <section class="text" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p>Everything that comes in is written into one long memory. The program you choose decides how that memory is read: as long echoes (Binary, Trapezium), as a very large reverberation (Nebula), as a cloud of short grains (Stardust), or as loops that follow a tempo (Pulsar). Changing program keeps the memory and changes only the way it is read.</p>
+    <p>There are no knobs. Each control is a body on an orbit: drag it along its orbit to change it, double-tap it to set it back. Orbit decides how much of the memory survives each pass, Mix sets the memory against the incoming sound, and Dilation changes the speed of everything at once. Below the dial, REC chooses which side of the stereo field records, and the phenomena beside it reverse the memory, freeze it, wear it away, drop it an octave or clear it.</p>
+    <p>Tap the name at the top left for the menu: the input (a stereo pair or a single channel of your audio interface), Mute, and who made it.</p>
+    <p>On Mac, iPad and iPhone it runs as an app or as an Audio Unit (AUv3) inside hosts such as GarageBand, Logic Pro and AUM. On Linux it runs as an app or as a CLAP or VST3 plug-in. Sound is processed on your device only, and nothing is collected. <a href="privacy/">Privacy policy</a>.</p>
+  </section>
 
-    <ol class="tracks" id="tracks">
-      <li class="track" data-src="audio/dry.mp3" data-key="dry" style="--c:var(--dim)">
-        <button class="play" type="button" aria-label="Play: the dry pad"><span aria-hidden="true"></span></button>
-        <div class="tmeta"><h3>The pad, dry</h3><p>A slow minor chord, rising. This is the first thing we give it.</p></div>
-        <div class="wave" role="slider" tabindex="0" aria-label="Seek: the dry pad" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-        <span class="time">0:15</span>
-      </li>
-      <li class="track" data-src="audio/frippertronics.mp3" data-key="frippertronics" style="--c:var(--cyan)">
-        <button class="play" type="button" aria-label="Play: Frippertronics"><span aria-hidden="true"></span></button>
-        <div class="tmeta"><h3>Frippertronics <em>Binary · II</em></h3><p>The same pad. Two prime lines, just under unity: the sound returns, and is never quite where it was.</p></div>
-        <div class="wave" role="slider" tabindex="0" aria-label="Seek: Frippertronics" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-        <span class="time">0:34</span>
-      </li>
-      <li class="track" data-src="audio/snow.mp3" data-key="snow" style="--c:var(--violet)">
-        <button class="play" type="button" aria-label="Play: Spectral Snow"><span aria-hidden="true"></span></button>
-        <div class="tmeta"><h3>Spectral Snow <em>Stardust</em></h3><p>Seven glass notes, broken into grains and scattered like frost.</p></div>
-        <div class="wave" role="slider" tabindex="0" aria-label="Seek: Spectral Snow" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-        <span class="time">0:34</span>
-      </li>
-      <li class="track" data-src="audio/hall.mp3" data-key="hall" style="--c:var(--sand)">
-        <button class="play" type="button" aria-label="Play: Kilometre Hall"><span aria-hidden="true"></span></button>
-        <div class="tmeta"><h3>Kilometre Hall <em>Nebula</em></h3><p>A felt piano in a hall too large for one room: each reflection arrives as a separate echo, seconds late.</p></div>
-        <div class="wave" role="slider" tabindex="0" aria-label="Seek: Kilometre Hall" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-        <span class="time">0:34</span>
-      </li>
-      <li class="track" data-src="audio/mundi.mp3" data-key="mundi" style="--c:var(--amber)">
-        <button class="play" type="button" aria-label="Play: Harmonices Mundi"><span aria-hidden="true"></span></button>
-        <div class="tmeta"><h3>Harmonices Mundi <em>Kepler</em></h3><p>Open fifths on strings. Each pass an octave higher than the last, and faster.</p></div>
-        <div class="wave" role="slider" tabindex="0" aria-label="Seek: Harmonices Mundi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-        <span class="time">0:34</span>
-      </li>
-    </ol>
+  <section class="text" id="listen" aria-labelledby="listen-h">
+    <h2 id="listen-h">Listen</h2>
+    <div class="track" data-src="audio/mundi.mp3" data-key="mundi">
+      <button class="play" type="button" aria-label="Play: Harmonices Mundi" aria-pressed="false"><span aria-hidden="true"></span></button>
+      <div class="tmeta"><h3>Harmonices Mundi <em>Kepler</em></h3><p>Open fifths on a synthesizer, written into the memory and left to the Kepler program. Rendered by the app's own engine, with nothing added.</p></div>
+      <div class="wave" role="slider" tabindex="0" aria-label="Seek: Harmonices Mundi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      <span class="time">0:36</span>
+    </div>
     <audio id="player" preload="none"></audio>
-  </section>
-
-  <!-- 04 · the sky -->
-  <section class="chapter wide" id="sky" aria-labelledby="sky-h">
-    <h2 id="sky-h" class="label"><span class="mk" aria-hidden="true">D</span>The interface is a sky</h2>
-    <p class="big">There are no knobs. Every thing you can change is a <mark class="m2">body in the sky</mark>, large enough for a finger.</p>
-
-    <div class="sky" id="skyfig">
-      <img src="img/main-2000.webp" srcset="img/main-1200.webp 1200w, img/main-2000.webp 2000w" sizes="(min-width: 1180px) 1120px, 94vw" width="2000" height="1339" alt="The Harmonices Looper interface: an orrery in the middle, the twenty-one programs as stars on a dial around it, five bodies in the left sky, five in the right, a row of phenomena with a red REC giant, and six small constellations along the horizon." decoding="async">
-      <div class="hot" id="hot"></div>
-    </div>
-
-    <div class="detail" id="detail" aria-live="polite">
-      <h3>Touch a body</h3>
-      <p>Drag one along its orbit; up is more. Double-tap to send it home. Choose one below, or on the picture, to see what it does.</p>
-    </div>
-    <ul class="chips" id="chips" aria-label="Bodies and phenomena"></ul>
-  </section>
-
-  <!-- 05 · twenty-one programs -->
-  <section class="chapter" id="programs" aria-labelledby="programs-h">
-    <h2 id="programs-h" class="label"><span class="mk" aria-hidden="true">E</span>Twenty-one programs, five constellations</h2>
-    <dl class="cons">
-      <div style="--c:var(--cyan)"><dt>Binary</dt><dd>Two delay lines, about 2, 10 and 22 seconds long. Frippertronic guitar, long drones, vocal layers.</dd></div>
-      <div style="--c:var(--violet)"><dt>Trapezium</dt><dd>Four lines feeding each other in a ring. Polyrhythms, percussion, anything that likes company.</dd></div>
-      <div style="--c:var(--sand)"><dt>Nebula</dt><dd>A reverberation the size of a small county. Distances you cannot drive to.</dd></div>
-      <div style="--c:#c9cfe4"><dt>Stardust</dt><dd>Grains, scattered and drifting. Fog from a single note.</dd></div>
-      <div style="--c:var(--amber)"><dt>Pulsar</dt><dd>Nine loopers that keep time, more or less: Resonance, Roche, Supernova, Kepler. Rhythm, beats, controlled disasters.</dd></div>
-    </dl>
-    <p class="body small">Changing program does not erase anything. The new program simply reads the same memory through a differently shaped telescope, so a reverb tail becomes a granular cloud becomes a loop.</p>
-  </section>
-
-  <!-- 06 · where -->
-  <section class="chapter" id="where" aria-labelledby="where-h">
-    <h2 id="where-h" class="label"><span class="mk" aria-hidden="true">F</span>Where it lives</h2>
-    <div class="cols">
-      <div>
-        <h3>Mac and iPad</h3>
-        <p>One app for both. Play it on its own, or load it as an Audio Unit (AUv3) effect on a track in GarageBand, Logic Pro, AUM and other hosts. On Mac you choose your own input and output; MIDI program change steps through the factory skies mid-set.</p>
-        <p class="note">On the App Store soon. One purchase covers both.</p>
-      </div>
-      <div>
-        <h3>Linux</h3>
-        <p>Free: the same sound and the same sky, as an app of its own and as a CLAP or VST3 plug-in for your host. A download from this page first; Flathub, if Flathub will have it.</p>
-        <p class="note">Those who pay on Apple's side pay for the free one on Linux. We think this fair, and hope they do too.</p>
-      </div>
-      <div>
-        <h3>Private by construction</h3>
-        <p>It listens to your microphone or input only to process sound, on your device, and forgets it when you ask it to. No account, no ads, no network, nothing collected. <a href="privacy/">Privacy policy</a>.</p>
-      </div>
-    </div>
   </section>
 
 </main>
 
 <footer class="foot">
   <img src="img/icon-64.png" width="40" height="40" alt="" loading="lazy">
-  <p><strong>Harmonices Looper</strong> is made by <a href="/">Jardim Sonoro</a>, an electroacoustic garden.</p>
-  <p class="links"><a href="/tonsetzer/">Tonsetzer</a> <a href="/audio/">All plug-ins</a> <a href="/contato/">Support</a> <a href="privacy/">Privacy</a></p>
+  <p><strong>Harmonices Looper</strong> by <a href="/">Jardim Sonoro</a></p>
+  <p class="links"><a href="/audio/">All plug-ins</a> <a href="/contato/">Support</a> <a href="privacy/">Privacy</a></p>
 </footer>
 
-<script src="app.js?v=20261206a"></script>
+<script src="app.js?v=20261207a"></script>
 </body>
 </html>
