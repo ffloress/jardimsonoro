@@ -156,69 +156,56 @@ function rest(g, x, dur, top) {
 }
 
 /* ───────────── A · systems ───────────── */
-// An original tune, eight bars in C: [beat, beats, midi]
-const TUNE = [
-  [0, 1, 76], [1, .5, 74], [1.5, .5, 72], [2, 1, 74], [3, 1, 67],
-  [4, 2, 72], [6, 1, 76], [7, 1, 79],
-  [8, 1, 81], [9, .5, 79], [9.5, .5, 77], [10, 1, 76], [11, 1, 74],
-  [12, 3, 76],
-  [16, 1, 77], [17, .5, 76], [17.5, .5, 74], [18, 1, 76], [19, 1, 72],
-  [20, 1, 74], [21, 1, 71], [22, 2, 67],
-  [24, 1, 69], [25, .5, 72], [25.5, .5, 76], [26, 1, 74], [27, 1, 71],
-  [28, 4, 72],
-];
-const BARS = 8;
+// J. S. Bach, Cello Suite No. 1 in G major, BWV 1007, Prelude, bars 1–4: [beat, beats, midi]
+const PRELUDE = [[43, 50, 59, 57, 59, 50, 59, 50], [43, 52, 60, 59, 60, 52, 60, 52], [43, 54, 60, 59, 60, 54, 60, 54], [43, 55, 59, 57, 59, 55, 59, 54]];
+const TUNE = PRELUDE.flatMap((fig, bar) => [0, 2].flatMap(h => fig.map((m, i) => [bar * 4 + h + i * 0.25, 0.25, m])));
+const BARS = 4;
+// the bass clef: a pitch drawn where the treble clef would draw the note twelve steps higher
+const bassDisp = m => fromDiat(diat(m) + 12);
 const sysBox = $('#systems');
 let sysGeom = null;
 function drawSystems() {
   const per = +$('#bpl').value; $('#bpl-out').textContent = per;
-  const W = 1000, left = 62, lineH = 108, top0 = 26, lines = Math.ceil(BARS / per);
-  const s = svg('svg', { viewBox: `0 0 ${W} ${lines * lineH + 10}` });
+  const W = 1000, left = 82, lineH = 118, top0 = 34, lines = Math.ceil(BARS / per);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${lines * lineH + 14}` });
   const bw = (W - left - 4) / per;
   sysGeom = { per, left, bw, lineH, top0, lines };
   for (let L = 0; L < lines; L++) {
     const top = top0 + L * lineH, g = svg('g', {}, s), st = svg('g', { class: 'staff' }, g);
     const nbars = Math.min(per, BARS - L * per), x1 = left + nbars * bw;
     staffLines(st, 0, x1, top);
-    glyph(g, '', 4, top + 3 * S);
-    if (L === 0) { glyph(g, '', 38, top + S); glyph(g, '', 38, top + 3 * S); }
-    svg('text', { x: 0, y: top - 12, class: 'sysnum' }, g).textContent = L * per + 1;
+    glyph(g, '\uE062', 4, top + S);            // F clef
+    glyph(g, '\uE262', 40, top + S);           // F sharp: G major
+    if (L === 0) { glyph(g, '\uE084', 56, top + S); glyph(g, '\uE084', 56, top + 3 * S); }
+    svg('text', { x: 0, y: top - 14, class: 'sysnum' }, g).textContent = L * per + 1;
     for (let b = 0; b <= nbars; b++) svg('line', { x1: left + b * bw, x2: left + b * bw, y1: top, y2: top + 4 * S, class: 'barline' }, g);
-    if (L === lines - 1) svg('rect', { x: x1 - 4, y: top, width: 4, height: 4 * S, class: 'beam' }, g);
     for (let b = 0; b < nbars; b++) {
       const bar = L * per + b, bx = left + b * bw;
-      const xs = beat => bx + 18 + (beat / 4) * (bw - 30);
-      const inBar = TUNE.filter(n => n[0] >= bar * 4 && n[0] < bar * 4 + 4);
-      // rests in the gaps
-      let at = 0;
-      for (const n of inBar) { const r = n[0] - bar * 4; if (r > at) rest(g, xs(at), r - at >= 1 ? 1 : 0.5, top); at = r + n[1]; }
-      if (at < 4) rest(g, xs(at), 4 - at >= 2 && at % 2 === 0 ? 2 : 1, top);
-      // eighth pairs in one beat take a beam
-      for (let i = 0; i < inBar.length; i++) {
-        const n = inBar[i], m = inBar[i + 1], beat = n[0] - bar * 4;
-        if (n[1] === .5 && m && m[1] === .5 && Math.floor(beat) === Math.floor(m[0] - bar * 4) && beat % 1 === 0) {
-          const up = (diat(n[2]) + diat(m[2])) / 2 < E4 + 4;
-          const a = note(g, xs(beat), n[2], .5, top, { up, flag: false }), c = note(g, xs(m[0] - bar * 4), m[2], .5, top, { up, flag: false });
-          const ey = up ? Math.min(a.sy, c.sy) : Math.max(a.sy, c.sy);
-          // flat beam: both stems reach it
-          $$('line.stem', g).slice(-2).forEach(l => l.setAttribute('y2', ey));
-          svg('polygon', { class: 'beam', points: `${a.sx},${ey} ${c.sx},${ey} ${c.sx},${ey + (up ? 5 : -5)} ${a.sx},${ey + (up ? 5 : -5)}` }, g);
-          i++;
-        } else note(g, xs(beat), n[2], n[1], top);
+      const xs = beat => bx + 14 + (beat / 4) * (bw - 24);
+      // each beat's four sixteenths under two beams
+      for (let beat = 0; beat < 4; beat++) {
+        const grp = TUNE.filter(n => n[0] >= bar * 4 + beat && n[0] < bar * 4 + beat + 1);
+        if (!grp.length) continue;
+        const up = grp.reduce((t, n) => t + diat(bassDisp(n[2])), 0) / grp.length < E4 + 4;
+        const ends = grp.map(n => note(g, xs(n[0] - bar * 4), bassDisp(n[2]), 0.25, top, { up, flag: false }));
+        const ey = up ? Math.min(...ends.map(e => e.sy)) : Math.max(...ends.map(e => e.sy));
+        $$('line.stem', g).slice(-grp.length).forEach(l => l.setAttribute('y2', ey));
+        const a = ends[0].sx, c = ends[ends.length - 1].sx, d = up ? 5 : -5, k = up ? 8 : -8;
+        for (const off of [0, k]) svg('polygon', { class: 'beam', points: `${a},${ey + off} ${c},${ey + off} ${c},${ey + off + d} ${a},${ey + off + d}` }, g);
       }
     }
   }
   s.appendChild(svg('line', { class: 'playhead', x1: -10, x2: -10, y1: 0, y2: 0, id: 'ph-a' }));
   sysBox.replaceChildren(s);
 }
-if (matchMedia('(max-width: 700px)').matches) $('#bpl').value = 2;
+if (matchMedia('(max-width: 700px)').matches) $('#bpl').value = 1;
 $('#bpl').addEventListener('input', drawSystems);
 drawSystems();
 function placeHeadA(beat) {
   const ph = $('#ph-a'); if (!ph || !sysGeom) return;
   if (beat == null) { ph.setAttribute('x1', -10); ph.setAttribute('x2', -10); return; }
   const { per, left, bw, lineH, top0 } = sysGeom, bar = Math.floor(beat / 4), L = Math.floor(bar / per);
-  const x = left + (bar % per) * bw + 18 + ((beat % 4) / 4) * (bw - 30), top = top0 + L * lineH;
+  const x = left + (bar % per) * bw + 14 + ((beat % 4) / 4) * (bw - 24), top = top0 + L * lineH;
   ph.setAttribute('x1', x); ph.setAttribute('x2', x); ph.setAttribute('y1', top - 8); ph.setAttribute('y2', top + 4 * S + 8);
 }
 
@@ -254,8 +241,8 @@ function play(btn, { beats, bpm, onEighth, onFrame, onStop, loop = true, startAt
 }
 function toggle(btn, opts) { if (playing && playing.btn === btn) stopAll(); else play(btn, opts); }
 $('[data-play="systems"]').addEventListener('click', e => toggle(e.currentTarget, {
-  beats: BARS * 4, bpm: 104,
-  onEighth: (b, when) => TUNE.filter(n => n[0] === b).forEach(n => glock(n[2], 0.75, when)),
+  beats: BARS * 4, bpm: 66,
+  onEighth: (b, when) => TUNE.filter(n => n[0] >= b && n[0] < b + 0.5).forEach(n => glock(n[2] + 12, 0.7, when + (n[0] - b) * 60 / 66)),
   onFrame: b => placeHeadA(b), onStop: () => placeHeadA(null),
 }));
 

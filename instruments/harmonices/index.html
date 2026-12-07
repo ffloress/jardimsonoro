@@ -52,12 +52,27 @@
     </figure>
   </section>
 
+  <section class="try" aria-labelledby="try-h">
+    <h2 id="try-h">A small sky to play with</h2>
+    <p class="note">A sketch in your browser, not the app: a soft pad plays into a few delay lines of prime lengths. Choose a constellation, press PLAY, and drag the bodies along their orbits.</p>
+    <div class="sky-box">
+      <div class="sky-programs" id="sky-programs" role="radiogroup" aria-label="Constellation"></div>
+      <canvas id="sky" tabindex="0" aria-label="The sky: ORBIT on the left, MIX on the right, DILATION below. Drag a body along its orbit, or use the arrow keys; double-click resets it."></canvas>
+      <p class="sky-word" id="sky-word" aria-live="polite"></p>
+      <div class="sky-buttons">
+        <button type="button" id="sky-play" class="sky-btn play" aria-pressed="false">PLAY</button>
+        <button type="button" id="sky-eclipse" class="sky-btn" aria-pressed="false">ECLIPSE</button>
+        <button type="button" id="sky-clear" class="sky-btn">CLEAR</button>
+      </div>
+    </div>
+  </section>
+
   <section class="text" aria-labelledby="how-h">
     <h2 id="how-h">How it works</h2>
     <p>Everything that comes in is written into one long memory. The program you choose decides how that memory is read: as long echoes (Binary, Trapezium), as a very large reverberation (Nebula), as a cloud of short grains (Stardust), or as loops that follow a tempo (Pulsar). Changing program keeps the memory and changes only the way it is read.</p>
     <p>There are no knobs. Each control is a body on an orbit: drag it along its orbit to change it, double-tap it to set it back. Orbit decides how much of the memory survives each pass, Mix sets the memory against the incoming sound, and Dilation changes the speed of everything at once. Below the dial, REC chooses which side of the stereo field records, and the phenomena beside it reverse the memory, freeze it, wear it away, drop it an octave or clear it.</p>
     <p>Tap the name at the top left for the menu: the input (a stereo pair or a single channel of your audio interface), Mute, and who made it.</p>
-    <p>On Mac, iPad and iPhone it runs as an app or as an Audio Unit (AUv3) inside hosts such as GarageBand, Logic Pro and AUM. On Linux it runs as an app or as a CLAP or VST3 plug-in. Sound is processed on your device only, and nothing is collected. <a href="privacy/">Privacy policy</a>.</p>
+    <p>On Mac, iPad and iPhone it runs as an app or as an Audio Unit (AUv3) inside hosts such as GarageBand, Logic Pro and AUM. On Linux it runs as an app or as a CLAP or VST3 plug-in.</p>
   </section>
 
 </main>
@@ -65,8 +80,9 @@
 <footer class="foot">
   <img src="img/icon-64.png" width="40" height="40" alt="" loading="lazy">
   <p><strong>Harmonices Looper</strong> by <a href="/">Jardim Sonoro</a></p>
-  <p class="links"><a href="/instruments/">All instruments</a> <a href="/contato/">Support</a> <a href="privacy/">Privacy</a></p>
+  <p class="links"><a href="/instruments/">All instruments</a> <a href="/author/">About the Author</a> <a href="/contato/">Support</a> <a href="privacy/">Privacy</a></p>
 </footer>
+<script src="sky.js?v=20261207a" defer></script>
 
 </body>
 </html>

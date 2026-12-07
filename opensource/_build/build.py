@@ -63,17 +63,6 @@ PLUGINS = [
                        "Room tone, reverb tails and the breath before a line all come up into the light, while the peaks stay exactly where you left them. You get density without pumping.",
                        "It's a descendant of PRESSURE, the 2006 plug-in by Tom and Jeremy Gersic, reborn in Rust."],
                  cap="Upward compression for the mastering chain.", what="Upward mastering compressor.")),
-    dict(repo="sunbliss", name="Sunbliss", cat="master", origin="", year="",
-         kind="Clipper · soft saturation", formats="AU · VST3 · CLAP",
-         short="Converter-style mastering clipper and soft saturation.",
-         about=["Sunbliss is a mastering clipper and soft saturator that behaves like an overloaded A/D converter. It has several clipper modes, a soft-saturation stage, oversampling up to Extra Pristine, and converter features such as word length, dither and noise shaping.",
-                "It's a study project: every curve was derived by measuring audio and reading public manuals, and the method is documented in the repository."],
-         ad=dict(layout="a", headline="Loud is a lovely place to spend the summer.",
-                 alt="Studio headphones on a striped beach towel next to sun cream and sunglasses",
-                 body=["There's a particular kind of loud that only happens when an analogue-to-digital converter is pushed a little past polite. It's dense and warm, and strangely it never sounds broken.",
-                       "Sunbliss is a mastering clipper and soft saturator built to behave exactly like that. Every curve came from measuring real audio and reading public manuals, and the method is documented on GitHub.",
-                       "Turn it up and the record gets louder and warmer, not uglier."],
-                 cap="Converter-style clipping and soft saturation.", what="Converter-style clipper and soft saturation.")),
     # ---- Audio Ease classics, rebuilt from the original binaries (bundle repos: one id per plug-in) ----
     dict(repo="nautilus3000", id="riverrun3k", asset="riverrun", name="RiverRun3K", cat="fx", origin="Audio Ease Riverrun", year="2000",
          kind="Granular synthesizer", formats="AU · VST3 · CLAP",
@@ -473,7 +462,7 @@ def build_sitemap():
         open(path, "w").write(s)
 
 
-OLD = ["velvet73", "apolo9", "apolo11", "dendron", "tyrell80", "obxtra", "shizuoka7", "zynabre", "buenovox", "muchovox", "sideral", "mutante", "liveremote"]
+OLD = ["sunbliss", "velvet73", "apolo9", "apolo11", "dendron", "tyrell80", "obxtra", "shizuoka7", "zynabre", "buenovox", "muchovox", "sideral", "mutante", "liveremote"]
 
 
 def redirect(to):

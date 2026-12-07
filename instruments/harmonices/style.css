@@ -55,6 +55,23 @@ h1{margin:0;font-weight:500;font-size:clamp(40px,6.4vw,72px);line-height:1.04;le
 h2{margin:0 0 .8em;font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.015em}
 .text p{margin:0 0 1.1em;color:var(--body)}
 
+/* the small sky */
+.try{margin:clamp(72px,11vh,128px) 0 0}
+.try .note{color:var(--dim);max-width:40em;margin:0 0 1.4em}
+.sky-box{border:1px solid var(--line);border-radius:22px;background:#0b0e18;padding:18px 18px 22px}
+.sky-programs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sky-programs button,.sky-btn{font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:.55em 1.1em;border:1px solid var(--line);border-radius:999px;color:var(--dim);transition:color .2s,border-color .2s,background .2s}
+.sky-programs button:hover,.sky-btn:hover{color:var(--text);border-color:#9aa0b580}
+.sky-programs button[aria-checked="true"]{color:var(--ink);background:var(--cyan);border-color:var(--cyan)}
+#sky{display:block;width:100%;aspect-ratio:16/10;touch-action:none;cursor:grab;margin:10px 0 0}
+#sky:active{cursor:grabbing}
+.sky-word{margin:.2em 0 1em;text-align:center;color:var(--dim);font-size:.92rem;min-height:1.6em}
+.sky-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sky-btn.play{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+.sky-btn.play[aria-pressed="true"]{background:none;color:var(--amber)}
+#sky-eclipse[aria-pressed="true"]{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+@media (max-width:760px){#sky{aspect-ratio:4/5}}
+
 .foot{max-width:1100px;margin:clamp(96px,14vh,160px) auto 0;padding:40px var(--gutter) 64px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;color:var(--dim);font-size:.92rem}
 .foot img{border-radius:10px}
 .foot p{margin:0}.foot strong{color:var(--text);font-weight:500}
