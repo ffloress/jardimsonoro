@@ -600,6 +600,211 @@ $('[data-play="mixer"]').addEventListener('click', e => {
   });
 });
 
+/* ───────────── D · Widerschall ─────────────
+   The reverb's card, simplified: the room's map (its size, and the edge where it has decayed),
+   the decay over time (with the pre-delay), GRAIN, MOTION and MIX, and presets. Played, a phrase
+   goes through a reverb built here from those settings (an impulse grown from them), not the
+   app's own engine. */
+const WPRE = [
+  { name: 'FLOATING HALL', decay: 2.09, size: 38, pre: 0.06, dens: 65, mot: 11, depth: 43, mix: 0.25 },
+  { name: 'STONE CHAPEL', decay: 4.6, size: 62, pre: 0.035, dens: 80, mot: 6, depth: 20, mix: 0.32 },
+  { name: 'PLATE 140', decay: 1.4, size: 14, pre: 0.008, dens: 92, mot: 3, depth: 12, mix: 0.22 },
+  { name: 'DARK CAVE', decay: 7.2, size: 76, pre: 0.12, dens: 30, mot: 24, depth: 70, mix: 0.4 },
+  { name: 'SMALL ROOM', decay: 0.55, size: 9, pre: 0.004, dens: 55, mot: 2, depth: 8, mix: 0.18 },
+];
+const W = { ...WPRE[0], preset: 0, analog: true };
+const wbox = $('#wider');
+const wsvg = svg('svg', { viewBox: '0 0 1000 525', 'aria-hidden': 'true' }, wbox);
+// where things are: the decay (0.3 to 10 s) along the room's map, time along the lower graph
+const DEC = [0.3, 10], SIZE = [6, 80];
+const decX = d => 150 + 470 * Math.log(d / DEC[0]) / Math.log(DEC[1] / DEC[0]);
+const xDec = x => clamp(DEC[0] * Math.pow(DEC[1] / DEC[0], (x - 150) / 470), DEC[0], DEC[1]);
+const sizeX = v => 50 + 250 * (v - SIZE[0]) / (SIZE[1] - SIZE[0]);
+const xSize = x => clamp(SIZE[0] + (x - 50) / 250 * (SIZE[1] - SIZE[0]), SIZE[0], SIZE[1]);
+const tX = t => 70 + 159 * (Math.log10(Math.max(t, 0.002)) + 2);
+const xT = x => Math.pow(10, (x - 70) / 159 - 2);
+const WDOFF = 70 * 2 * 0.43 * 0.57 + 120 * 0.43 * 0.43;
+const st2 = (fill, stroke, w) => `fill:${fill};stroke:${stroke || 'none'};stroke-width:${w || 0}`;
+function wdraw() {
+  wsvg.textContent = '';
+  const S = (tag, a) => svg(tag, a, wsvg);
+  const T = (x, y, s, size, fill, anchor = 'start', weight = 400) => { const e = S('text', { x, y, 'font-size': size, 'font-weight': weight, 'text-anchor': anchor, style: `fill:${fill}` }); e.textContent = s; return e; };
+  // the header and the place in KLANG
+  S('rect', { x: 0, y: 0, width: 1000, height: 50, style: st2('var(--green)') });
+  T(14, 34, 'Widerschall', 26, '#fff', 'start', 500);
+  S('rect', { x: 952, y: 11, width: 28, height: 28, style: st2('#F3EEE1') });
+  T(12, 80, 'EFFECT  ›  Diffusion', 18, 'var(--ink-soft)');
+  // the room: nested blobs grown by its size, cut where the sound has decayed
+  S('rect', { x: 32, y: 100, width: 673, height: 213, style: st2('var(--paper-2)') });
+  const clip = S('clipPath', { id: 'wroom' }); svg('rect', { x: 32, y: 100, width: 673, height: 213 }, clip);
+  const g = S('g', { 'clip-path': 'url(#wroom)' });
+  const edge = decX(W.decay), k = 0.45 + 0.85 * (W.size - SIZE[0]) / (SIZE[1] - SIZE[0]);
+  const blob = (sc, ph) => {
+    let d = '';
+    for (let i = 0; i <= 48; i++) {
+      const a = i / 48 * Math.PI * 2, r = sc * (1 + 0.08 * Math.sin(a * 3 + ph) + 0.05 * Math.sin(a * 5 - ph));
+      d += (i ? 'L' : 'M') + (210 + r * 1.35 * Math.cos(a)).toFixed(1) + ',' + (215 + r * Math.sin(a)).toFixed(1);
+    }
+    return d + 'Z';
+  };
+  [1, 0.82, 0.66, 0.5, 0.36].forEach((f, i) => svg('path', { d: blob(190 * k * f + 30, i * 0.9), style: st2('var(--blue)') + `;opacity:${0.18 + i * 0.13}` }, g));
+  // the grain inside the room, as many points as it is dense
+  const n = Math.round(10 + W.dens * 0.7);
+  let sd = 7; const r1 = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) svg('circle', { cx: 40 + r1() * 660, cy: 105 + r1() * 205, r: 1.6, style: st2('#ffffff') + ';opacity:.55' }, g);
+  // past the decay's edge, the paper again
+  svg('path', { d: `M${edge},100 Q${edge + 70},200 ${edge + 120},313 L705,313 L705,100 Z`, style: st2('var(--paper-2)') }, g);
+  S('path', { d: `M${edge},100 Q${edge + 70},200 ${edge + 120},313`, style: st2('none', 'var(--ink)', 2.5) });
+  // the size: a dashed line from its triangle to the edge
+  const sx = sizeX(W.size);
+  S('line', { x1: 46, y1: 160, x2: edge + 22, y2: 160, style: st2('none', 'var(--yellow)', 2) + ';stroke-dasharray:8 6' });
+  S('path', { d: `M${edge + 22 - 9},166 L${edge + 22},150 L${edge + 22 + 9},166 Z`, style: st2('var(--yellow)') });
+  S('path', { d: `M${edge + 98 - 8},260 L${edge + 98},245 L${edge + 98 + 8},260 Z`, style: st2('var(--yellow)') });
+  const tri = S('path', { class: 'h', 'data-h': 'size', d: `M${sx - 12},168 L${sx},146 L${sx + 12},168 Z`, style: st2('var(--yellow)', 'var(--ink)', 0.8) });
+  tri.appendChild(document.createElementNS(NS, 'title')).textContent = 'Size';
+  S('circle', { cx: 46, cy: 253, r: 7, style: st2('var(--blue)') });
+  // the decay: a point on the edge, with its time
+  const dy = 193, dx = edge + WDOFF; // (on the curve, at about 0.43 of its height)
+  S('circle', { class: 'h', 'data-h': 'decay', cx: dx, cy: dy, r: 10, style: st2('var(--blue)', 'var(--paper)', 2) });
+  T(dx + 18, dy + 7, W.decay.toFixed(2) + ' s', 20, 'var(--ink)');
+  // the decay over time, the early reflections ticked under it
+  S('rect', { x: 32, y: 321, width: 673, height: 97, style: st2('var(--paper-2)') });
+  const px = tX(W.pre), ex = tX(W.pre + W.decay * 0.9);
+  S('path', { d: `M${px - 20},383 C${px},340 ${px + 30},333 ${px + 80},333 C${(px + ex) / 2},333 ${ex - 40},350 ${ex},383 Z`, style: st2('var(--blue)') + ';opacity:.5' });
+  S('line', { x1: 46, y1: 383, x2: 680, y2: 383, style: st2('none', 'var(--ink)', 1.4) });
+  [[0.01, '10 ms'], [0.1, '100 ms'], [1, '1 s'], [10, '10 s']].forEach(([t, l]) => { S('line', { x1: tX(t), y1: 379, x2: tX(t), y2: 387, style: st2('none', 'var(--ink)', 1.2) }); T(tX(t), 412, l, 12, 'var(--ink-soft)', 'middle'); });
+  ['L', 'R', 'R>L', 'L>R', 'R2', 'L2'].forEach((l, i) => { const x = 48 + i * (6 + W.size * 0.45); S('line', { x1: x, y1: 381, x2: x, y2: 386, style: st2('none', 'var(--ink-soft)', 1.4) }); T(x, 398, l, 10, 'var(--ink-soft)', 'middle'); });
+  S('line', { x1: 46, y1: 352, x2: px, y2: 352, style: st2('none', 'var(--pink)', 2) });
+  S('path', { class: 'h', 'data-h': 'pre', d: `M${px},341 L${px + 11},352 L${px},363 L${px - 11},352 Z`, style: st2('var(--pink)', 'var(--paper)', 1.5) });
+  T(px + 16, 345, Math.round(W.pre * 1000) + ' ms', 12, 'var(--ink-soft)');
+  // GRAIN: points as dense as the sound, the diamond on its edge
+  S('rect', { x: 713, y: 100, width: 134, height: 153, style: st2('var(--paper-2)') });
+  T(723, 120, 'GRAIN', 11, 'var(--ink-soft)', 'start', 500);
+  S('rect', { x: 723, y: 128, width: 113, height: 100, style: st2('var(--blue)') + ';opacity:.6' });
+  const step = 30 - W.dens * 0.17, rad = step * 0.32;
+  for (let y = 128 + step / 2; y < 228; y += step) for (let x = 723 + step / 2 * (((y - 128) / step | 0) % 2 ? 1 : 0.4); x < 836; x += step) S('circle', { cx: x, cy: y, r: rad, style: st2('#ffffff') + ';opacity:.45' });
+  const gy = 228 - W.dens;
+  S('path', { class: 'h', 'data-h': 'dens', d: `M836,${gy - 10} L846,${gy} L836,${gy + 10} L826,${gy} Z`, style: st2('var(--pink)', 'var(--paper)', 1.5) });
+  T(723, 245, Math.round(W.size) + ' m', 12, 'var(--ink)'); T(836, 245, String(Math.round(W.dens)), 12, 'var(--ink)', 'end');
+  // MOTION: how fast (across) and how much (up) the tail moves
+  S('rect', { x: 713, y: 262, width: 134, height: 156, style: st2('var(--paper-2)') });
+  T(723, 282, 'MOTION', 11, 'var(--ink-soft)', 'start', 500);
+  S('rect', { x: 723, y: 292, width: 113, height: 98, style: st2('color-mix(in oklab, var(--paper-2) 80%, var(--ink) 8%)') });
+  const mx = 723 + (W.mot - 1) / 39 * 113, my = 390 - W.depth / 100 * 98;
+  S('path', { class: 'h', 'data-h': 'motion', d: `M${mx},${my - 10} L${mx + 10},${my} L${mx},${my + 10} L${mx - 10},${my} Z`, style: st2('var(--green)', 'var(--paper)', 1.5) });
+  S('circle', { cx: mx + 7, cy: my - 6, r: 3.5, style: st2('var(--green)') });
+  T(723, 409, Math.round(W.mot) + ' ms', 12, 'var(--ink)'); T(836, 409, String(Math.round(W.depth)), 12, 'var(--ink)', 'end');
+  // MIX: a knob, its arc in orange
+  S('rect', { x: 855, y: 100, width: 105, height: 318, style: st2('var(--paper-2)') });
+  const kx = 907, ky = 233, a0 = 135, a1 = a0 + 270 * W.mix;
+  const pt = (a, r) => [kx + r * Math.cos(a * Math.PI / 180), ky + r * Math.sin(a * Math.PI / 180)];
+  const arcD = (from, to, r) => { const [x0, y0] = pt(from, r), [x1, y1] = pt(to, r); return `M${x0},${y0} A${r},${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x1},${y1}`; };
+  S('path', { d: arcD(a0, a0 + 270, 40), style: st2('none', 'var(--rule)', 5) });
+  if (W.mix > 0.005) S('path', { d: arcD(a0, a1, 40), style: st2('none', 'var(--orange)', 5) });
+  S('circle', { class: 'h', 'data-h': 'mix', cx: kx, cy: ky, r: 31, style: st2('var(--ink)') });
+  const [hx0, hy0] = pt(a1, 10), [hx1, hy1] = pt(a1, 25);
+  S('line', { x1: hx0, y1: hy0, x2: hx1, y2: hy1, style: st2('none', 'var(--paper)', 3.5) + ';pointer-events:none' });
+  T(kx, 291, 'MIX', 11, 'var(--ink-soft)', 'middle', 500); T(kx, 310, Math.round(W.mix * 100) + ' %', 15, 'var(--ink)', 'middle');
+  const an = S('g', { class: 'btn', 'data-b': 'analog' });
+  svg('circle', { cx: 890, cy: 324, r: 6, style: st2(W.analog ? 'var(--orange)' : 'none', 'var(--orange)', 1.5) }, an);
+  const at2 = svg('text', { x: 901, y: 328, 'font-size': 11, style: 'fill:var(--ink-soft)' }, an); at2.textContent = 'analog';
+  // presets and REMOVE
+  const btn = (x, w, label, key, fill) => {
+    const b = S('g', { class: 'btn', 'data-b': key });
+    svg('rect', { x, y: 465, width: w, height: 43, style: st2(fill || 'var(--paper)', 'var(--ink)', 2) }, b);
+    const t = svg('text', { x: x + w / 2, y: 494, 'font-size': 20, 'text-anchor': 'middle', style: `fill:${fill ? '#fff' : 'var(--ink)'};letter-spacing:.04em` }, b); t.textContent = label;
+  };
+  btn(13, 40, '◀', 'prev'); btn(59, 381, WPRE[W.preset].name, 'none', 'var(--green)'); btn(446, 41, '▶', 'next'); btn(505, 475, 'REMOVE', 'none');
+  wsvg.setAttribute('aria-label', `Widerschall: ${WPRE[W.preset].name}, decay ${W.decay.toFixed(2)} s, size ${Math.round(W.size)} m, pre-delay ${Math.round(W.pre * 1000)} ms, mix ${Math.round(W.mix * 100)} %`);
+}
+// dragging: each handle moves its own setting; ◀ ▶ glide to a preset
+const wpt = e => { const p = wsvg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(wsvg.getScreenCTM().inverse()); };
+let wdrag = null, wmix0 = 0, wy0 = 0;
+function wset(h, p) {
+  if (h === 'decay') W.decay = xDec(p.x - WDOFF);
+  else if (h === 'size') W.size = xSize(p.x);
+  else if (h === 'pre') W.pre = clamp(xT(p.x), 0, 0.3);
+  else if (h === 'dens') W.dens = clamp(228 - p.y, 0, 100);
+  else if (h === 'motion') { W.mot = clamp(1 + (p.x - 723) / 113 * 39, 1, 40); W.depth = clamp((390 - p.y) / 98 * 100, 0, 100); }
+  else if (h === 'mix') W.mix = clamp(wmix0 + (wy0 - p.y) / 160, 0, 1);
+  wdraw(); wtune();
+}
+function wglide(to) {
+  const from = { ...W }, keys = ['decay', 'size', 'pre', 'dens', 'mot', 'depth', 'mix'], t0 = performance.now();
+  W.preset = to;
+  const step = now => {
+    const u = still ? 1 : clamp((now - t0) / 260, 0, 1), e = 1 - Math.pow(1 - u, 3);
+    keys.forEach(k => { W[k] = from[k] + (WPRE[to][k] - from[k]) * e; });
+    wdraw();
+    if (u < 1) requestAnimationFrame(step); else wtune();
+  };
+  requestAnimationFrame(step);
+}
+wsvg.addEventListener('pointerdown', e => {
+  const h = e.target.closest('[data-h]'), b = e.target.closest('[data-b]');
+  if (b) {
+    const k = b.dataset.b;
+    if (k === 'prev') wglide((W.preset + WPRE.length - 1) % WPRE.length);
+    if (k === 'next') wglide((W.preset + 1) % WPRE.length);
+    if (k === 'analog') { W.analog = !W.analog; wdraw(); wtune(); }
+    return;
+  }
+  if (!h) return;
+  e.preventDefault(); wsvg.setPointerCapture(e.pointerId);
+  wdrag = h.dataset.h; const p = wpt(e); wmix0 = W.mix; wy0 = p.y;
+  if (wdrag !== 'mix') wset(wdrag, p);
+});
+wsvg.addEventListener('pointermove', e => { if (wdrag) wset(wdrag, wpt(e)); });
+const wup = () => { wdrag = null; };
+wsvg.addEventListener('pointerup', wup); wsvg.addEventListener('pointercancel', wup);
+wsvg.addEventListener('dblclick', e => { const h = e.target.closest('[data-h]'); if (!h) return; const p = WPRE[W.preset], k = h.dataset.h; if (k === 'motion') { W.mot = p.mot; W.depth = p.depth; } else if (k === 'dens') W.dens = p.dens; else W[k] = p[k]; wdraw(); wtune(); });
+wdraw();
+
+// the sound: an impulse grown from the settings (early reflections spaced by the size, a tail
+// as long as the decay, as grainy as GRAIN, darkening as it falls), a moving delay for MOTION
+let WA = null, wtimer = 0;
+function wgraph(a) {
+  if (WA) return WA;
+  WA = { in: a.createGain(), dry: a.createGain(), wet: a.createGain(), conv: a.createConvolver(), mod: a.createDelay(0.1), lfo: a.createOscillator(), dep: a.createGain(), warm: a.createBiquadFilter() };
+  WA.warm.type = 'lowshelf'; WA.warm.frequency.value = 300;
+  WA.in.connect(WA.dry); WA.dry.connect(out);
+  WA.in.connect(WA.mod); WA.mod.connect(WA.conv); WA.conv.connect(WA.warm); WA.warm.connect(WA.wet); WA.wet.connect(out);
+  WA.lfo.connect(WA.dep); WA.dep.connect(WA.mod.delayTime); WA.lfo.start();
+  wimpulse(a); wtune();
+  return WA;
+}
+function wimpulse(a) {
+  const sr = a.sampleRate, len = Math.floor(sr * Math.min(8, W.pre + W.decay * 1.1 + 0.05)), buf = a.createBuffer(2, len, sr);
+  const pre = Math.floor(W.pre * sr), dens = 0.04 + Math.pow(W.dens / 100, 2) * 0.96;
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch); let lp = 0;
+    for (let i = 0; i < 6; i++) { const at = pre + Math.floor(sr * (0.004 + W.size * 0.0004 * (i + 1) * (1 + 0.13 * ch))); if (at < len) d[at] += (i % 2 === ch ? 0.7 : 0.4) * (1 - i * 0.12); }
+    for (let i = pre; i < len; i++) {
+      const t = (i - pre) / sr, fall = Math.exp(-6.9 * t / W.decay);
+      const c = 0.5 - 0.42 * Math.min(1, t / W.decay);           // darker as it falls
+      const x = Math.random() < dens ? (Math.random() * 2 - 1) / Math.sqrt(dens) : 0;
+      lp += c * (x - lp); d[i] += lp * fall * 0.35 * Math.min(1, t / 0.02 + 0.1);
+    }
+  }
+  WA.conv.buffer = buf;
+}
+function wtune() {
+  if (!WA) return;
+  const a = ac, t = a.currentTime;
+  WA.wet.gain.setTargetAtTime(Math.sin(W.mix * Math.PI / 2) * 1.4, t, 0.05);
+  WA.dry.gain.setTargetAtTime(Math.cos(W.mix * Math.PI / 2), t, 0.05);
+  WA.mod.delayTime.setTargetAtTime(W.mot / 1000, t, 0.05);
+  WA.lfo.frequency.setTargetAtTime(0.2 + W.depth / 100 * 1.3, t, 0.05);
+  WA.dep.gain.setTargetAtTime(Math.min(W.mot / 1000 * 0.9, 0.002 * W.depth / 100 + 0.0002), t, 0.05);
+  WA.warm.gain.setTargetAtTime(W.analog ? 3 : 0, t, 0.05);
+  clearTimeout(wtimer); wtimer = setTimeout(() => wimpulse(a), 140);
+}
+const WPHRASE = [[0, 67], [1, 71], [1.5, 74], [2, 79], [4, 72], [5, 76], [5.5, 79], [6, 84]];
+$('[data-play="wider"]').addEventListener('click', e => {
+  const a = want(); if (!a) return; wgraph(a);
+  toggle(e.currentTarget, { beats: 12, bpm: 76, onEighth: (b, when) => WPHRASE.filter(n => n[0] === b).forEach(n => glock(n[1] - 12, 0.8, when, WA.in)) });
+});
+
 /* ───────────── the title page's forms ───────────── */
 if (!still) {
   const forms = $$('.f');

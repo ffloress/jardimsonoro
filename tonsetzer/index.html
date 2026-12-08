@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/bravura-tonsetzer.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261207a">
+<link rel="stylesheet" href="style.css?v=20261207b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tonsetzer Musikkomponist DAW","url":"https://jardimsonoro.com/tonsetzer/","image":"https://jardimsonoro.com/tonsetzer/img/score.webp","applicationCategory":"MultimediaApplication","applicationSubCategory":"Digital audio workstation","operatingSystem":"macOS, iPadOS, iOS, Linux","publisher":{"@type":"Organization","name":"Jardim Sonoro","url":"https://jardimsonoro.com/"}}</script>
 </head>
 <body>
@@ -160,8 +160,10 @@
     <header class="head"><span class="mark" aria-hidden="true">D</span>
       <h2 id="d-h">Effects and the mixer</h2></header>
     <p class="prose">The built-in effects take a song all the way to a professional master: a luxurious reverb, drives, limiters and clippers, and a technical, detailed mixer.</p>
-    <figure class="demo shot">
-      <img src="img/widerschall.webp" width="1000" height="525" loading="lazy" alt="Widerschall, the reverb: a map of the room, its decay, grain and motion, and the mix">
+    <figure class="demo wider-demo">
+      <div class="bar-row"><button class="chip play" type="button" data-play="wider" aria-label="Play">▶</button></div>
+      <div class="wider" id="wider" role="group" aria-label="Widerschall, the reverb: a map of the room, its decay, grain and motion, and the mix"></div>
+      <figcaption>Widerschall, simplified. Drag the decay (the blue point on the room's edge), the room's size (the yellow triangle), the pre-delay (the pink diamond under it), the grain, the motion and MIX; ◀ ▶ step through presets. Press ▶ to hear a phrase in it.</figcaption>
     </figure>
     <figure class="demo mixer-demo">
       <div class="bar-row"><button class="chip play" type="button" data-play="mixer" aria-label="Play">▶</button></div>
@@ -224,6 +226,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261207a" defer></script>
+<script src="app.js?v=20261207b" defer></script>
 </body>
 </html>

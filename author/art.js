@@ -1,6 +1,6 @@
 /* About the author: the chapters' pictures, abstract and moving slowly.
    I   rows of coffee on red earth, under a tall knight of a shape (Roland of Bremen);
-   II  Kandinsky's questionnaire at the Bauhaus: a triangle, a square, a circle, and their colours;
+   II  a school full of colour: a triangle, a square, a circle, changing places;
    III a spectrogram, as IRCAM taught to look at sound, and a wave across it;
    IV  bits on a grid, and a circle that closes;
    V   a double helix, read base by base.
@@ -27,7 +27,7 @@
     return t => rows.forEach(r => r.setAttribute('stroke-dashoffset', -t * 0.012));
   });
 
-  // II · school: the three forms change places and colours, as the questionnaire asked
+  // II · school: the three forms change places and colours
   scene('art-school', s => {
     el('rect', { x: 0, y: 0, width: 320, height: 240, fill: C('paper-2') }, s);
     const cols = [C('yellow'), C('red'), C('blue')];

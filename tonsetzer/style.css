@@ -239,6 +239,13 @@ input[type="range"] { accent-color: var(--ink); width: 160px; }
 .strip .msr { display: flex; gap: 3px; }
 .strip .msr span { flex: 1; text-align: center; font: 600 10px var(--sans); border: 1px solid var(--line); padding: 2px 0; }
 
+/* Widerschall, drawn and played */
+.wider { max-width: 860px; border: 1.5px solid var(--ink); background: var(--paper); }
+.wider svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wider .h { cursor: grab; } .wider .h:active { cursor: grabbing; }
+.wider .btn { cursor: pointer; }
+.wider text { font-family: var(--sans); }
+
 /* smaller things */
 .facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px 36px; max-width: 64rem; }
 .facts li { border-top: 2px solid var(--ink); padding-top: 12px; }
