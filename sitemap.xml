@@ -193,76 +193,10 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 
 <!-- audio:begin -->
-<url>
-  <loc>https://jardimsonoro.com/opensource/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.9</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/youth106/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/soundhack3000/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/th0nk3000/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/riverrun3k/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/deepphasenine3k/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/roger3k/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/follo3k/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/orbit3k/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/magnitude/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://jardimsonoro.com/opensource/periscope3k/</loc>
-  <lastmod>2026-12-07T18:52:03+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
-</url>
 <!-- audio:end -->
 
   <url><loc>https://jardimsonoro.com/author/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://jardimsonoro.com/instruments/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://jardimsonoro.com/instruments/harmonices/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://jardimsonoro.com/harmonices/</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>
 
