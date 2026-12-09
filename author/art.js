@@ -106,25 +106,6 @@
     };
   });
 
-  // coda: a seed, and the three forms growing from it
-  scene('art-coda', s => {
-    const seedC = el('circle', { cx: 300, cy: 120, r: 8, fill: C('earth') }, s);
-    const forms = [
-      el('polygon', { points: '0,-40 36,24 -36,24', fill: C('yellow') }, s),
-      el('rect', { x: -30, y: -30, width: 60, height: 60, fill: C('red') }, s),
-      el('circle', { r: 32, fill: C('blue') }, s),
-    ];
-    el('line', { x1: 40, y1: 152, x2: 560, y2: 152, stroke: C('ink'), 'stroke-width': 3 }, s);
-    return t => {
-      const k = (t / 1000) % 9, g = Math.min(1, k / 3);
-      forms.forEach((f, i) => {
-        const x = 300 + (i - 1) * 150 * g, y = 108 - 30 * Math.sin(Math.min(1, Math.max(0, k / 3 - i * 0.15)) * Math.PI / 2) * g, sc = 0.2 + 0.8 * g;
-        f.setAttribute('transform', `translate(${x} ${y + 10}) scale(${sc}) rotate(${(t / 60 + i * 30) % 360 * (i === 1 ? 0.2 : 0)})`);
-      });
-      seedC.setAttribute('r', 8 * (1 - g) + 3);
-    };
-  });
-
   // only what is on screen moves
   const io = new IntersectionObserver(es => es.forEach(e => { const sc = scenes.find(x => x.s === e.target); if (sc) sc.on = e.isIntersecting; }), { rootMargin: '80px' });
   scenes.forEach(sc => { sc.tick(4000); io.observe(sc.s); });
