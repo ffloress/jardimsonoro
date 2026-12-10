@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE8D8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1D1B" media="(prefers-color-scheme: dark)">
+<title>Kinetophon · Molecular Loop Engine</title>
+<meta name="description" content="Kinetophon is a looping and delay effect plugin with eleven subjects and forty-four algorithms, a sound engine ported from a digital multi-effect's firmware, and an analog output stage. AU, VST3, CLAP, standalone and iPad.">
+<link rel="canonical" href="https://jardimsonoro.com/kinetophon/">
+<meta property="og:title" content="Kinetophon · Molecular Loop Engine">
+<meta property="og:description" content="Eleven subjects, forty-four algorithms, a loop buffer you can see, and a Neve-style output stage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jardimsonoro.com/kinetophon/">
+<meta property="og:image" content="https://jardimsonoro.com/kinetophon/img/screen-wide.webp">
+<meta property="og:site_name" content="Jardim Sonoro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261210">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kinetophon","url":"https://jardimsonoro.com/kinetophon/","image":"https://jardimsonoro.com/kinetophon/img/screen-wide.webp","applicationCategory":"MultimediaApplication","applicationSubCategory":"Audio effect plugin","operatingSystem":"macOS, iPadOS","publisher":{"@type":"Organization","name":"Jardim Sonoro","url":"https://jardimsonoro.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#a">Skip to the page</a>
+
+<header class="top">
+  <a class="house" href="/">Jardim Sonoro</a>
+  <nav aria-label="Sections">
+    <a href="#a">Subjects</a><a href="#b">The buffer</a><a href="#c">Exact</a><a href="#d">Analog</a><a href="#f">Get it</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- The title page -->
+<section class="title" aria-labelledby="wordmark">
+  <div class="forms" aria-hidden="true">
+    <span class="f f-ring"></span><span class="f f-square"></span><span class="f f-tri"></span><span class="f f-disc"></span>
+  </div>
+  <div class="wrap">
+    <p class="kicker">AU · VST3 · CLAP · Standalone · iPad</p>
+    <h1 id="wordmark" class="wordmark"><span class="mk" aria-hidden="true"><i class="m-ring"></i><i class="m-sq"></i><i class="m-tri"></i></span>kinetophon</h1>
+    <p class="sub"><span>MOLECULAR LOOP ENGINE</span></p>
+    <p class="lede">Kinetophon listens to what you play, keeps the last thirty-two seconds, and plays it back as loops, grains, glides, chains and delay taps. The interface is a shelf of old science paperbacks.</p>
+  </div>
+</section>
+
+<!-- the plugin, as it is -->
+<section class="shot-sec" aria-label="Kinetophon's editor">
+  <div class="wrap">
+    <figure class="shot"><picture><source media="(max-width: 700px)" srcset="img/screen-tall.webp?v=20261210" width="780" height="1688"><img src="img/screen-wide.webp?v=20261210" width="1600" height="1139" alt="Kinetophon's editor on the subject Chain Reactions: three knobs on the left, a tree of onsets in the middle with the loop buffer drawn under it as a waveform, filter, time, mix and space on the right, and the looper along the bottom"></picture></figure>
+  </div>
+</section>
+
+<!-- A · subjects -->
+<section class="sec" id="a" aria-labelledby="a-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">A</span>
+      <h2 id="a-h">Eleven subjects, four volumes each</h2></header>
+    <p class="prose">Each algorithm is a book. The subject is the title on the cover and the figure on it, a figure that moves with the sound; the volume is how that subject is played. Eleven subjects and four volumes make forty-four algorithms. Choose one.</p>
+    <div class="shelf" id="shelf" role="radiogroup" aria-label="Subject"></div>
+    <div class="volumes" id="volumes" aria-live="polite"></div>
+    <div class="covers">
+      <figure><img src="img/cover-harmonic.webp?v=20261210" width="1600" height="1139" loading="lazy" alt="The subject Harmonic Series: concentric rings of loops at several speeds"><figcaption>Harmonic Series: loops at several speeds, as rings.</figcaption></figure>
+      <figure><img src="img/cover-diffusion.webp?v=20261210" width="1600" height="1139" loading="lazy" alt="The subject Diffusion: grains scattered in a cloud"><figcaption>Diffusion: the grains, scattered.</figcaption></figure>
+      <figure><img src="img/cover-optics.webp?v=20261210" width="1600" height="1139" loading="lazy" alt="The subject Optics: a beam of light through a prism, spread into bands"><figcaption>Optics: the taps, through a prism.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- B · the buffer -->
+<section class="sec quiet" id="b" aria-labelledby="b-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">B</span>
+      <h2 id="b-h">The buffer, as a waveform</h2></header>
+    <p class="prose">Under the figure, one strip shows the memory: the thirty-two seconds Kinetophon keeps, left to right, as the shape of the audio in it. A bar is the head that writes. The colour of a stretch says what is happening to it.</p>
+    <figure class="demo">
+      <div class="bar-row">
+        <button class="chip play" type="button" id="buf-play" aria-pressed="false" aria-label="Play the animation">▶</button>
+        <span class="key"><i class="k-ink"></i>recorded</span>
+        <span class="key"><i class="k-blue"></i>playing</span>
+        <span class="key"><i class="k-red"></i>recording</span>
+        <span class="key"><i class="k-ochre"></i>about to be replaced</span>
+      </div>
+      <canvas id="buf" width="1040" height="120" role="img" aria-label="An animation of the loop buffer: a waveform whose stretches are coloured by what is recorded, played, being recorded, and about to be recorded over, with a bar for the write head"></canvas>
+      <figcaption>An illustration, not a recording. In the plugin the strip follows the real memory, block by block.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- C · exact -->
+<section class="sec" id="c" aria-labelledby="c-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">C</span>
+      <h2 id="c-h">The sound is not an imitation</h2></header>
+    <p class="prose">The engine is a port of a digital multi-effect's firmware. Every DSP routine was transcribed by hand from the original machine code, and the control code was translated mechanically and then restructured into readable Rust. Each step is checked bit for bit against an emulator running the original: the output of every algorithm, on several inputs and knob settings, is identical before and after.</p>
+    <ul class="facts">
+      <li><b>44 algorithms</b> checked on every change, 2376 cases, none differing</li>
+      <li><b>Real time</b>: no allocation, lock or file access while it plays, and a test that proves it</li>
+      <li><b>Light</b>: about 140 times faster than real time at 48 kHz</li>
+      <li><b>Switching keeps the loop</b>: change the subject and the recorded sound stays</li>
+      <li><b>A modulator on every knob</b>: an LFO or a peak follower, with its own shape, rate and depth</li>
+    </ul>
+  </div>
+</section>
+
+<!-- D · analog -->
+<section class="sec quiet" id="d" aria-labelledby="d-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">D</span>
+      <h2 id="d-h">An analog stage at the end</h2></header>
+    <p class="prose">After the engine there is an output channel modelled on a Neve line stage: a class-A amplifier, and an output transformer whose iron saturates. <b class="c-red">Red</b> lets the transformer's harmonics bloom in the upper mids and highs, an airy edge. <b class="c-blue">Blue</b> lets them bloom in the lows, for weight. <i>Texture</i> says how much, and <i>Drive</i> how hard the stage is pushed. All of it runs oversampled.</p>
+    <p class="prose">With Silk off the stage is out of the path altogether: the sound is the engine's, bit for bit.</p>
+  </div>
+</section>
+
+<!-- E · every screen -->
+<section class="sec" id="e" aria-labelledby="e-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">E</span>
+      <h2 id="e-h">On every screen, in time with the song</h2></header>
+    <div class="two">
+      <div>
+        <p class="prose">On a wide window the editor shows everything at once. On a tall one, a phone held upright, it becomes a single column: the cover, the buffer, and two tabs, <i>Sound</i> and <i>Tone</i>, for the controls you reach for less. The looper's transport stays at the bottom, in reach of a thumb.</p>
+        <p class="prose"><b>Sync</b> follows the host: it takes the song's tempo and each beat, and the modulators can lock to it. Or tap a tempo yourself.</p>
+        <ul class="facts one">
+          <li>A looper: record, play, dub, undo, erase, with fade and speed</li>
+          <li>Tap, hold and reverse</li>
+          <li>Global or per subject: the same settings for every subject, or each keeping its own</li>
+          <li>A preset browser: the atlas of all forty-four</li>
+        </ul>
+      </div>
+      <figure class="phone"><img src="img/screen-tall.webp?v=20261210" width="780" height="1688" loading="lazy" alt="Kinetophon in a tall window: the selector and arrows, the cover, the buffer, the volumes, the analog stage, the Sound and Tone tabs and the looper's transport"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- F · where -->
+<section class="sec quiet" id="f" aria-labelledby="f-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">F</span>
+      <h2 id="f-h">Where to get it</h2></header>
+    <p class="prose">Kinetophon is not out yet. It is being tested in hosts on the Mac, and the iPad app and AUv3 are on their way. When there is something to download, it will be here.</p>
+    <div class="badges">
+      <span class="soon">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="fin" aria-hidden="true"><span class="bar thin"></span><span class="bar thick"></span></p>
+    <p><b>Kinetophon</b> is made by <a href="/">Jardim Sonoro</a>.</p>
+    <nav class="links" aria-label="More"><a href="/tonsetzer/">Tonsetzer</a><a href="/harmonices/">Harmonices</a><a href="/author/">About the Author</a><a href="/contato/">Support</a></nav>
+  </div>
+</footer>
+
+<script src="app.js?v=20261210" defer></script>
+</body>
+</html>
