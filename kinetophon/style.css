@@ -1,13 +1,13 @@
 /* Kinetophon · the page: the paper and the primaries of the plugin's own interface. */
 :root {
-  --paper: #EFE8D8; --paper-2: #E4DBC6; --ink: #1B1B19; --ink-soft: #6A6458; --rule: #CFC5AE; --line: #A89F8A;
-  --red: #D9442B; --yellow: #ECB21E; --blue: #1E5AA0; --teal: #1F8A7E; --olive: #8C9A2C; --magenta: #C23B78; --orange: #E87A22; --ochre: #C58A12;
+  --paper: #E9E1CE; --paper-2: #DED5BE; --ink: #25231F; --ink-soft: #665F52; --rule: #C4BAA2; --line: #A89F8A;
+  --red: #C55347; --yellow: #E2B540; --blue: #1C4286; --teal: #00978D; --olive: #819238; --magenta: #BF5892; --orange: #C16B27; --ochre: #C58A12;
   --gutter: clamp(20px, 5vw, 72px); --measure: 40rem;
   --sans: "Jost", "Futura", system-ui, sans-serif; --display: "Josefin Sans", "Futura", system-ui, sans-serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #1E1D1B; --paper-2: #262522; --ink: #ECE7DA; --ink-soft: #A9A396; --rule: #3A3833; --line: #55524B; --blue: #5C9CBF; --red: #E8573F; }
+  :root { --paper: #1B1C1B; --paper-2: #232422; --ink: #E2DAC6; --ink-soft: #9A927F; --rule: #3A3B37; --line: #55524B; --blue: #6D9BDB; --red: #E0705F; --yellow: #E6BE55; --teal: #3BB5A8; --olive: #9DB04F; --magenta: #D480AE; --orange: #E08A44; }
 }
 @media (prefers-contrast: more) { :root { --ink-soft: var(--ink); --rule: var(--ink-soft); --line: var(--ink); } }
 
@@ -115,3 +115,6 @@ h2 { font: 700 clamp(26px, 2.4vw + 12px, 42px)/1.1 var(--display); margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 14px; }
 
 @media (max-width: 700px) { .forms { display: none; } .title { min-height: 0; padding: 48px 0 40px; } .shot img { max-width: 360px; margin: 0 auto; } }
+
+.wordmark { display: block; } .wm-svg { display: block; width: min(100%, 860px); height: auto; overflow: visible; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
