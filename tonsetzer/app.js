@@ -1,6 +1,6 @@
 // Tonsetzer · the page. Every demonstration here behaves as the app does, in miniature: the score
-// breaking into systems, the pencil and its ghost, REC with a bar of count-in, TON's keys and
-// stages, three KLANG cards, Sätze linked, a mixer. Sound is made in the browser (Web Audio),
+// breaking into systems, the pencil and its ghost, REC with a bar of count-in, TON's keys,
+// stages, pads and drummers, seven KLANG cards, Sätze linked, a mixer. Sound is made in the browser (Web Audio),
 // only after a click, and never by itself.
 (() => {
 'use strict';
@@ -358,18 +358,378 @@ $('#rec').addEventListener('click', e => {
 wDraw();
 
 
+/* ───────────── C · TON ───────────── */
+const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const QUAL = [ // intervals → suffix, in order of preference
+  [[0, 4, 7], ''], [[0, 3, 7], 'm'], [[0, 4, 7, 10], '7'], [[0, 4, 7, 11], 'maj7'], [[0, 3, 7, 10], 'm7'],
+  [[0, 3, 6, 10], 'ø'], [[0, 3, 6, 9], '°7'], [[0, 3, 6], '°'], [[0, 4, 8], '+'], [[0, 5, 7], 'sus4'], [[0, 2, 7], 'sus2'],
+  [[0, 4, 7, 9], '6'], [[0, 3, 7, 9], 'm6'], [[0, 2, 4, 7], 'add9'], [[0, 2, 4, 7, 10], '9'], [[0, 2, 4, 7, 11], 'maj9'],
+  [[0, 2, 3, 7, 10], 'm9'], [[0, 5, 7, 10], '7sus4'], [[0, 4, 10], '7'], [[0, 3, 10], 'm7'], [[0, 4, 11], 'maj7'],
+  [[0, 2, 4, 7, 9], '6/9'], [[0, 2, 4, 9, 10], '13'], [[0, 2, 5, 7, 10], '11'],
+];
+function nameChord(midis) {
+  if (midis.length < 2) return null;
+  const bass = Math.min(...midis) % 12, pcs = [...new Set(midis.map(m => m % 12))];
+  if (pcs.length < 2) return null;
+  let best = null;
+  for (const r of pcs) {
+    const iv = pcs.map(p => (p - r + 12) % 12).sort((a, b) => a - b);
+    QUAL.forEach(([q, suf], k) => {
+      const all = q.every(x => iv.includes(x)), extra = iv.filter(x => !q.includes(x)).length;
+      if (!all || extra) return;
+      const score = k + (r === bass ? 0 : 6);
+      if (!best || score < best.score) best = { score, name: NAMES[r] + suf + (r === bass ? '' : '/' + NAMES[bass]) };
+    });
+  }
+  return best ? best.name : null;
+}
+const SUFFIX = { '': [0, 4, 7], 'maj': [0, 4, 7], 'm': [0, 3, 7], 'min': [0, 3, 7], '-': [0, 3, 7], 'dim': [0, 3, 6], '°': [0, 3, 6], 'aug': [0, 4, 8], '+': [0, 4, 8],
+  'sus': [0, 5, 7], 'sus4': [0, 5, 7], 'sus2': [0, 2, 7], '7': [0, 4, 7, 10], 'maj7': [0, 4, 7, 11], 'M7': [0, 4, 7, 11], 'Δ': [0, 4, 7, 11], 'Δ7': [0, 4, 7, 11],
+  'm7': [0, 3, 7, 10], '-7': [0, 3, 7, 10], 'min7': [0, 3, 7, 10], 'ø': [0, 3, 6, 10], 'ø7': [0, 3, 6, 10], 'm7b5': [0, 3, 6, 10], 'dim7': [0, 3, 6, 9], '°7': [0, 3, 6, 9],
+  '6': [0, 4, 7, 9], 'm6': [0, 3, 7, 9], '9': [0, 4, 7, 10, 14], 'maj9': [0, 4, 7, 11, 14], 'm9': [0, 3, 7, 10, 14], 'add9': [0, 4, 7, 14], '7sus': [0, 5, 7, 10], '7sus4': [0, 5, 7, 10],
+  '11': [0, 7, 10, 14, 17], '13': [0, 4, 10, 14, 21], '6/9': [0, 4, 9, 14] };
+function parseChord(text) {
+  const t = text.trim().replace('♯', '#').replace('♭', 'b');
+  const mm = /^([A-Ga-g])([#b]?)(.*?)(?:\/([A-Ga-g])([#b]?))?$/.exec(t);
+  if (!mm) return null;
+  const pc = (l, acc) => ({ c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }[l.toLowerCase()] + (acc === '#' ? 1 : acc === 'b' ? -1 : 0) + 12) % 12;
+  const iv = SUFFIX[mm[3]]; if (!iv) return null;
+  const root = pc(mm[1], mm[2]), bass = mm[4] ? pc(mm[4], mm[5]) : null;
+  const low = 60 + (bass ?? root);
+  const notes = iv.map(x => { let m = 60 + root + x; while (m <= low && !(bass == null && x === 0)) m += 12; while (m > low + 23) m -= 12; return m; });
+  if (bass != null) notes.unshift(low);
+  return [...new Set(notes)].sort((a, b) => a - b);
+}
+const SCALES = [
+  ['C MAJOR', 0, [0, 2, 4, 5, 7, 9, 11]], ['D DORIAN', 2, [0, 2, 3, 5, 7, 9, 10]],
+  ['A MINOR PENT.', 9, [0, 3, 5, 7, 10]], ['C BLUES', 0, [0, 3, 5, 6, 7, 10]],
+];
+// the styles: a chord of the key on the degree, as scale steps above it (C major)
+const STYLES = [
+  ['TONAL', () => [0, 2, 4]], ['POP', d => (d === 0 || d === 3 ? [0, 2, 4, 8] : [0, 2, 4, 7])], ['NUSOUL', () => [0, 2, 4, 6, 8]],
+  ['BELLEPOQUE', () => [0, 4, 5, 8, 9]], ['BOSSA', () => [0, 2, 6, 8]], ['BEBOP', () => [0, 2, 6, 8, 12]],
+  ['DUKE', () => [0, 2, 4, 5]], ['WONDER', () => [0, 3, 4, 6, 10]], ['ELTON', () => [-7, 0, 2, 4]], ['HOUSE', () => [2, 4, 6, 8]],
+];
+const SWINGS = [0.5, 0.54, 0.58, 0.62, 0.66, 0.71, 0.75];
+const ton = { mode: 0, scale: 0, style: 0, arp: false, swing: 0, latch: false, pads: false };
+const LO = 60, narrow = matchMedia('(max-width: 640px)');
+const tonDemo = $('#ton-demo'), tonBox = $('#ton');
+let keyEls = {};
+function buildTon() {
+  const oct = narrow.matches ? 1 : 2, hi = LO + oct * 12;
+  tonBox.replaceChildren(); keyEls = {};
+  const top = document.createElement('div'), bot = document.createElement('div');
+  top.className = bot.className = 'row';
+  const naturals = []; for (let m = LO; m <= hi; m++) if (![1, 3, 6, 8, 10].includes(m % 12)) naturals.push(m);
+  top.style.gridTemplateColumns = bot.style.gridTemplateColumns = `repeat(${naturals.length * 2}, 1fr)`;
+  naturals.forEach((m, i) => {
+    const k = mkKey(m); k.style.gridColumn = `${i * 2 + 1} / span 2`; bot.appendChild(k);
+    const s = m + 1;
+    if ([0, 2, 5, 7, 9].includes(m % 12) && s <= hi) { const ks = mkKey(s, true); ks.style.gridColumn = `${i * 2 + 2} / span 2`; top.appendChild(ks); }
+  });
+  tonBox.append(top, bot); paintTon();
+}
+function mkKey(m, sharp) {
+  const k = document.createElement('div');
+  k.className = 'key' + (sharp ? ' sharp' : ''); k.dataset.m = m;
+  k.innerHTML = `<i class="fill"></i><span class="nm">${NAMES[m % 12]}${m % 12 === 0 ? Math.floor(m / 12) - 1 : ''}</span>`;
+  keyEls[m] = k; return k;
+}
+narrow.addEventListener?.('change', buildTon);
+const sounding = new Map(); // midi → voice
+const pressed = new Map();  // pointer or key → input midi
+let lastChord = null, liveTimer = 0, arpTimer = null, arpStep = 0, arpNote = null, ghostKeys = [], curVel = 0.7, arpNotes = [];
+function stageOut(inputs) {
+  let notes = [...inputs];
+  if (ton.mode === 1) {
+    const [, root, steps] = SCALES[ton.scale];
+    const ok = m => steps.includes(((m - root) % 12 + 12) % 12);
+    notes = notes.map(m => { let lo = m, hi = m; while (!ok(lo)) lo--; while (!ok(hi)) hi++; return m - lo <= hi - m ? lo : hi; });
+  } else if (ton.mode === 2) {
+    const C = [0, 2, 4, 5, 7, 9, 11];
+    notes = notes.flatMap(m => {
+      let d = diat(m); if (!C.includes(m % 12)) d = diat(m - 1);
+      const deg = ((d % 7) + 7) % 7;
+      return STYLES[ton.style][1](deg).map(st => fromDiat(d + st));
+    });
+  }
+  return [...new Set(notes)].sort((a, b) => a - b);
+}
+function refreshTon() {
+  const inputs = [...new Set(pressed.values())];
+  if (ton.arp) {
+    // the latch keeps what was played after the keys are let go; new keys replace it
+    if (inputs.length || !ton.latch) arpNotes = stageOut(inputs);
+    ensureArp(); paintTon(); readChord(arpNotes, inputs.length > 0); return;
+  }
+  const want_ = stageOut(inputs);
+  for (const [m, v] of sounding) if (!want_.includes(m)) { v?.off(); sounding.delete(m); }
+  for (const m of want_) if (!sounding.has(m)) sounding.set(m, keyVoice(m, curVel));
+  paintTon(); readChord(want_, inputs.length > 0);
+}
+function readChord(notes, live) {
+  const nm = nameChord(notes), box = $('#chordbox'), inp = $('#chord-in');
+  if (nm && nm !== lastChord) { lastChord = nm; if (document.activeElement !== inp) inp.value = nm; ghostKeys = []; }
+  box.classList.toggle('live', live);
+  clearTimeout(liveTimer); if (live) liveTimer = setTimeout(() => box.classList.remove('live'), 600);
+}
+function paintTon() {
+  const [, root, steps] = SCALES[ton.scale];
+  for (const m in keyEls) {
+    const k = keyEls[m], mm = +m, rel = ((mm - root) % 12 + 12) % 12;
+    k.classList.toggle('down', ton.arp ? arpNote === mm : sounding.has(mm));
+    k.classList.toggle('ghost', ghostKeys.includes(mm));
+    k.classList.toggle('inscale', ton.mode === 1 && steps.includes(rel) && rel !== 0);
+    k.classList.toggle('root', ton.mode === 1 && rel === 0);
+    k.classList.toggle('out', ton.mode === 1 && !steps.includes(rel));
+  }
+}
+function ensureArp() {
+  if (!ton.arp) { clearTimeout(arpTimer); arpTimer = null; arpNote = null; return; }
+  if (arpTimer || !arpNotes.length) return;
+  const stepDur = 60 / 112 / 2;
+  const tick = () => {
+    if (!ton.arp || !arpNotes.length) { arpTimer = null; arpNote = null; paintTon(); return; }
+    const m = arpNotes[arpStep % arpNotes.length]; arpStep++;
+    arpNote = m; const v = keyVoice(m, curVel); setTimeout(() => v?.off(), stepDur * 700); paintTon();
+    const sw = SWINGS[ton.swing], d = arpStep % 2 === 1 ? stepDur * 2 * sw : stepDur * 2 * (1 - sw);
+    arpTimer = setTimeout(tick, d * 1000);
+  };
+  tick();
+}
+tonBox.addEventListener('pointerdown', e => {
+  const k = e.target.closest('.key'); if (!k) return; e.preventDefault(); want();
+  tonBox.setPointerCapture(e.pointerId);
+  const r = k.getBoundingClientRect(); curVel = clamp(1 - (e.clientY - r.top) / r.height, 0.15, 1) * 0.85 + 0.15;
+  k.style.setProperty('--vel', Math.round(curVel * 100) + '%');
+  pressed.set('p' + e.pointerId, +k.dataset.m); refreshTon();
+});
+tonBox.addEventListener('pointermove', e => {
+  if (!pressed.has('p' + e.pointerId)) return;
+  const k = document.elementFromPoint(e.clientX, e.clientY)?.closest('.key'); if (!k) return;
+  const m = +k.dataset.m; if (pressed.get('p' + e.pointerId) === m) return;
+  pressed.set('p' + e.pointerId, m); refreshTon();
+});
+const upPtr = e => { if (pressed.delete('p' + e.pointerId)) refreshTon(); };
+tonBox.addEventListener('pointerup', upPtr); tonBox.addEventListener('pointercancel', upPtr);
+$('#ton-mode').addEventListener('click', e => {
+  ton.mode = (ton.mode + 1) % 3; const b = e.currentTarget, o = $('#ton-opt');
+  b.textContent = ['OFF', 'SCALE', 'CHORDS'][ton.mode];
+  b.className = 'chip piano-only' + ['', ' mode-scale', ' mode-chords'][ton.mode];
+  o.disabled = ton.mode === 0; o.textContent = ton.mode === 1 ? SCALES[ton.scale][0] : ton.mode === 2 ? STYLES[ton.style][0] : 'SCALE · STYLE';
+  refreshTon();
+});
+$('#ton-opt').addEventListener('click', e => {
+  if (ton.mode === 1) ton.scale = (ton.scale + 1) % SCALES.length; else ton.style = (ton.style + 1) % STYLES.length;
+  e.currentTarget.textContent = ton.mode === 1 ? SCALES[ton.scale][0] : STYLES[ton.style][0]; refreshTon();
+});
+$('#ton-arp').addEventListener('click', e => {
+  ton.arp = !ton.arp; e.currentTarget.setAttribute('aria-pressed', String(ton.arp));
+  $('#ton-swing').disabled = $('#ton-latch').disabled = !ton.arp;
+  for (const [, v] of sounding) v?.off(); sounding.clear(); arpStep = 0; arpNotes = []; refreshTon();
+});
+$('#ton-swing').addEventListener('click', e => { ton.swing = (ton.swing + 1) % SWINGS.length; e.currentTarget.textContent = `SWING ${Math.round(SWINGS[ton.swing] * 100)}%`; });
+$('#ton-latch').addEventListener('click', e => {
+  ton.latch = !ton.latch; e.currentTarget.setAttribute('aria-pressed', String(ton.latch));
+  if (!ton.latch && !pressed.size) { arpNotes = []; refreshTon(); }
+});
+$('#chord-in').addEventListener('input', e => { ghostKeys = parseChord(e.target.value) || []; paintTon(); });
+buildTon();
+
+/* the drum pads, and the drummers: each pad a part of a style, on a grid of steps ('.' rest,
+   'g' ghost, 'o' soft, 'x' played, 'X' accent), as in the app */
+const PADS = [['KICK', 36], ['SNARE', 38], ['HAT', 42], ['OPEN HAT', 46], ['HIGH TOM', 50], ['LOW TOM', 45], ['CRASH', 49], ['RIDE', 51]];
+const SLOTS = ['GROOVE', 'GROOVE 2', 'GROOVE 3', 'GROOVE 4', 'FILL', 'FILL 2', 'BREAK', 'ENDING'];
+// [beats, steps, [[note, line], …]]
+const P = (beats, steps, lines) => ({ beats, steps, lines });
+const DRUMMERS = [
+  ['CHAD', 'Funk rock, after Chad Smith', {
+    grooves: [
+      P(4, 16, [[42, 'x.x.x.x.x.x.x.x.'], [38, '....X.g.....X.g.'], [36, 'x.....x.x.......']]),
+      P(4, 16, [[42, 'XoxoXoxoXoxoXoxo'], [38, '....X..g.g..X...'], [36, 'x..x..x...x.....']]),
+      P(4, 16, [[42, 'x.x.x.x.x.x.x...'], [46, '..............x.'], [38, '....X.......X...'], [36, 'x.x...x...x..x..']]),
+      P(4, 16, [[53, 'x.x.x.x.x.x.x.x.'], [38, '....X.......X...'], [36, 'x.....x.x.....x.']]),
+    ],
+    fills: [
+      P(4, 16, [[42, 'x.x.x.x.........'], [38, '....xxxx........'], [50, '........xx......'], [47, '..........xx....'], [43, '............xxXX'], [36, 'x.......x.......']]),
+      P(4, 16, [[38, 'x.g.X.g.xxxxXXXX'], [36, 'x..x..x.........']]),
+    ] }],
+  ['TITO', 'Mambo and cha-cha-chá, after Tito Puente', {
+    grooves: [
+      P(8, 32, [[75, 'x.....x.....x.......x...x.......'], [56, 'X.x.x.x.X.x.x.x.X.x.x.x.X.x.x.x.'], [66, '....x.......x.......x.......x...'], [36, '......x.....x.........x.....x...']]),
+      P(4, 16, [[56, 'x...x...x...x...'], [73, 'x.xx..x.x.xx..x.'], [66, '............x.x.'], [36, 'x.......x.......']]),
+      P(4, 16, [[60, 'x.xgx.xgx.xgx.xg'], [61, '...o.......o....'], [75, 'x..x...x........'], [36, '......x.....x...']]),
+      P(8, 32, [[53, 'x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.'], [75, '....x...x.......x.....x.....x...'], [66, '....x.......x.x.....x.......x.x.'], [65, '..........X...............X.....']]),
+    ],
+    fills: [
+      P(4, 16, [[65, 'x.x.xxxx........'], [66, '........x.xxxxXX'], [36, '...............x']]),
+      P(4, 16, [[66, 'x.x.x.x.x.x.....'], [65, '............xxxX'], [36, '...............X']]),
+    ] }],
+  ['ART', 'Hard bop swing, after Art Blakey', {
+    grooves: [
+      P(4, 12, [[51, 'x..X.xx..X.x'], [44, '...x.....x..'], [36, 'g..g..g..g..'], [38, '........o...']]),
+      P(4, 12, [[51, 'x..X.xx..X.x'], [44, '...x.....x..'], [36, 'g..g..g..g..'], [38, '..g....g.ggX']]),
+      P(4, 12, [[51, 'x.xX.xx.xX.x'], [38, '...X.....X..'], [36, 'x.....x..o..']]),
+      P(4, 12, [[53, 'x.xx.xx.xx.x'], [36, 'x.....x..x..'], [43, '..x..x....x.'], [45, '....o.....o.'], [44, '...x.....x..']]),
+    ],
+    fills: [
+      P(4, 12, [[38, 'xggxgg......'], [50, '......xxx...'], [43, '.........xXX'], [36, 'x........x..']]),
+      P(4, 12, [[38, 'gggoooxxxXX.'], [36, '...........X'], [49, '...........X']]),
+    ] }],
+  ['WILSON', 'Samba and bossa, after Wilson das Neves', {
+    grooves: [
+      P(4, 16, [[36, 'o..xX..xo..xX..x'], [70, 'oxxXoxxXoxxXoxxX'], [37, 'x.xx.x.xx.x.x.x.']]),
+      P(8, 32, [[37, 'x..x..x...x..x....x..x..x...x...'], [36, 'x..xx..xx..xx..xx..xx..xx..xx..x'], [42, 'x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.']]),
+      P(4, 16, [[37, 'x.x..x.x..x..x..'], [36, 'x..xx..xx..xx..x'], [70, 'oxxXoxxXoxxXoxxX']]),
+      P(4, 16, [[67, 'x.x.x...x.x.x...'], [68, '...x...x...x...x'], [36, 'x..xX..xx..xX..x'], [70, 'oxxXoxxXoxxXoxxX']]),
+    ],
+    fills: [
+      P(4, 16, [[38, 'ggooxxXX........'], [50, '........xx......'], [47, '..........xx....'], [43, '............xxXX']]),
+      P(4, 16, [[38, 'X..X..X.X.X.XXXX'], [36, 'x..x..x.x.x.....']]),
+    ] }],
+];
+const VEL = { g: 0.3, o: 0.57, x: 0.79, X: 0.98 };
+/** A General MIDI drum note, played on the page's drum voices. */
+function gm(n, vel, when) {
+  const v = { vel, when };
+  const m = {
+    36: ['KICK', {}], 38: ['SNARE', {}], 37: ['RIM', {}], 42: ['HAT', { damp: 0.3 }], 44: ['HAT', { damp: 0.6, vel: vel * 0.6 }], 46: ['HAT', { light: 0.1 }],
+    49: ['METAL', { light: 0.2 }], 51: ['METAL', { light: 0.95, damp: 0.85, vel: vel * 0.45 }], 53: ['METAL', { light: 1, damp: 0.75, vel: vel * 0.55 }],
+    50: ['TOM', { light: 0.95 }], 47: ['TOM', { light: 0.7 }], 45: ['TOM', { light: 0.5 }], 43: ['TOM', { light: 0.3 }], 41: ['TOM', { light: 0.12 }],
+    56: ['PERC', { light: 0.45 }], 75: ['RIM', { light: 1 }], 65: ['PERC', { light: 0.85 }], 66: ['PERC', { light: 0.55 }],
+    60: ['TOM', { light: 1, vel: vel * 0.6 }], 61: ['TOM', { light: 0.85, vel: vel * 0.6 }], 67: ['PERC', { light: 1 }], 68: ['PERC', { light: 0.75 }],
+    70: ['HAT', { light: 1, vel: vel * 0.55, damp: 0.5 }], 73: ['HAT', { light: 0.6, vel: vel * 0.5 }],
+  }[n];
+  if (m) drum(m[0], { ...v, ...m[1] });
+}
+const padsBox = $('#pads');
+const padEls = PADS.map(([name], k) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pad'; b.dataset.k = k; b.textContent = name;
+  padsBox.appendChild(b); return b;
+});
+// visual order: the bottom row (0–3) under the top one (4–7)
+padsBox.append(...padEls.slice(4), ...padEls.slice(0, 4));
+const dr = { who: -1, latch: false, groove: null, key: null, fill: null, t0: 0, next: Infinity, timer: null };
+const BPM = 100, SPB = 60 / BPM;
+const beatAt = t => (t - dr.t0) / SPB, timeOf = b => dr.t0 + b * SPB;
+const kit = () => DRUMMERS[dr.who][2];
+function patAt(b) {
+  if (dr.fill && b >= dr.fill.from - 1e-6) return kit().fills[dr.fill.i];
+  return dr.groove != null ? kit().grooves[dr.groove] : null;
+}
+const grid = (b, pat) => { const sl = pat.beats / pat.steps; return Math.ceil(b / sl - 1e-6) * sl; };
+function paintPads() {
+  padEls.forEach((p, k) => p.classList.toggle('on', dr.who >= 0 && (dr.groove === k || (dr.fill && dr.fill.slot === k))));
+}
+function flash(k) { const p = padEls[k]; p.classList.add('hit'); setTimeout(() => p.classList.remove('hit'), 110); }
+function drumStop() { dr.groove = dr.key = dr.fill = null; dr.next = Infinity; clearInterval(dr.timer); dr.timer = null; paintPads(); }
+function schedule() {
+  const a = ctx(); if (!a) return;
+  const horizon = a.currentTime + 0.12;
+  while (dr.next < Infinity && timeOf(dr.next) < horizon) {
+    const b = dr.next, when = timeOf(b);
+    let crash = false;
+    if (dr.fill && b >= dr.fill.until - 1e-6) {
+      crash = dr.fill.after > 0; if (dr.fill.after === 2) dr.groove = null;
+      dr.fill = null; setTimeout(paintPads, Math.max(0, (when - a.currentTime) * 1000));
+    }
+    if (crash) { gm(49, 0.95, when); gm(36, 0.95, when); }
+    const pat = patAt(b);
+    if (!pat) { dr.next = Infinity; break; }
+    const sl = pat.beats / pat.steps, pos = (((b % pat.beats) + pat.beats) % pat.beats) / sl, i = Math.round(pos);
+    if (Math.abs(pos - i) < 0.02) for (const [n, line] of pat.lines) { const c = line[i % pat.steps]; if (VEL[c]) gm(n, VEL[c] * (0.6 + 0.4 * dr.vel), when); }
+    let nx = grid(b + sl * 0.5, pat);
+    if (dr.fill) { if (b < dr.fill.from - 1e-6) nx = Math.min(nx, dr.fill.from); nx = Math.min(nx, dr.fill.until); }
+    dr.next = nx;
+  }
+  if (dr.next === Infinity && !dr.fill && dr.groove == null) { clearInterval(dr.timer); dr.timer = null; paintPads(); }
+}
+function drumKeyOn(slot, vel) {
+  const a = want(); if (!a) return;
+  const idle = dr.groove == null && !dr.fill;
+  if (idle) dr.t0 = a.currentTime + 0.03;
+  const b = Math.max(0, beatAt(a.currentTime));
+  dr.vel = vel;
+  if (slot < 4) {
+    if (dr.latch && dr.groove === slot && !dr.fill) { drumStop(); return; }
+    dr.groove = slot; dr.key = slot;
+    if (!dr.fill) dr.next = grid(b, kit().grooves[slot]);
+  } else {
+    const [i, after] = [[0, 0], [1, 0], [0, 1], [1, 2]][slot - 4];
+    let until = (Math.floor(b / 4 + 1e-6) + 1) * 4, from = b;
+    if (until - b < 1 - 1e-6 && !idle) { from = until; until += 4; }
+    dr.fill = { i, from, until, after, slot };
+    const g = grid(b, kit().fills[i]);
+    dr.next = idle || from <= b ? g : Math.min(dr.next, g);
+  }
+  if (!dr.timer) dr.timer = setInterval(schedule, 25);
+  schedule(); paintPads();
+}
+function drumKeyOff(slot) {
+  if (dr.latch || dr.key !== slot) return;
+  dr.groove = dr.key = null;
+  if (!dr.fill) drumStop(); else paintPads();
+}
+const PAD_PLAY = [['KICK', {}], ['SNARE', {}], ['HAT', { damp: 0.3 }], ['HAT', { light: 0.1 }], ['TOM', { light: 0.9 }], ['TOM', { light: 0.45 }], ['METAL', { light: 0.2 }], ['METAL', { light: 0.95, damp: 0.85, vel: 0.5 }]];
+function padDown(k, vel) {
+  flash(k);
+  if (dr.who >= 0) { drumKeyOn(k, vel); return; }
+  if (!want()) return;
+  const [part, o] = PAD_PLAY[k]; drum(part, { vel, ...o });
+}
+const padHeld = new Map();
+padsBox.addEventListener('pointerdown', e => {
+  const p = e.target.closest('.pad'); if (!p) return; e.preventDefault();
+  const r = p.getBoundingClientRect(), vel = clamp(1 - (e.clientY - r.top) / r.height, 0.2, 1);
+  padHeld.set(e.pointerId, +p.dataset.k); padDown(+p.dataset.k, vel);
+});
+const padUp = e => { if (!padHeld.has(e.pointerId)) return; const k = padHeld.get(e.pointerId); padHeld.delete(e.pointerId); if (dr.who >= 0) drumKeyOff(k); };
+addEventListener('pointerup', padUp); addEventListener('pointercancel', padUp);
+function setPadNames() { padEls.forEach((p, k) => { p.textContent = dr.who >= 0 ? SLOTS[k] : PADS[k][0]; }); }
+$('#ton-layout').addEventListener('click', e => {
+  ton.pads = !ton.pads; e.currentTarget.textContent = ton.pads ? 'DRUMPAD' : 'PIANO';
+  tonDemo.classList.toggle('pads-on', ton.pads);
+  // on the pads, no scale, chords or arpeggio: what sounds on the keys stops
+  for (const [, v] of sounding) v?.off(); sounding.clear(); pressed.clear(); arpNotes = []; refreshTon();
+  if (!ton.pads) drumStop();
+  $('#ton-cap').innerHTML = ton.pads
+    ? 'Strike the pads, higher for louder. Choose a DRUMMER: the pads become grooves, fills, a break and an ending (also <kbd>A</kbd> to <kbd>K</kbd>). With LATCH a groove goes on until its pad again.'
+    : 'Hold a few keys and read the box. Type <kbd>Dm7</kbd> into it, or <kbd>Bb/D</kbd>. The row of letters on your keyboard plays too. LAYOUT turns the keys into drum pads.';
+});
+$('#ton-drummer').addEventListener('click', e => {
+  dr.who = dr.who + 1 >= DRUMMERS.length ? -1 : dr.who + 1;
+  const b = e.currentTarget; b.textContent = dr.who >= 0 ? DRUMMERS[dr.who][0] : 'DRUMMER';
+  b.title = dr.who >= 0 ? DRUMMERS[dr.who][1] : 'Off: the pads are the drums';
+  b.classList.toggle('on', dr.who >= 0); $('#ton-dlatch').disabled = dr.who < 0;
+  if (dr.who < 0) drumStop(); else paintPads();
+  setPadNames();
+});
+$('#ton-dlatch').addEventListener('click', e => {
+  dr.latch = !dr.latch; e.currentTarget.setAttribute('aria-pressed', String(dr.latch));
+  if (!dr.latch && dr.key == null && !dr.fill) drumStop();
+});
+
 /* the computer's keys: the section most in view hears them */
 let keysFor = null;
-const io = new IntersectionObserver(es => es.forEach(x => { keysFor = x.isIntersecting && x.intersectionRatio > 0.35 ? 'a' : null; }), { threshold: [0.35, 0.6] });
-io.observe($('#writer').closest('figure'));
+const io = new IntersectionObserver(es => es.forEach(x => {
+  if (x.isIntersecting && x.intersectionRatio > 0.35) keysFor = x.target === tonDemo ? 't' : 'a';
+  else if (keysFor === (x.target === tonDemo ? 't' : 'a')) keysFor = null;
+}), { threshold: [0.35, 0.6] });
+io.observe($('#writer').closest('figure')); io.observe(tonDemo);
+const TONMAP = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ';': 16 };
+const PADKEYS = 'asdfghjk';
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.closest('input, textarea')) return;
   const k = e.key.toLowerCase();
   if (keysFor === 'a' && MINI_KEYS.includes(k)) { miniDown(MINI_KEYS.indexOf(k)); e.preventDefault(); }
+  else if (keysFor === 't' && ton.pads && PADKEYS.includes(k)) { padDown(PADKEYS.indexOf(k), 0.8); e.preventDefault(); }
+  else if (keysFor === 't' && !ton.pads && k in TONMAP) { want(); curVel = 0.75; pressed.set('k' + k, LO + TONMAP[k]); refreshTon(); e.preventDefault(); }
 });
 addEventListener('keyup', e => {
   const k = e.key.toLowerCase();
   if (MINI_KEYS.includes(k)) miniUp(MINI_KEYS.indexOf(k));
+  if (ton.pads && PADKEYS.includes(k) && dr.who >= 0) drumKeyOff(PADKEYS.indexOf(k));
+  if (pressed.delete('k' + k)) refreshTon();
 });
 
 /* ───────────── D · KLANG cards ───────────── */
@@ -428,6 +788,138 @@ function strike() {
 }
 $('.timp-svg', tCard).addEventListener('pointerdown', strike);
 $('.timp-svg', tCard).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); strike(); } });
+
+// Grand piano: a chord, its partials slightly stretched, the felt softening the attack, the lid the brightness
+const gp = { felt: 0.35, lid: 0.7 };
+const gCard = $('#card-grand');
+function paintGrand() {
+  $('.gp-lid', gCard).setAttribute('d', `M40 34 L${66 - gp.lid * 6} ${34 - gp.lid * 18} H${118 - gp.lid * 4} L132 34 Z`);
+  $('.gp-pedal', gCard).setAttribute('r', 8 + gp.felt * 5);
+}
+$$('input', gCard).forEach(i => i.addEventListener('input', () => { gp[i.dataset.k] = +i.value; paintGrand(); }));
+paintGrand();
+function pianoNote(m, vel, when) {
+  const a = ctx(); if (!a) return;
+  const t = Math.max(a.currentTime, when), f = mtof(m), lp = a.createBiquadFilter(), g = a.createGain();
+  lp.type = 'lowpass'; lp.frequency.value = 900 + gp.lid * 3200 + vel * 2400 - gp.felt * 1200; lp.connect(g); g.connect(out);
+  env(g, t, 0.22 * vel, 0.002 + gp.felt * 0.012, 2.4 - m / 80);
+  [[1, 1], [2.003, 0.5], [3.01, 0.25], [4.02, 0.14], [5.04, 0.08]].forEach(([r, amp]) => {
+    const o = a.createOscillator(), og = a.createGain(); o.frequency.value = f * r; og.gain.value = amp * (1 - gp.felt * 0.5 * (r > 1));
+    o.connect(og); og.connect(lp); o.start(t); o.stop(t + 3);
+  });
+}
+function grandChord() {
+  const a = want(); if (!a) return;
+  const t = a.currentTime;
+  [48, 55, 64, 67, 71, 74].forEach((m, i) => pianoNote(m, 0.55 + (i === 5 ? 0.2 : 0), t + i * 0.045));
+  $$('.gp-ring', gCard).forEach((r, i) => { r.classList.remove('go'); void r.getBBox(); r.style.animationDelay = i * 120 + 'ms'; r.classList.add('go'); });
+}
+$('.play-art', gCard).addEventListener('pointerdown', grandChord);
+$('.play-art', gCard).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); grandChord(); } });
+
+// Concert harp: strings to brush across, each a note of C major; red Cs, blue Fs, as on a real harp
+const hp = { pluck: 0.5, ring: 0.6 };
+const hCard = $('#card-harp'), hStrings = $('#harp-strings');
+const HARP = [48, 50, 52, 53, 55, 57, 59, 60, 62, 64, 65, 67, 69, 71, 72];
+const harpLines = HARP.map((m, i) => {
+  const x = 50 + i * 7.6, y0 = 26, y1 = 126 - (x - 40) * 100 / 130;
+  const g = svg('g', {}, hStrings);
+  const l = svg('line', { x1: x, y1: y0, x2: x, y2: y1, class: m % 12 === 0 ? 'c' : m % 12 === 5 ? 'f' : '' }, g);
+  svg('line', { x1: x, y1: y0, x2: x, y2: y1, class: 'h-hit' }, g);
+  return { m, l, x, y: (y0 + y1) / 2 };
+});
+$$('input', hCard).forEach(i => i.addEventListener('input', () => { hp[i.dataset.k] = +i.value; }));
+function pluck(k) {
+  const a = want(); if (!a) return;
+  const s = harpLines[k], t = a.currentTime, f = mtof(s.m), dec = 0.8 + hp.ring * 2.6;
+  const o = a.createOscillator(), o2 = a.createOscillator(), lp = a.createBiquadFilter(), g = a.createGain();
+  o.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2; lp.type = 'lowpass';
+  lp.frequency.setValueAtTime(1200 + hp.pluck * 5000, t); lp.frequency.exponentialRampToValueAtTime(500 + f, t + 0.4);
+  const g2 = a.createGain(); g2.gain.value = 0.25 * hp.pluck;
+  o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(out);
+  env(g, t, 0.26, 0.003, dec); o.start(t); o2.start(t); o.stop(t + dec + 0.1); o2.stop(t + dec + 0.1);
+  s.l.classList.add('go'); setTimeout(() => s.l.classList.remove('go'), 160);
+  const dot = $('.h-dot', hCard); dot.setAttribute('cx', s.x); dot.setAttribute('cy', s.y);
+}
+let harpLast = -1, harpDown = false;
+const harpSvg = $('.harp-svg', hCard);
+const harpAt = e => {
+  const r = harpSvg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 200;
+  let best = -1, bd = 4.5; harpLines.forEach((s, i) => { const d = Math.abs(s.x - x); if (d < bd) { bd = d; best = i; } }); return best;
+};
+harpSvg.addEventListener('pointerdown', e => { harpDown = true; harpSvg.setPointerCapture(e.pointerId); const k = harpAt(e); harpLast = k; if (k >= 0) pluck(k); });
+harpSvg.addEventListener('pointermove', e => {
+  const k = harpAt(e); if (k < 0 || k === harpLast) return;
+  // brushed across: every string between the last and this one sounds
+  if (harpDown || e.pointerType === 'mouse') {
+    if (harpLast >= 0 && harpDown) { const d = Math.sign(k - harpLast); for (let i = harpLast + d; i !== k; i += d) pluck(i); }
+    if (harpDown) pluck(k);
+  }
+  harpLast = k;
+});
+const harpUp = () => { harpDown = false; };
+harpSvg.addEventListener('pointerup', harpUp); harpSvg.addEventListener('pointercancel', harpUp);
+
+// Marimba: rosewood bars over blue tubes; the mallet's hardness brings the fourth partial up
+const mb = { mallet: 0.4, ring: 0.55 };
+const mCard = $('#card-marimba'), mBars = $('#marimba-bars');
+const MAR = [60, 62, 64, 67, 69, 72, 74];
+const MCOL = ['var(--orange)', 'var(--red)', 'var(--ochre)', 'var(--orange)', 'var(--red)', 'var(--ochre)', 'var(--orange)'];
+const marKeys = MAR.map((m, i) => {
+  const x = 18 + i * 22, g = svg('g', { class: 'm-key', role: 'button', tabindex: 0, 'aria-label': NAMES[m % 12] }, mBars);
+  svg('rect', { class: 'm-bar', x, y: 40, width: 18, height: 12, fill: MCOL[i] }, g);
+  svg('rect', { class: 'm-tube', x: x + 6, y: 56, width: 5, height: 62 - i * 6 }, g);
+  svg('rect', { x, y: 36, width: 18, height: 90, fill: 'transparent' }, g);
+  g.addEventListener('pointerdown', () => strikeBar(i));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); strikeBar(i); } });
+  return { g, x };
+});
+$$('input', mCard).forEach(i => i.addEventListener('input', () => { mb[i.dataset.k] = +i.value; }));
+function strikeBar(i) {
+  const a = want(); if (!a) return;
+  const t = a.currentTime, f = mtof(MAR[i]), dec = 0.35 + mb.ring * 1.4;
+  [[1, 1, dec], [3.93, 0.15 + mb.mallet * 0.45, dec * 0.25], [9.2, mb.mallet * 0.12, 0.05]].forEach(([r, amp, d]) => {
+    const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f * r;
+    o.connect(g); g.connect(out); env(g, t, 0.3 * amp, 0.002, d); o.start(t); o.stop(t + d + 0.1);
+  });
+  const k = marKeys[i]; k.g.classList.add('go'); setTimeout(() => k.g.classList.remove('go'), 120);
+  const mallet = $('.m-mallet', mCard); mallet.setAttribute('cx', k.x + 9); mallet.setAttribute('cy', 30);
+  setTimeout(() => { mallet.setAttribute('cx', 172); mallet.setAttribute('cy', 112); }, 260);
+}
+
+// Trumpet: hold a valve; a brass tone that brightens as it swells
+const tp = { tone: 0.5, vib: 0.3 };
+const trCard = $('#card-trumpet');
+const VALVE_NOTES = [70, 72, 74, 67];
+$$('input', trCard).forEach(i => i.addEventListener('input', () => { tp[i.dataset.k] = +i.value; trVoice?.set(); }));
+let trVoice = null, trBtn = null;
+function trOn(v, btn) {
+  const a = want(); if (!a) return;
+  trOff();
+  const t = a.currentTime, f = mtof(VALVE_NOTES[v]);
+  const o = a.createOscillator(), lfo = a.createOscillator(), lg = a.createGain(), lp = a.createBiquadFilter(), g = a.createGain();
+  o.type = 'sawtooth'; o.frequency.value = f; lfo.frequency.value = 5.4; lfo.connect(lg); lg.connect(o.frequency);
+  lp.type = 'lowpass'; lp.Q.value = 2;
+  lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(900 + tp.tone * 3800, t + 0.12);
+  o.connect(lp); lp.connect(g); g.connect(out);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.06);
+  lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.008 * tp.vib, t + 0.5);
+  o.start(t); lfo.start(t);
+  const set = () => { lp.frequency.value = 900 + tp.tone * 3800; lg.gain.value = f * 0.008 * tp.vib; };
+  trVoice = { set, off() { const n = a.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.exponentialRampToValueAtTime(0.0001, n + 0.12); o.stop(n + 0.15); lfo.stop(n + 0.15); } };
+  trBtn = btn; btn.classList.add('down'); trCard.classList.add('playing-tr');
+  $$('.tr-valve', trCard).forEach(r => r.classList.toggle('down', +r.dataset.v === v));
+}
+function trOff() {
+  if (!trVoice) return; trVoice.off(); trVoice = null; trBtn?.classList.remove('down'); trBtn = null;
+  trCard.classList.remove('playing-tr'); $$('.tr-valve', trCard).forEach(r => r.classList.remove('down'));
+}
+$$('.valvepad button', trCard).forEach(b => {
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); trOn(+b.dataset.v, b); });
+  b.addEventListener('pointerup', trOff); b.addEventListener('pointercancel', trOff);
+  b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); trOn(+b.dataset.v, b); } });
+  b.addEventListener('keyup', trOff);
+});
 
 // Schranz: eight parts on a stage
 const PARTS = [

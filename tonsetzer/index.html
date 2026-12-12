@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/bravura-tonsetzer.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261212">
+<link rel="stylesheet" href="style.css?v=20261212b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tonsetzer Musikkomponist DAW","url":"https://jardimsonoro.com/tonsetzer/","image":"https://jardimsonoro.com/tonsetzer/img/score.webp","applicationCategory":"MultimediaApplication","applicationSubCategory":"Digital audio workstation","operatingSystem":"macOS, iPadOS, iOS, Linux","publisher":{"@type":"Organization","name":"Jardim Sonoro","url":"https://jardimsonoro.com/"}}</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <header class="top">
   <a class="house" href="/">Jardim Sonoro</a>
   <nav aria-label="Sections">
-    <a href="#a">Staff</a><a href="#b">Sätze</a><a href="#c">Klang</a><a href="#d">Effects</a><a href="#f">Get it</a>
+    <a href="#a">Staff</a><a href="#b">Sätze</a><a href="#t">Ton</a><a href="#c">Klang</a><a href="#d">Effects</a><a href="#f">Get it</a>
   </nav>
   <button class="sound" id="sound" type="button" aria-pressed="false" title="Sound">
     <span class="sound-dot" aria-hidden="true"></span><span class="sound-word">Sound off</span>
@@ -54,7 +54,7 @@
       <svg viewBox="14 12 588 80" aria-hidden="true"><polygon points="23.61,31.74 22.55,31.67 21.51,31.46 20.50,31.12 19.55,30.65 18.66,30.06 17.86,29.36 17.16,28.56 16.57,27.68 16.10,26.72 15.76,25.72 15.55,24.67 15.48,23.61 15.55,22.55 15.76,21.51 16.10,20.50 16.57,19.55 17.16,18.66 17.86,17.86 18.66,17.16 19.55,16.57 20.50,16.10 21.51,15.76 22.55,15.55 23.61,15.48" fill="var(--green)"/><rect x="23.31" y="15.48" width="60.39" height="16.26" fill="var(--ink)"/><rect x="46.84" y="31.44" width="13.94" height="42.97" fill="var(--blue)"/><circle cx="41.03" cy="73.55" r="15.1" fill="var(--orange)"/><circle class="wm-dot" cx="73.55" cy="79.35" r="5.23" fill="var(--pink)"/><rect x="557.1" y="15.48" width="12.77" height="59.23" fill="var(--blue)"/><polygon points="569.575,15.483871 598.6073,15.483871 598.46747,18.329529 598.04944,21.147781 597.3572,23.911491 596.39734,26.594036 595.1792,29.169582 593.7145,31.613327 592.0173,33.90174 590.10394,36.01278 587.99286,37.92611 585.70447,39.623314 583.26074,41.088036 580.6852,42.30618 578.0026,43.26601 575.2389,43.958282 572.42065,44.376328 569.575,44.51613" fill="var(--yellow)"/><circle cx="554.78" cy="73.55" r="15.1" fill="var(--orange)"/><text x="88.6" y="88.6" font-size="116.1" letter-spacing="4.6" fill="var(--ink)" font-family="Josefin Sans, sans-serif" font-weight="700" textLength="447" lengthAdjust="spacingAndGlyphs">onsetze</text></svg>
     </h1>
     <p class="sub"><span>MUSIKKOMPONIST DAW</span></p>
-    <p class="lede">Tonsetzer is a program for recording and writing music, made for people of every age and every musical level. It goes from notes written by hand on the score to fine edits of recorded sound. It works on phones, tablets and computers, on screens of every size, with whatever instrument you play. Its interface starts from the idea that form comes before function, or, as we like to say, <i>form follows tempo</i>.</p>
+    <p class="tagline">form follows tempo</p>
   </div>
 </section>
 
@@ -63,6 +63,7 @@
   <div class="wrap">
     <header class="head"><span class="mark" aria-hidden="true">A</span>
       <h2 id="a-h">The Staff</h2></header>
+    <p class="prose">Tonsetzer is a program for recording and writing music, made for people of every age and every musical level: from notes written by hand on the score to fine edits of recorded sound.</p>
     <p class="prose">Tonsetzer breaks a song into lines, as sheet music does, and you read it from top to bottom. The audio tracks run along the score, bar by bar. We believe a composition is easier to hold in mind this way: its musical structure first, before the mixing and the editing. Write notes with a click, or press <b>REC</b> and play: they appear on the staff as you play.</p>
     <figure class="demo paper-demo">
       <div class="bar-row">
@@ -112,14 +113,64 @@
   </div>
 </section>
 
-<!-- C · KLANG -->
-<section class="sec" id="c" aria-labelledby="c-h">
+
+<!-- C · TON -->
+<section class="sec" id="t" aria-labelledby="t-h">
   <div class="wrap">
     <header class="head"><span class="mark" aria-hidden="true">C</span>
+      <h2 id="t-h"><i>Ton</i>: a keyboard to play, and to watch</h2></header>
+    <p class="prose">The interface starts from the idea that form comes before function, and TON shows it plainly: flat paper and ink in two rows, closer to a nanoKEY than to a concert grand. Each key is a fader of its own: touch it higher and it plays louder. The box at the start of the row names the chord.</p>
+    <p class="prose">Between the keys and the track sit three stages, so a recording keeps exactly what they make. <b class="c-blue">SCALE</b>: every note lands in the key. <b class="c-orange">CHORDS</b>: one finger, a whole chord, in a style. <b class="c-green">ARP</b>: one note at a time, with swing, and a latch that keeps it going. On the <b>DRUMPAD</b>, a drummer joins: each pad a groove, a fill, a break or an ending, always on the bar.</p>
+    <figure class="demo ton-demo" id="ton-demo">
+      <div class="ton-row">
+        <div class="chordbox piano-only" id="chordbox" aria-live="polite"><input id="chord-in" type="text" spellcheck="false" autocomplete="off" placeholder="CHORD" aria-label="Chord: type one to see it on the keys"></div>
+        <button class="chip piano-only" type="button" id="ton-mode">OFF</button>
+        <button class="chip opt piano-only" type="button" id="ton-opt" disabled aria-label="Stage option">SCALE · STYLE</button>
+        <button class="chip piano-only gap" type="button" id="ton-arp" aria-pressed="false">ARP</button>
+        <button class="chip piano-only" type="button" id="ton-swing" disabled>SWING 50%</button>
+        <button class="chip piano-only" type="button" id="ton-latch" aria-pressed="false" disabled>LATCH</button>
+        <button class="chip gap" type="button" id="ton-layout" aria-label="Layout: piano keys or drum pads">PIANO</button>
+        <button class="chip pad-only" type="button" id="ton-drummer" aria-label="Drummer">DRUMMER</button>
+        <button class="chip pad-only" type="button" id="ton-dlatch" aria-pressed="false" disabled>LATCH</button>
+      </div>
+      <div class="ton piano-only" id="ton" aria-label="Two octaves of keys"></div>
+      <div class="pads pad-only" id="pads" aria-label="Eight drum pads"></div>
+      <figcaption id="ton-cap">Hold a few keys and read the box. Type <kbd>Dm7</kbd> into it, or <kbd>Bb/D</kbd>. The row of letters on your keyboard plays too. LAYOUT turns the keys into drum pads.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- D · KLANG -->
+<section class="sec" id="c" aria-labelledby="c-h">
+  <div class="wrap">
+    <header class="head"><span class="mark" aria-hidden="true">D</span>
       <h2 id="c-h"><i>Klang</i>: the instruments</h2></header>
     <p class="prose">Tonsetzer comes with a variety of symphonic instruments, pianos, guitars, Kraft drums and big-sounding synthesizers, designed for exploring sound and matching your creativity.</p>
     <div class="cards">
+      <figure class="card" id="card-grand" aria-label="Grand Piano">
+        <div class="card-top"><span class="card-name">Grand Piano</span><span class="card-tag">KLAVIER</span></div>
+        <div class="card-art"><svg viewBox="0 0 200 150" role="button" tabindex="0" aria-label="Play a chord on the grand piano" class="play-art">
+          <g class="gp-keys"><rect x="14" y="38" width="16" height="76"/><g class="gp-black"><rect x="14" y="46" width="9" height="7"/><rect x="14" y="60" width="9" height="7"/><rect x="14" y="80" width="9" height="7"/><rect x="14" y="94" width="9" height="7"/></g></g>
+          <rect class="gp-cheek" x="30" y="34" width="8" height="84"/>
+          <path class="gp-case" d="M38 34 H120 A42 42 0 0 1 120 118 H38 Z"/>
+          <path class="gp-frame" d="M44 40 H118 A36 36 0 0 1 118 112 H44 Z"/>
+          <g class="gp-strings"><line x1="44" y1="48" x2="140" y2="58"/><line x1="44" y1="56" x2="144" y2="66"/><line x1="44" y1="64" x2="146" y2="74"/><line x1="44" y1="72" x2="146" y2="82"/><line x1="44" y1="80" x2="140" y2="90"/><line x1="44" y1="88" x2="132" y2="98"/></g>
+          <g class="gp-dampers"><line x1="44" y1="96" x2="120" y2="96"/><line x1="44" y1="102" x2="112" y2="102"/></g>
+          <line class="gp-stick" x1="84" y1="110" x2="128" y2="70"/>
+          <path class="gp-lid" d="M40 34 L66 18 H118 L132 34 Z"/>
+          <line class="gp-mark" x1="80" y1="18" x2="88" y2="32"/>
+          <circle class="gp-ring r1" cx="126" cy="76" r="38"/><circle class="gp-ring r2" cx="126" cy="76" r="48"/>
+          <circle class="gp-pedal" cx="160" cy="114" r="10"/><circle class="gp-pedal-in" cx="160" cy="114" r="4"/>
+          <rect class="gp-bench" x="16" y="124" width="14" height="4"/>
+        </svg></div>
+        <div class="knobs">
+          <label>FELT<input type="range" min="0" max="1" step="0.01" value="0.35" data-k="felt"></label>
+          <label>LID<input type="range" min="0" max="1" step="0.01" value="0.7" data-k="lid"></label>
+        </div>
+        <figcaption>Click the piano: a chord, open or soft as the felt and the lid say.</figcaption>
+      </figure>
       <figure class="card" id="card-violin" aria-label="Violin">
+        <div class="card-top"><span class="card-name">Violin</span><span class="card-tag">SYMPHONISCH</span></div>
         <div class="card-art"><svg viewBox="0 0 200 150" aria-hidden="true">
           <circle class="v-body1" cx="82" cy="98" r="38"/><circle class="v-body2" cx="82" cy="52" r="28"/>
           <rect class="v-neck" x="78" y="4" width="8" height="70"/>
@@ -134,7 +185,24 @@
           <label>VIBRATO<input type="range" min="0" max="1" step="0.01" value="0.35" data-k="vib"></label>
         </div>
       </figure>
+      <figure class="card" id="card-harp" aria-label="Concert Harp">
+        <div class="card-top"><span class="card-name">Concert Harp</span><span class="card-tag">SYMPHONISCH</span></div>
+        <div class="card-art"><svg viewBox="0 0 200 150" class="harp-svg" aria-label="Pluck the harp's strings">
+          <path class="h-crown" d="M42 22 A32 32 0 0 1 74 54 L42 54 Z"/>
+          <rect class="h-pillar" x="34" y="20" width="8" height="112"/>
+          <g class="h-strings" id="harp-strings"></g>
+          <line class="h-neck" x1="40" y1="130" x2="170" y2="30"/>
+          <rect class="h-base" x="28" y="128" width="40" height="6"/>
+          <circle class="h-dot" cx="98" cy="80" r="6"/>
+        </svg></div>
+        <div class="knobs">
+          <label>PLUCK<input type="range" min="0" max="1" step="0.01" value="0.5" data-k="pluck"></label>
+          <label>RING<input type="range" min="0" max="1" step="0.01" value="0.6" data-k="ring"></label>
+        </div>
+        <figcaption>Run a finger or the pointer across the strings.</figcaption>
+      </figure>
       <figure class="card" id="card-timp" aria-label="Timpani">
+        <div class="card-top"><span class="card-name">Timpani</span><span class="card-tag">SYMPHONISCH</span></div>
         <div class="card-art"><svg viewBox="0 0 200 150" role="button" tabindex="0" aria-label="Strike the drumhead" class="timp-svg">
           <rect class="t-kettle" x="30" y="78" width="140" height="56" rx="4"/>
           <ellipse class="t-head" cx="100" cy="78" rx="70" ry="22"/>
@@ -147,6 +215,36 @@
           <label>SPOT<input type="range" min="0" max="1" step="0.01" value="0.25" data-k="spot"></label>
         </div>
       </figure>
+      <figure class="card" id="card-marimba" aria-label="Marimba">
+        <div class="card-top"><span class="card-name">Marimba</span><span class="card-tag">SYMPHONISCH</span></div>
+        <div class="card-art"><svg viewBox="0 0 200 150" class="marimba-svg" aria-label="Strike the marimba's bars">
+          <g id="marimba-bars"></g>
+          <circle class="m-mallet" cx="172" cy="112" r="9"/>
+        </svg></div>
+        <div class="knobs">
+          <label>MALLET<input type="range" min="0" max="1" step="0.01" value="0.4" data-k="mallet"></label>
+          <label>RING<input type="range" min="0" max="1" step="0.01" value="0.55" data-k="ring"></label>
+        </div>
+        <figcaption>Strike the bars; the tubes under them are what makes them sing.</figcaption>
+      </figure>
+      <figure class="card" id="card-trumpet" aria-label="Trumpet">
+        <div class="card-top"><span class="card-name">Trumpet</span><span class="card-tag">SYMPHONISCH</span></div>
+        <div class="card-art"><svg viewBox="0 0 200 150" class="trumpet-svg" aria-hidden="true">
+          <rect class="tr-tube" x="18" y="80" width="140" height="7"/>
+          <rect class="tr-mouth" x="10" y="78" width="10" height="11"/>
+          <g class="tr-valves"><rect class="tr-valve" data-v="0" x="64" y="54" width="10" height="26"/><rect class="tr-valve" data-v="1" x="82" y="54" width="10" height="26"/><rect class="tr-valve" data-v="2" x="100" y="54" width="10" height="26"/></g>
+          <path class="tr-bell" d="M158 62 A22 22 0 0 1 158 106 Z"/>
+          <path class="tr-wave" d="M172 84 Q 178 78 184 84 T 196 84" fill="none"/>
+        </svg>
+        <div class="valvepad" role="group" aria-label="Valves: hold one to play">
+          <button type="button" data-v="0">1</button><button type="button" data-v="1">2</button><button type="button" data-v="2">3</button><button type="button" data-v="3">OPEN</button>
+        </div></div>
+        <div class="knobs">
+          <label>TONE<input type="range" min="0" max="1" step="0.01" value="0.5" data-k="tone"></label>
+          <label>VIBRATO<input type="range" min="0" max="1" step="0.01" value="0.3" data-k="vib"></label>
+        </div>
+        <figcaption>Hold a valve to play; each gives another note.</figcaption>
+      </figure>
       <figure class="card wide" id="card-schranz" aria-label="Schranz">
         <div class="stage" id="stage" aria-label="Eight drum parts on a stage: click one to play it, drag it to move it"></div>
       </figure>
@@ -154,10 +252,10 @@
   </div>
 </section>
 
-<!-- D · effects and the mixer -->
+<!-- E · effects and the mixer -->
 <section class="sec" id="d" aria-labelledby="d-h">
   <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">D</span>
+    <header class="head"><span class="mark" aria-hidden="true">E</span>
       <h2 id="d-h">Effects and the mixer</h2></header>
     <p class="prose">The built-in effects take a song all the way to a professional master: a luxurious reverb, drives, limiters and clippers, and a technical, detailed mixer.</p>
     <figure class="demo wider-demo">
@@ -173,22 +271,10 @@
   </div>
 </section>
 
-<!-- the app on a MacBook -->
-<section class="devices" aria-label="Tonsetzer on a MacBook">
-  <div class="wrap">
-    <div class="desk">
-      <figure class="macbook">
-        <div class="lid"><div class="glass"><img src="img/screen-mac.webp?v=20261212" width="1600" height="1000" loading="lazy" alt="Tonsetzer on a MacBook: a song of six tracks, each with its colour and shape, broken into two lines of score and sound, the loop between A and B and the note tools over the score"></div></div>
-        <div class="base" aria-hidden="true"><span class="notch"></span></div>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- E · extras -->
+<!-- F · extras -->
 <section class="sec" id="e" aria-labelledby="e-h">
   <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">E</span>
+    <header class="head"><span class="mark" aria-hidden="true">F</span>
       <h2 id="e-h" lang="de">„Und noch eins.“</h2></header>
     <ul class="facts">
       <li>53 built-in instruments, from symphonic strings and pianos to guitars, drum kits and synthesizers</li>
@@ -204,11 +290,12 @@
   </div>
 </section>
 
-<!-- F · where -->
+<!-- G · where -->
 <section class="sec" id="f" aria-labelledby="f-h">
   <div class="wrap">
-    <header class="head"><span class="mark" aria-hidden="true">F</span>
+    <header class="head"><span class="mark" aria-hidden="true">G</span>
       <h2 id="f-h">Where to get it</h2></header>
+    <p class="prose">Tonsetzer works on phones, tablets and computers, on screens of every size, with whatever instrument you play: a MIDI keyboard, a microphone, a guitar through an audio interface, or a finger on the glass.</p>
     <div class="badges">
       <a href="https://apps.apple.com/app/id0000000000"><img src="img/badge-app-store.svg" width="180" height="60" alt="Download on the App Store"></a>
       <a href="https://flathub.org/apps/com.jardimsonoro.Tonsetzer"><img src="img/badge-flathub.svg" width="180" height="60" alt="Get it on Flathub"></a>
@@ -226,6 +313,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261209" defer></script>
+<script src="app.js?v=20261212" defer></script>
 </body>
 </html>
