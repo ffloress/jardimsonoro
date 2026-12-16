@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One More Time - Procedural Synth Recreation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+      height: 100vh;
+    }
+    #canvas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #ui {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #0ff;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+    button {
+      background: #0ff;
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-right: 10px;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background: #fff;
+      box-shadow: 0 0 15px #0ff;
+    }
+    button:disabled {
+      background: #333;
+      color: #666;
+      cursor: not-allowed;
+    }
+    #info {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #0ff;
+    }
+    .track-info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #f0f;
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+    }
+    h1 {
+      font-size: 24px;
+      color: #f0f;
+      margin-bottom: 5px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #888;
+    }
+    #beat-indicator {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      display: flex;
+      gap: 5px;
+    }
+    .beat-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #333;
+      transition: background 0.1s;
+    }
+    .beat-dot.active {
+      background: #0ff;
+      box-shadow: 0 0 10px #0ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="track-info">
+    <h1>ONE MORE TIME</h1>
+    <div class="subtitle">Procedural Web Audio Synthesis • 123 BPM</div>
+  </div>
+
+  <div id="beat-indicator">
+    <div class="beat-dot"></div>
+    <div class="beat-dot"></div>
+    <div class="beat-dot"></div>
+    <div class="beat-dot"></div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <div id="ui">
+    <button id="play-btn">▶ PLAY</button>
+    <button id="stop-btn" disabled>■ STOP</button>
+    <div id="info">
+      <div>Tempo: 123 BPM</div>
+      <div>Key: F minor</div>
+      <div>Synths: Kick, Bass, Pad, Vocoder</div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ===== THREE.JS SETUP =====
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    camera.position.z = 5;
+    camera.position.y = 2;
+    camera.lookAt(0, 1, 0);
+
+    // Create pyramid
+    const pyramidGeometry = new THREE.ConeGeometry(2, 3, 4);
+    const pyramidMaterial = new THREE.MeshBasicMaterial({ 
+      color: 0x00ffff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.3
+    });
+    const pyramid = new THREE.Mesh(pyramidGeometry, pyramidMaterial);
+    pyramid.position.y = 1.5;
+    scene.add(pyramid);
+
+    // LED grid on pyramid
+    const ledGeometry = new THREE.BoxGeometry(0.05, 0.05, 0.05);
+    const leds = [];
+    for (let i = 0; i < 100; i++) {
+      const ledMaterial = new THREE.MeshBasicMaterial({ color: 0xff00ff });
+      const led = new THREE.Mesh(ledGeometry, ledMaterial);
+      const angle = (i / 100) * Math.PI * 2;
+      const height = Math.random() * 3;
+      const radius = (3 - height) / 3 * 2;
+      led.position.x = Math.cos(angle) * radius;
+      led.position.y = height;
+      led.position.z = Math.sin(angle) * radius;
+      scene.add(led);
+      leds.push(led);
+    }
+
+    // ===== WEB AUDIO API SETUP =====
+    let audioContext;
+    let isPlaying = false;
+    let currentStep = 0;
+    let intervalId;
+    const BPM = 123;
+    const stepDuration = (60 / BPM) / 4; // 16th notes
+
+    // Synth voices
+    const synths = {
+      kick: null,
+      bass: null,
+      pad: null,
+      vocoder: null
+    };
+
+    // Note frequencies (F minor scale)
+    const notes = {
+      F2: 87.31, G2: 98.00, Ab2: 103.83, Bb2: 116.54, C3: 130.81, Db3: 138.59, Eb3: 155.56,
+      F3: 174.61, G3: 196.00, Ab3: 207.65, Bb3: 233.08, C4: 261.63, Db4: 277.18, Eb4: 311.13,
+      F4: 349.23, G4: 392.00, Ab4: 415.30, Bb4: 466.16, C5: 523.25
+    };
+
+    // Patterns (16 steps = 1 bar)
+    const patterns = {
+      kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+      bass: [1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1],
+      bassNotes: ['F2', 'F2', 'F2', 'F2', 'Ab2', 'Ab2', 'Ab2', 'Ab2', 'Bb2', 'Bb2', 'Bb2', 'Bb2', 'C3', 'C3', 'C3', 'C3'],
+      pad: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      padNotes: ['F3', 'Ab3', 'C4', 'F4', 'F3', 'Ab3', 'C4', 'F4', 'Bb3', 'Db4', 'F4', 'Bb4', 'Bb3', 'Db4', 'F4', 'Bb4']
+    };
+
+    // ===== SYNTH FUNCTIONS =====
+    function createKick() {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(150, audioContext.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+      
+      filter.type = 'lowpass';
+      filter.frequency.value = 1000;
+      
+      gain.gain.setValueAtTime(1, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+      
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioContext.destination);
+      
+      osc.start();
+      osc.stop(audioContext.currentTime + 0.5);
+    }
+
+    function createBass(note) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      
+      osc.type = 'sawtooth';
+      osc.frequency.value = notes[note];
+      
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2000, audioContext.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.3);
+      filter.Q.value = 10;
+      
+      gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+      
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioContext.destination);
+      
+      osc.start();
+      osc.stop(audioContext.currentTime + 0.3);
+    }
+
+    function createPad(note) {
+      // Supersaw with multiple oscillators
+      const oscs = [];
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      
+      for (let i = 0; i < 5; i++) {
+        const osc = audioContext.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = notes[note] * (1 + (i - 2) * 0.01); // Slight detuning
+        osc.connect(filter);
+        osc.start();
+        oscs.push(osc);
+      }
+      
+      filter.type = 'lowpass';
+      filter.frequency.value = 3000;
+      filter.Q.value = 2;
+      
+      gain.gain.setValueAtTime(0, audioContext.currentTime);
+      gain.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 0.1);
+      gain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.8);
+      
+      filter.connect(gain);
+      gain.connect(audioContext.destination);
+      
+      oscs.forEach(osc => osc.stop(audioContext.currentTime + 0.8));
+    }
+
+    function createVocoder() {
+      // Simplified vocoder effect using formant filters
+      const carrier = audioContext.createOscillator();
+      const modulator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter1 = audioContext.createBiquadFilter();
+      const filter2 = audioContext.createBiquadFilter();
+      
+      carrier.type = 'sawtooth';
+      carrier.frequency.value = 200;
+      
+      modulator.type = 'square';
+      modulator.frequency.value = 5; // LFO for vowel movement
+      
+      filter1.type = 'bandpass';
+      filter1.frequency.value = 800;
+      filter1.Q.value = 10;
+      
+      filter2.type = 'bandpass';
+      filter2.frequency.value = 1200;
+      filter2.Q.value = 10;
+      
+      modulator.connect(filter1.frequency);
+      
+      gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+      
+      carrier.connect(filter1);
+      carrier.connect(filter2);
+      filter1.connect(gain);
+      filter2.connect(gain);
+      gain.connect(audioContext.destination);
+      
+      carrier.start();
+      modulator.start();
+      carrier.stop(audioContext.currentTime + 0.5);
+      modulator.stop(audioContext.currentTime + 0.5);
+    }
+
+    // ===== SEQUENCER =====
+    function playStep() {
+      const step = currentStep % 16;
+      
+      // Update beat indicator
+      const beatDots = document.querySelectorAll('.beat-dot');
+      beatDots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === Math.floor(step / 4));
+      });
+      
+      // Play sounds based on pattern
+      if (patterns.kick[step]) createKick();
+      if (patterns.bass[step]) createBass(patterns.bassNotes[step]);
+      if (patterns.pad[step]) createPad(patterns.padNotes[step]);
+      
+      // Vocoder every 32 steps (every 2 bars)
+      if (currentStep % 32 === 0) createVocoder();
+      
+      // Animate pyramid
+      pyramid.rotation.y += 0.02;
+      pyramid.material.opacity = 0.3 + Math.sin(currentStep * 0.5) * 0.2;
+      
+      // Animate LEDs
+      leds.forEach((led, i) => {
+        const hue = (currentStep * 10 + i * 10) % 360;
+        led.material.color.setHSL(hue / 360, 1, 0.5);
+        led.scale.setScalar(1 + Math.sin(currentStep * 0.3 + i) * 0.5);
+      });
+      
+      currentStep++;
+    }
+
+    // ===== UI CONTROLS =====
+    const playBtn = document.getElementById('play-btn');
+    const stopBtn = document.getElementById('stop-btn');
+
+    playBtn.addEventListener('click', async () => {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      
+      if (audioContext.state === 'suspended') {
+        await audioContext.resume();
+      }
+      
+      isPlaying = true;
+      playBtn.disabled = true;
+      stopBtn.disabled = false;
+      
+      intervalId = setInterval(playStep, stepDuration * 1000);
+    });
+
+    stopBtn.addEventListener('click', () => {
+      isPlaying = false;
+      playBtn.disabled = false;
+      stopBtn.disabled = true;
+      clearInterval(intervalId);
+      
+      const beatDots = document.querySelectorAll('.beat-dot');
+      beatDots.forEach(dot => dot.classList.remove('active'));
+    });
+
+    // ===== ANIMATION LOOP =====
+    function animate() {
+      requestAnimationFrame(animate);
+      
+      if (isPlaying) {
+        pyramid.rotation.y += 0.005;
+        camera.position.x = Math.sin(Date.now() * 0.0001) * 0.5;
+        camera.lookAt(0, 1, 0);
+      }
+      
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ===== WINDOW RESIZE =====
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
