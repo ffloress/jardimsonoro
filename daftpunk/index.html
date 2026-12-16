@@ -1,410 +1,1232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>One More Time - Procedural Synth Recreation</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #000;
-      color: #fff;
-      font-family: 'Courier New', monospace;
-      overflow: hidden;
-      height: 100vh;
-    }
-    #canvas-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-    #ui {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      z-index: 10;
-      background: rgba(0, 0, 0, 0.8);
-      padding: 20px;
-      border-radius: 8px;
-      border: 1px solid #0ff;
-      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
-    }
-    button {
-      background: #0ff;
-      color: #000;
-      border: none;
-      padding: 12px 24px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      border-radius: 4px;
-      margin-right: 10px;
-      transition: all 0.3s;
-    }
-    button:hover {
-      background: #fff;
-      box-shadow: 0 0 15px #0ff;
-    }
-    button:disabled {
-      background: #333;
-      color: #666;
-      cursor: not-allowed;
-    }
-    #info {
-      margin-top: 15px;
-      font-size: 12px;
-      color: #0ff;
-    }
-    .track-info {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      z-index: 10;
-      background: rgba(0, 0, 0, 0.8);
-      padding: 15px;
-      border-radius: 8px;
-      border: 1px solid #f0f;
-      box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
-    }
-    h1 {
-      font-size: 24px;
-      color: #f0f;
-      margin-bottom: 5px;
-    }
-    .subtitle {
-      font-size: 12px;
-      color: #888;
-    }
-    #beat-indicator {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      z-index: 10;
-      display: flex;
-      gap: 5px;
-    }
-    .beat-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #333;
-      transition: background 0.1s;
-    }
-    .beat-dot.active {
-      background: #0ff;
-      box-shadow: 0 0 10px #0ff;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procedural Synth Lab — Web Audio Patches</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+  body {
+    background: radial-gradient(ellipse at center, #0a0a1a 0%, #000 100%);
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  h1 {
+    font-size: 20px;
+    color: #0ff;
+    text-shadow: 0 0 10px rgba(0,255,255,0.5);
+  }
+  h1 span { color: #f0f; }
+  .hint { font-size: 11px; color: #666; }
+
+  main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  /* Synth selector */
+  .panel {
+    background: rgba(10,10,20,0.8);
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 15px;
+  }
+  .panel h2 {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .synth-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .synth-btn {
+    background: #111;
+    border: 1px solid #333;
+    color: #ccc;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .synth-btn:hover { border-color: #0ff; color: #fff; }
+  .synth-btn.active {
+    background: linear-gradient(90deg, rgba(0,255,255,0.15), transparent);
+    border-color: #0ff;
+    color: #0ff;
+    box-shadow: 0 0 10px rgba(0,255,255,0.3);
+  }
+  .synth-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .current-synth-name {
+    font-size: 18px;
+    color: #f0f;
+    text-shadow: 0 0 10px rgba(255,0,255,0.5);
+    margin-bottom: 5px;
+  }
+  .knobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 12px;
+  }
+  .knob-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .knob {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #333, #111);
+    border: 2px solid #444;
+    position: relative;
+    cursor: ns-resize;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+  }
+  .knob::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: #0ff;
+    transform-origin: bottom center;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px #0ff;
+  }
+  .knob-label {
+    font-size: 9px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .knob-value {
+    font-size: 10px;
+    color: #0ff;
+  }
+
+  /* Keyboard */
+  .keyboard-wrapper {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(10,10,20,0.8);
+    border: 1px solid #222;
+    border-radius: 8px;
+  }
+  .keyboard {
+    position: relative;
+    display: flex;
+    height: 180px;
+    margin: 0 auto;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .key {
+    position: relative;
+    flex: 1;
+    min-width: 40px;
+    background: linear-gradient(to bottom, #fff 0%, #ddd 100%);
+    border: 1px solid #000;
+    border-radius: 0 0 4px 4px;
+    cursor: pointer;
+    transition: background 0.05s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    font-size: 10px;
+    color: #666;
+  }
+  .key.white.active {
+    background: linear-gradient(to bottom, #0ff 0%, #088 100%);
+    color: #000;
+  }
+  .key.black {
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    background: linear-gradient(to bottom, #222 0%, #000 100%);
+    border: 1px solid #000;
+    border-radius: 0 0 3px 3px;
+    z-index: 2;
+    color: #888;
+  }
+  .key.black.active {
+    background: linear-gradient(to bottom, #f0f 0%, #808 100%);
+    color: #fff;
+  }
+  .key-label { font-size: 9px; opacity: 0.6; }
+
+  .info-bar {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 4px;
+    font-size: 11px;
+    color: #888;
+    flex-wrap: wrap;
+  }
+  .info-bar span { color: #0ff; }
+
+  .octave-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .octave-ctrl button {
+    background: #111;
+    border: 1px solid #333;
+    color: #0ff;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .octave-ctrl button:hover { background: #222; }
+</style>
 </head>
 <body>
-  <div class="track-info">
-    <h1>ONE MORE TIME</h1>
-    <div class="subtitle">Procedural Web Audio Synthesis • 123 BPM</div>
-  </div>
 
-  <div id="beat-indicator">
-    <div class="beat-dot"></div>
-    <div class="beat-dot"></div>
-    <div class="beat-dot"></div>
-    <div class="beat-dot"></div>
-  </div>
+<header>
+  <h1>PROCEDURAL <span>SYNTH</span> LAB</h1>
+  <div class="hint">Teclado: A-L (brancas) • W-U (pretas) • Z/X (oitava) • Clique nos knobs para ajustar</div>
+</header>
 
-  <div id="canvas-container"></div>
+<main>
+  <aside class="panel">
+    <h2>Patches</h2>
+    <div class="synth-list" id="synthList"></div>
+  </aside>
 
-  <div id="ui">
-    <button id="play-btn">▶ PLAY</button>
-    <button id="stop-btn" disabled>■ STOP</button>
-    <div id="info">
-      <div>Tempo: 123 BPM</div>
-      <div>Key: F minor</div>
-      <div>Synths: Kick, Bass, Pad, Vocoder</div>
+  <section>
+    <div class="panel controls">
+      <div class="current-synth-name" id="currentSynthName">—</div>
+      <div class="knobs-grid" id="knobsGrid"></div>
+      <div class="octave-ctrl">
+        <span style="color:#888;font-size:11px;">OITAVA:</span>
+        <button id="octDown">−</button>
+        <span id="octaveDisplay" style="color:#0ff;font-size:14px;">3</span>
+        <button id="octUp">+</button>
+        <span style="color:#888;font-size:11px;margin-left:15px;">VELOCIDADE:</span>
+        <input type="range" id="velocity" min="0" max="1" step="0.01" value="0.8" style="flex:1;max-width:150px;">
+      </div>
     </div>
-  </div>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
+    <div class="keyboard-wrapper">
+      <div class="keyboard" id="keyboard"></div>
+      <div class="info-bar">
+        <div>Nota: <span id="currentNote">—</span></div>
+        <div>Freq: <span id="currentFreq">—</span> Hz</div>
+        <div>Voices ativas: <span id="voiceCount">0</span></div>
+        <div>CPU: <span id="cpuLoad">—</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ============================================================
+// AUDIO ENGINE
+// ============================================================
+let audioCtx = null;
+let masterGain, compressor, masterFilter, reverbSend, reverbNode;
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  
+  // Master chain: voices → compressor → filter → gain → destination
+  compressor = audioCtx.createDynamicsCompressor();
+  compressor.threshold.value = -14;
+  compressor.knee.value = 12;
+  compressor.ratio.value = 4;
+  compressor.attack.value = 0.003;
+  compressor.release.value = 0.2;
+  
+  masterFilter = audioCtx.createBiquadFilter();
+  masterFilter.type = 'lowpass';
+  masterFilter.frequency.value = 18000;
+  masterFilter.Q.value = 0.5;
+  
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.6;
+  
+  // Simple reverb using convolver with generated impulse
+  reverbNode = audioCtx.createConvolver();
+  reverbSend = audioCtx.createGain();
+  reverbSend.gain.value = 0.15;
+  const irLength = audioCtx.sampleRate * 2;
+  const ir = audioCtx.createBuffer(2, irLength, audioCtx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const data = ir.getChannelData(ch);
+    for (let i = 0; i < irLength; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLength, 2.5);
     }
-  </script>
+  }
+  reverbNode.buffer = ir;
+  
+  compressor.connect(masterFilter);
+  masterFilter.connect(masterGain);
+  masterGain.connect(audioCtx.destination);
+  masterGain.connect(reverbSend);
+  reverbSend.connect(reverbNode);
+  reverbNode.connect(audioCtx.destination);
+}
 
-  <script type="module">
-    import * as THREE from 'three';
+// Utility: MIDI note to frequency
+function mtof(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
 
-    // ===== THREE.JS SETUP =====
-    const container = document.getElementById('canvas-container');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    container.appendChild(renderer.domElement);
-
-    camera.position.z = 5;
-    camera.position.y = 2;
-    camera.lookAt(0, 1, 0);
-
-    // Create pyramid
-    const pyramidGeometry = new THREE.ConeGeometry(2, 3, 4);
-    const pyramidMaterial = new THREE.MeshBasicMaterial({ 
-      color: 0x00ffff,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.3
-    });
-    const pyramid = new THREE.Mesh(pyramidGeometry, pyramidMaterial);
-    pyramid.position.y = 1.5;
-    scene.add(pyramid);
-
-    // LED grid on pyramid
-    const ledGeometry = new THREE.BoxGeometry(0.05, 0.05, 0.05);
-    const leds = [];
-    for (let i = 0; i < 100; i++) {
-      const ledMaterial = new THREE.MeshBasicMaterial({ color: 0xff00ff });
-      const led = new THREE.Mesh(ledGeometry, ledMaterial);
-      const angle = (i / 100) * Math.PI * 2;
-      const height = Math.random() * 3;
-      const radius = (3 - height) / 3 * 2;
-      led.position.x = Math.cos(angle) * radius;
-      led.position.y = height;
-      led.position.z = Math.sin(angle) * radius;
-      scene.add(led);
-      leds.push(led);
+// Utility: create noise buffer
+function createNoiseBuffer(duration = 1, type = 'white') {
+  const length = audioCtx.sampleRate * duration;
+  const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let lastOut = 0;
+  for (let i = 0; i < length; i++) {
+    const white = Math.random() * 2 - 1;
+    if (type === 'white') data[i] = white;
+    else if (type === 'pink') {
+      lastOut = (lastOut + (0.02 * white)) / 1.02;
+      data[i] = lastOut * 3.5;
     }
+  }
+  return buffer;
+}
 
-    // ===== WEB AUDIO API SETUP =====
-    let audioContext;
-    let isPlaying = false;
-    let currentStep = 0;
-    let intervalId;
-    const BPM = 123;
-    const stepDuration = (60 / BPM) / 4; // 16th notes
-
-    // Synth voices
-    const synths = {
-      kick: null,
-      bass: null,
-      pad: null,
-      vocoder: null
-    };
-
-    // Note frequencies (F minor scale)
-    const notes = {
-      F2: 87.31, G2: 98.00, Ab2: 103.83, Bb2: 116.54, C3: 130.81, Db3: 138.59, Eb3: 155.56,
-      F3: 174.61, G3: 196.00, Ab3: 207.65, Bb3: 233.08, C4: 261.63, Db4: 277.18, Eb4: 311.13,
-      F4: 349.23, G4: 392.00, Ab4: 415.30, Bb4: 466.16, C5: 523.25
-    };
-
-    // Patterns (16 steps = 1 bar)
-    const patterns = {
-      kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
-      bass: [1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1],
-      bassNotes: ['F2', 'F2', 'F2', 'F2', 'Ab2', 'Ab2', 'Ab2', 'Ab2', 'Bb2', 'Bb2', 'Bb2', 'Bb2', 'C3', 'C3', 'C3', 'C3'],
-      pad: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      padNotes: ['F3', 'Ab3', 'C4', 'F4', 'F3', 'Ab3', 'C4', 'F4', 'Bb3', 'Db4', 'F4', 'Bb4', 'Bb3', 'Db4', 'F4', 'Bb4']
-    };
-
-    // ===== SYNTH FUNCTIONS =====
-    function createKick() {
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const filter = audioContext.createBiquadFilter();
+// ============================================================
+// SYNTH PATCHES (fiel aos patches extraídos do site)
+// ============================================================
+const synths = {
+  
+  // ---- KICK: Head + Sweep + Fall ----
+  kick: {
+    name: 'Kick',
+    color: '#ff704c',
+    params: {
+      sweep: { label: 'Drop depth', min: 0, max: 200, value: 120, unit: 'Hz' },
+      fall: { label: 'Fall time', min: 0.01, max: 0.5, value: 0.08, unit: 's' },
+      body: { label: 'Body', min: 20, max: 100, value: 50, unit: 'Hz' },
+      click: { label: 'Click', min: 0, max: 1, value: 0.5 },
+      drive: { label: 'Drive', min: 0, max: 2, value: 0.3 }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
       
+      // Click transient (noise burst)
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.05);
+      const noiseGain = audioCtx.createGain();
+      const noiseFilter = audioCtx.createBiquadFilter();
+      noiseFilter.type = 'highpass';
+      noiseFilter.frequency.value = 2000;
+      noiseGain.gain.setValueAtTime(p.click.value * vel, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+      noise.connect(noiseFilter).connect(noiseGain).connect(compressor);
+      noise.start(now);
+      noise.stop(now + 0.05);
+      
+      // Body oscillator
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(150, audioContext.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-      
-      filter.type = 'lowpass';
-      filter.frequency.value = 1000;
-      
-      gain.gain.setValueAtTime(1, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-      
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioContext.destination);
-      
-      osc.start();
-      osc.stop(audioContext.currentTime + 0.5);
+      const startFreq = p.body.value + p.sweep.value;
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(p.body.value, now + p.fall.value);
+      oscGain.gain.setValueAtTime(vel, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      osc.connect(oscGain).connect(compressor);
+      osc.start(now);
+      osc.stop(now + 0.45);
     }
-
-    function createBass(note) {
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const filter = audioContext.createBiquadFilter();
+  },
+  
+  // ---- BASS: Oscillator + Pitch motion + Touch ----
+  bass: {
+    name: 'Bass',
+    color: '#d8eb61',
+    params: {
+      root: { label: 'Root', min: 0, max: 2, value: 0, unit: 'oct' },
+      overtones: { label: 'Overtones', min: 0, max: 1, value: 0.3 },
+      wobble: { label: 'Vibrato', min: 0, max: 10, value: 2, unit: 'Hz' },
+      wobbleRate: { label: 'Rate', min: 0.001, max: 0.1, value: 0.028, unit: 'rad/ms' },
+      attack: { label: 'Swell', min: 0, max: 1, value: 0.01, unit: 's' },
+      release: { label: 'Ring', min: 0.01, max: 1, value: 0.2, unit: 's' },
+      filter: { label: 'Filter', min: 100, max: 5000, value: 800, unit: 'Hz' },
+      res: { label: 'Resonance', min: 0, max: 20, value: 4 }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      const freq = mtof(midi + p.root.value * 12);
       
+      // Main oscillator (sawtooth)
+      const osc = audioCtx.createOscillator();
       osc.type = 'sawtooth';
-      osc.frequency.value = notes[note];
+      osc.frequency.value = freq;
       
+      // Sub oscillator (sine, one octave down)
+      const sub = audioCtx.createOscillator();
+      sub.type = 'sine';
+      sub.frequency.value = freq / 2;
+      const subGain = audioCtx.createGain();
+      subGain.gain.value = 0.5;
+      
+      // LFO for vibrato
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.frequency.value = 5;
+      lfoGain.gain.value = p.wobble.value;
+      lfo.connect(lfoGain).connect(osc.frequency);
+      
+      // Filter with envelope
+      const filter = audioCtx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(2000, audioContext.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.3);
-      filter.Q.value = 10;
+      filter.Q.value = p.res.value;
+      filter.frequency.setValueAtTime(p.filter.value * 2, now);
+      filter.frequency.exponentialRampToValueAtTime(p.filter.value, now + 0.15);
       
-      gain.gain.setValueAtTime(0.3, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+      // Amp envelope
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(vel * 0.4, now + p.attack.value);
       
       osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioContext.destination);
+      sub.connect(subGain).connect(filter);
+      filter.connect(env).connect(compressor);
       
-      osc.start();
-      osc.stop(audioContext.currentTime + 0.3);
+      osc.start(now);
+      sub.start(now);
+      lfo.start(now);
+      
+      const releaseTime = now + 0.3 + p.release.value;
+      env.gain.setValueAtTime(env.gain.value, releaseTime - 0.05);
+      env.gain.linearRampToValueAtTime(0, releaseTime);
+      
+      osc.stop(releaseTime + 0.1);
+      sub.stop(releaseTime + 0.1);
+      lfo.stop(releaseTime + 0.1);
     }
-
-    function createPad(note) {
-      // Supersaw with multiple oscillators
-      const oscs = [];
-      const gain = audioContext.createGain();
-      const filter = audioContext.createBiquadFilter();
+  },
+  
+  // ---- PLUCK: Square + Filter + Pick ----
+  pluck: {
+    name: 'Pluck',
+    color: '#56e2b2',
+    params: {
+      width: { label: 'Pulse width', min: 0.05, max: 0.95, value: 0.5 },
+      attack: { label: 'Attack', min: 0.001, max: 0.1, value: 0.005, unit: 's' },
+      release: { label: 'Release', min: 0.01, max: 0.5, value: 0.2, unit: 's' },
+      sweep: { label: 'Sweep', min: 0.01, max: 1, value: 0.15, unit: 's' },
+      damping: { label: 'Damping', min: 0.1, max: 5, value: 1.5 },
+      hp: { label: 'HP cutoff', min: 50, max: 2000, value: 300, unit: 'Hz' },
+      body: { label: 'Body', min: 0, max: 1, value: 0.5 },
+      bite: { label: 'Bite', min: 0, max: 1, value: 0.3 }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      const freq = mtof(midi);
       
-      for (let i = 0; i < 5; i++) {
-        const osc = audioContext.createOscillator();
-        osc.type = 'sawtooth';
-        osc.frequency.value = notes[note] * (1 + (i - 2) * 0.01); // Slight detuning
-        osc.connect(filter);
-        osc.start();
-        oscs.push(osc);
-      }
+      // Two square waves with pulse width via delay
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      osc1.type = 'sawtooth';
+      osc2.type = 'sawtooth';
+      osc1.frequency.value = freq;
+      osc2.frequency.value = freq;
       
+      // Create pseudo-pulse width via delay
+      const delay = audioCtx.createDelay();
+      delay.delayTime.value = p.width.value / freq;
+      const inverter = audioCtx.createGain();
+      inverter.gain.value = -1;
+      
+      // HP filter
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = p.hp.value;
+      
+      // LP filter with envelope
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.Q.value = p.damping.value;
+      lp.frequency.setValueAtTime(8000, now);
+      lp.frequency.exponentialRampToValueAtTime(800, now + p.sweep.value);
+      
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(vel * 0.3, now + p.attack.value);
+      env.gain.exponentialRampToValueAtTime(0.001, now + p.attack.value + p.release.value);
+      
+      osc1.connect(lp);
+      osc2.connect(delay).connect(inverter).connect(lp);
+      lp.connect(hp).connect(env).connect(compressor);
+      
+      osc1.start(now);
+      osc2.start(now);
+      const stopTime = now + p.attack.value + p.release.value + 0.1;
+      osc1.stop(stopTime);
+      osc2.stop(stopTime);
+    }
+  },
+  
+  // ---- SEQUENCE: Oscillators + Filter + Glide ----
+  sequence: {
+    name: 'Sequence',
+    color: '#51aafa',
+    params: {
+      low: { label: 'Low', min: 0, max: 2, value: 0, unit: 'oct' },
+      upper: { label: 'Upper', min: 0, max: 2, value: 1, unit: 'oct' },
+      bite: { label: 'Attack', min: 0, max: 1, value: 0.3 },
+      peak: { label: 'Resonance', min: 0, max: 20, value: 8 },
+      decay: { label: 'Decay', min: 0.05, max: 1, value: 0.2, unit: 's' },
+      noise: { label: 'Noise', min: 0, max: 1, value: 0.1 },
+      glide: { label: 'Glide', min: 0, max: 0.2, value: 0.02, unit: 's' },
+      pulse: { label: 'Pulse width', min: 0.1, max: 0.9, value: 0.5 }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      const freqLow = mtof(midi + p.low.value * 12);
+      const freqHigh = mtof(midi + p.upper.value * 12);
+      
+      // Two oscillators (low + upper)
+      const oscLow = audioCtx.createOscillator();
+      const oscHigh = audioCtx.createOscillator();
+      oscLow.type = 'sawtooth';
+      oscHigh.type = 'sawtooth';
+      oscLow.frequency.value = freqLow;
+      oscHigh.frequency.value = freqHigh;
+      
+      // Noise layer
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.3);
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.value = p.noise.value * 0.3;
+      
+      // Filter with snappy envelope
+      const filter = audioCtx.createBiquadFilter();
       filter.type = 'lowpass';
+      filter.Q.value = p.peak.value;
+      filter.frequency.setValueAtTime(6000, now);
+      filter.frequency.exponentialRampToValueAtTime(800, now + p.decay.value);
+      
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(vel * 0.25, now + 0.005);
+      env.gain.exponentialRampToValueAtTime(0.001, now + p.decay.value + 0.1);
+      
+      oscLow.connect(filter);
+      oscHigh.connect(filter);
+      noise.connect(noiseGain).connect(filter);
+      filter.connect(env).connect(compressor);
+      
+      oscLow.start(now);
+      oscHigh.start(now);
+      noise.start(now);
+      const stopTime = now + p.decay.value + 0.2;
+      oscLow.stop(stopTime);
+      oscHigh.stop(stopTime);
+      noise.stop(stopTime);
+    }
+  },
+  
+  // ---- OCTAVES: Upper pulse + Motion ----
+  octaves: {
+    name: 'Octaves',
+    color: '#8791ff',
+    params: {
+      peak: { label: 'Resonance', min: 0, max: 20, value: 6 },
+      overtones: { label: 'Overtones', min: 0, max: 1, value: 0.5 },
+      attack: { label: 'Attack', min: 0.001, max: 0.3, value: 0.01, unit: 's' },
+      release: { label: 'Release', min: 0.01, max: 1, value: 0.3, unit: 's' },
+      divider: { label: 'Divider', min: 0, max: 1, value: 0.7 }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      const freq = mtof(midi);
+      
+      // Root
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = 'sawtooth';
+      osc1.frequency.value = freq;
+      
+      // Octave up
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'square';
+      osc2.frequency.value = freq * 2;
+      const osc2Gain = audioCtx.createGain();
+      osc2Gain.gain.value = p.divider.value;
+      
+      // Octave down
+      const osc3 = audioCtx.createOscillator();
+      osc3.type = 'triangle';
+      osc3.frequency.value = freq / 2;
+      const osc3Gain = audioCtx.createGain();
+      osc3Gain.gain.value = p.overtones.value * 0.5;
+      
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.Q.value = p.peak.value;
       filter.frequency.value = 3000;
-      filter.Q.value = 2;
       
-      gain.gain.setValueAtTime(0, audioContext.currentTime);
-      gain.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 0.1);
-      gain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.8);
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(vel * 0.25, now + p.attack.value);
+      env.gain.linearRampToValueAtTime(0, now + p.attack.value + p.release.value);
       
-      filter.connect(gain);
-      gain.connect(audioContext.destination);
+      osc1.connect(filter);
+      osc2.connect(osc2Gain).connect(filter);
+      osc3.connect(osc3Gain).connect(filter);
+      filter.connect(env).connect(compressor);
       
-      oscs.forEach(osc => osc.stop(audioContext.currentTime + 0.8));
+      [osc1, osc2, osc3].forEach(o => {
+        o.start(now);
+        o.stop(now + p.attack.value + p.release.value + 0.1);
+      });
     }
-
-    function createVocoder() {
-      // Simplified vocoder effect using formant filters
-      const carrier = audioContext.createOscillator();
-      const modulator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const filter1 = audioContext.createBiquadFilter();
-      const filter2 = audioContext.createBiquadFilter();
+  },
+  
+  // ---- WORLD: Carrier + Harmonics + Mouth (formant pad) ----
+  world: {
+    name: 'World (Supersaw)',
+    color: '#b194ff',
+    params: {
+      dispersion: { label: 'Dispersion', min: 0, max: 0.05, value: 0.01 },
+      presence: { label: 'Presence', min: 0, max: 1, value: 0.5 },
+      brilliance: { label: 'Brilliance', min: 0, max: 1, value: 0.4 },
+      throat: { label: 'Throat', min: 0, max: 1, value: 0.5 },
+      nasal: { label: 'Nasal', min: 0, max: 1, value: 0.3 },
+      bite: { label: 'Bite', min: 0, max: 1, value: 0.4 },
+      attack: { label: 'Attack', min: 0.05, max: 2, value: 0.3, unit: 's' },
+      release: { label: 'Release', min: 0.1, max: 3, value: 1, unit: 's' }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      const freq = mtof(midi);
+      const duration = p.attack.value + p.release.value + 0.5;
       
+      // 7 detuned saws (supersaw)
+      const detunes = [-12, -7, -3, 0, 3, 7, 12];
+      const oscs = [];
+      const mixer = audioCtx.createGain();
+      mixer.gain.value = 0.15;
+      
+      detunes.forEach(d => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = freq;
+        osc.detune.value = d * p.dispersion.value * 100;
+        osc.connect(mixer);
+        osc.start(now);
+        osc.stop(now + duration);
+        oscs.push(osc);
+      });
+      
+      // Formant filters (vowel-like)
+      const formants = [
+        { f: 800, q: 8, g: p.throat.value },
+        { f: 1200, q: 10, g: p.nasal.value },
+        { f: 2500, q: 12, g: p.bite.value },
+        { f: 4000, q: 14, g: p.presence.value },
+        { f: 6000, q: 10, g: p.brilliance.value * 0.5 }
+      ];
+      
+      const formantMixer = audioCtx.createGain();
+      formantMixer.gain.value = 1;
+      
+      formants.forEach(f => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = f.f;
+        filter.Q.value = f.q;
+        const gain = audioCtx.createGain();
+        gain.gain.value = f.g;
+        mixer.connect(filter).connect(gain).connect(formantMixer);
+      });
+      
+      // Amp envelope
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(vel * 0.4, now + p.attack.value);
+      env.gain.linearRampToValueAtTime(0, now + p.attack.value + p.release.value);
+      
+      formantMixer.connect(env).connect(compressor);
+    }
+  },
+  
+  // ---- VOCODER: Carrier + Harmonics + Articulation ----
+  vocoder: {
+    name: 'Vocoder',
+    color: '#ff84bd',
+    params: {
+      pressure: { label: 'Pressure', min: 0, max: 1, value: 0.6 },
+      vowel: { label: 'Vowel', min: 0, max: 4, value: 0, step: 1 },
+      body: { label: 'Body', min: 0, max: 1, value: 0.5 },
+      tone: { label: 'Tone', min: 0, max: 1, value: 0.4 },
+      drift: { label: 'Drift', min: 0, max: 5, value: 1 },
+      closure: { label: 'Closure', min: 0, max: 1, value: 0.5 },
+      attack: { label: 'Attack', min: 0.01, max: 0.3, value: 0.05, unit: 's' },
+      release: { label: 'Release', min: 0.05, max: 1, value: 0.2, unit: 's' }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      const freq = mtof(midi);
+      const duration = p.attack.value + p.release.value + 0.2;
+      
+      // Carrier: sawtooth with harmonics
+      const carrier = audioCtx.createOscillator();
       carrier.type = 'sawtooth';
-      carrier.frequency.value = 200;
+      carrier.frequency.value = freq;
       
-      modulator.type = 'square';
-      modulator.frequency.value = 5; // LFO for vowel movement
+      // Sub
+      const sub = audioCtx.createOscillator();
+      sub.type = 'sine';
+      sub.frequency.value = freq / 2;
+      const subGain = audioCtx.createGain();
+      subGain.gain.value = p.body.value * 0.5;
       
-      filter1.type = 'bandpass';
-      filter1.frequency.value = 800;
-      filter1.Q.value = 10;
+      // Vowel formants (5 vowels: A, E, I, O, U)
+      const vowels = [
+        [{ f: 730, q: 10 }, { f: 1090, q: 12 }, { f: 2440, q: 14 }], // A
+        [{ f: 270, q: 10 }, { f: 2290, q: 12 }, { f: 3010, q: 14 }], // E (actually F1 for 'e')
+        [{ f: 390, q: 10 }, { f: 1990, q: 12 }, { f: 2550, q: 14 }], // I (actually 'oe')
+        [{ f: 500, q: 10 }, { f: 1000, q: 12 }, { f: 2400, q: 14 }], // O (actually 'o')
+        [{ f: 350, q: 10 }, { f: 1700, q: 12 }, { f: 2400, q: 14 }]  // U (actually 'u')
+      ];
+      const vowelIdx = Math.floor(p.vowel.value) % 5;
+      const vowel = vowels[vowelIdx];
       
-      filter2.type = 'bandpass';
-      filter2.frequency.value = 1200;
-      filter2.Q.value = 10;
+      const formantMixer = audioCtx.createGain();
+      formantMixer.gain.value = 0.3;
       
-      modulator.connect(filter1.frequency);
-      
-      gain.gain.setValueAtTime(0.2, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-      
-      carrier.connect(filter1);
-      carrier.connect(filter2);
-      filter1.connect(gain);
-      filter2.connect(gain);
-      gain.connect(audioContext.destination);
-      
-      carrier.start();
-      modulator.start();
-      carrier.stop(audioContext.currentTime + 0.5);
-      modulator.stop(audioContext.currentTime + 0.5);
-    }
-
-    // ===== SEQUENCER =====
-    function playStep() {
-      const step = currentStep % 16;
-      
-      // Update beat indicator
-      const beatDots = document.querySelectorAll('.beat-dot');
-      beatDots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === Math.floor(step / 4));
+      vowel.forEach((f, i) => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = f.f;
+        filter.Q.value = f.q;
+        const gain = audioCtx.createGain();
+        gain.gain.value = (3 - i) / 3;
+        carrier.connect(filter).connect(gain).connect(formantMixer);
       });
       
-      // Play sounds based on pattern
-      if (patterns.kick[step]) createKick();
-      if (patterns.bass[step]) createBass(patterns.bassNotes[step]);
-      if (patterns.pad[step]) createPad(patterns.padNotes[step]);
+      sub.connect(subGain).connect(formantMixer);
       
-      // Vocoder every 32 steps (every 2 bars)
-      if (currentStep % 32 === 0) createVocoder();
+      // Amp envelope
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0, now);
+      env.gain.linearRampToValueAtTime(vel * p.pressure.value * 0.4, now + p.attack.value);
+      env.gain.linearRampToValueAtTime(0, now + p.attack.value + p.release.value);
       
-      // Animate pyramid
-      pyramid.rotation.y += 0.02;
-      pyramid.material.opacity = 0.3 + Math.sin(currentStep * 0.5) * 0.2;
+      formantMixer.connect(env).connect(compressor);
       
-      // Animate LEDs
-      leds.forEach((led, i) => {
-        const hue = (currentStep * 10 + i * 10) % 360;
-        led.material.color.setHSL(hue / 360, 1, 0.5);
-        led.scale.setScalar(1 + Math.sin(currentStep * 0.3 + i) * 0.5);
-      });
-      
-      currentStep++;
+      carrier.start(now);
+      sub.start(now);
+      carrier.stop(now + duration);
+      sub.stop(now + duration);
     }
-
-    // ===== UI CONTROLS =====
-    const playBtn = document.getElementById('play-btn');
-    const stopBtn = document.getElementById('stop-btn');
-
-    playBtn.addEventListener('click', async () => {
-      if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      }
+  },
+  
+  // ---- CHOPS: String + Pick + Wah + Body + Metal ----
+  chops: {
+    name: 'Chops',
+    color: '#4fd9db',
+    params: {
+      bend: { label: 'Bend', min: 0, max: 12, value: 2, unit: 'st' },
+      glide: { label: 'Glide', min: 0.01, max: 0.5, value: 0.1, unit: 's' },
+      wobble: { label: 'Vibrato', min: 0, max: 20, value: 5, unit: 'ct' },
+      pick: { label: 'Pick', min: 0, max: 1, value: 0.6 },
+      wah: { label: 'Wah', min: 200, max: 4000, value: 1500, unit: 'Hz' },
+      bandwidth: { label: 'BW', min: 0.5, max: 5, value: 2 },
+      wood: { label: 'Wood', min: 0, max: 1, value: 0.5 },
+      metal: { label: 'Metal', min: 0, max: 1, value: 0.3 }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      const freq = mtof(midi);
       
-      if (audioContext.state === 'suspended') {
-        await audioContext.resume();
-      }
+      // String: Karplus-Strong-like with filtered noise
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.5, 'white');
       
-      isPlaying = true;
-      playBtn.disabled = true;
-      stopBtn.disabled = false;
+      const bodyFilter = audioCtx.createBiquadFilter();
+      bodyFilter.type = 'bandpass';
+      bodyFilter.frequency.value = freq;
+      bodyFilter.Q.value = 20;
       
-      intervalId = setInterval(playStep, stepDuration * 1000);
-    });
-
-    stopBtn.addEventListener('click', () => {
-      isPlaying = false;
-      playBtn.disabled = false;
-      stopBtn.disabled = true;
-      clearInterval(intervalId);
+      // Wah filter
+      const wah = audioCtx.createBiquadFilter();
+      wah.type = 'bandpass';
+      wah.frequency.value = p.wah.value;
+      wah.Q.value = p.bandwidth.value;
       
-      const beatDots = document.querySelectorAll('.beat-dot');
-      beatDots.forEach(dot => dot.classList.remove('active'));
-    });
-
-    // ===== ANIMATION LOOP =====
-    function animate() {
-      requestAnimationFrame(animate);
+      // Metal resonance
+      const metalFilter = audioCtx.createBiquadFilter();
+      metalFilter.type = 'peaking';
+      metalFilter.frequency.value = 3500;
+      metalFilter.Q.value = 5;
+      metalFilter.gain.value = p.metal.value * 10;
       
-      if (isPlaying) {
-        pyramid.rotation.y += 0.005;
-        camera.position.x = Math.sin(Date.now() * 0.0001) * 0.5;
-        camera.lookAt(0, 1, 0);
-      }
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(vel * 0.5, now);
+      env.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
       
-      renderer.render(scene, camera);
+      noise.connect(bodyFilter).connect(wah).connect(metalFilter).connect(env).connect(compressor);
+      noise.start(now);
+      noise.stop(now + 0.5);
+      
+      // Add pitched oscillator for definition
+      const osc = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const oscGain = audioCtx.createGain();
+      oscGain.gain.setValueAtTime(vel * p.pick.value * 0.3, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(oscGain).connect(wah);
+      osc.start(now);
+      osc.stop(now + 0.4);
     }
-    animate();
+  },
+  
+  // ---- PERCUSSION: Shaker / Hat ----
+  hat: {
+    name: 'Hat / Shaker',
+    color: '#ffba53',
+    params: {
+      tune: { label: 'Tuning', min: 0.5, max: 1.4, value: 1 },
+      grain: { label: 'Grains', min: 0, max: 1, value: 0.5 },
+      rustle: { label: 'Rustle', min: 0, max: 1, value: 0.3 },
+      decay: { label: 'Decay', min: 0.01, max: 0.3, value: 0.08, unit: 's' },
+      hp: { label: 'HP', min: 2000, max: 12000, value: 6000, unit: 'Hz' }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.3, 'white');
+      
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = p.hp.value;
+      
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 8000 * p.tune.value;
+      bp.Q.value = 1;
+      
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(vel * 0.3, now);
+      env.gain.exponentialRampToValueAtTime(0.001, now + p.decay.value);
+      
+      noise.connect(hp).connect(bp).connect(env).connect(compressor);
+      noise.start(now);
+      noise.stop(now + 0.3);
+    }
+  },
+  
+  // ---- CLAP ----
+  clap: {
+    name: 'Clap',
+    color: '#ff6b9d',
+    params: {
+      layers: { label: 'Layers', min: 1, max: 6, value: 4, step: 1 },
+      decay: { label: 'Decay', min: 0.05, max: 0.5, value: 0.15, unit: 's' },
+      tone: { label: 'Tone', min: 500, max: 4000, value: 1500, unit: 'Hz' },
+      size: { label: 'Size', min: 0, max: 1, value: 0.5 }
+    },
+    play(midi, vel, time) {
+      const p = this.params;
+      const now = time || audioCtx.currentTime;
+      
+      // Multiple noise bursts for clap layers
+      for (let i = 0; i < p.layers.value; i++) {
+        const offset = i * 0.01 + Math.random() * 0.005;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = createNoiseBuffer(0.2, 'white');
+        
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = p.tone.value;
+        bp.Q.value = 1.5;
+        
+        const env = audioCtx.createGain();
+        const t = now + offset;
+        env.gain.setValueAtTime(0, t);
+        env.gain.linearRampToValueAtTime(vel * 0.3 / p.layers.value, t + 0.002);
+        env.gain.exponentialRampToValueAtTime(0.001, t + p.decay.value);
+        
+        noise.connect(bp).connect(env).connect(compressor);
+        noise.start(t);
+        noise.stop(t + 0.2);
+      }
+    }
+  }
+};
 
-    // ===== WINDOW RESIZE =====
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+// ============================================================
+// UI
+// ============================================================
+let currentSynth = 'pluck';
+let baseOctave = 3;
+let velocity = 0.8;
+const activeVoices = new Map();
+
+// Build synth list
+const synthList = document.getElementById('synthList');
+Object.entries(synths).forEach(([key, synth]) => {
+  const btn = document.createElement('button');
+  btn.className = 'synth-btn';
+  btn.dataset.synth = key;
+  btn.innerHTML = `<span class="synth-dot" style="background:${synth.color};box-shadow:0 0 8px ${synth.color}"></span>${synth.name}`;
+  btn.onclick = () => selectSynth(key);
+  synthList.appendChild(btn);
+});
+
+function selectSynth(key) {
+  currentSynth = key;
+  document.querySelectorAll('.synth-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.synth === key);
+  });
+  document.getElementById('currentSynthName').textContent = synths[key].name.toUpperCase();
+  document.getElementById('currentSynthName').style.color = synths[key].color;
+  buildKnobs();
+}
+
+// Build knobs
+function buildKnobs() {
+  const grid = document.getElementById('knobsGrid');
+  grid.innerHTML = '';
+  const synth = synths[currentSynth];
+  
+  Object.entries(synth.params).forEach(([key, param]) => {
+    const container = document.createElement('div');
+    container.className = 'knob-container';
+    
+    const knob = document.createElement('div');
+    knob.className = 'knob';
+    const normalized = (param.value - param.min) / (param.max - param.min);
+    knob.style.setProperty('--rot', `${-135 + normalized * 270}deg`);
+    knob.querySelector?.('::after')?.style;
+    updateKnobVisual(knob, normalized);
+    
+    const label = document.createElement('div');
+    label.className = 'knob-label';
+    label.textContent = param.label;
+    
+    const value = document.createElement('div');
+    value.className = 'knob-value';
+    value.textContent = formatValue(param.value, param);
+    
+    container.appendChild(knob);
+    container.appendChild(label);
+    container.appendChild(value);
+    grid.appendChild(container);
+    
+    // Drag interaction
+    let dragging = false;
+    let startY, startValue;
+    
+    knob.addEventListener('mousedown', e => {
+      dragging = true;
+      startY = e.clientY;
+      startValue = param.value;
+      e.preventDefault();
     });
-  </script>
+    
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      const delta = (startY - e.clientY) / 150;
+      const range = param.max - param.min;
+      let newValue = startValue + delta * range;
+      if (param.step) newValue = Math.round(newValue / param.step) * param.step;
+      newValue = Math.max(param.min, Math.min(param.max, newValue));
+      param.value = newValue;
+      value.textContent = formatValue(newValue, param);
+      const norm = (newValue - param.min) / (param.max - param.min);
+      updateKnobVisual(knob, norm);
+    });
+    
+    window.addEventListener('mouseup', () => { dragging = false; });
+  });
+}
+
+function updateKnobVisual(knob, normalized) {
+  const rotation = -135 + normalized * 270;
+  knob.style.setProperty('transform', `rotate(${rotation}deg)`);
+  // Use a pseudo-element trick via CSS variable
+  knob.dataset.rotation = rotation;
+}
+
+function formatValue(v, param) {
+  if (v >= 1000) return (v/1000).toFixed(1) + 'k' + (param.unit || '');
+  if (v < 0.01) return v.toFixed(3) + (param.unit || '');
+  if (v < 1) return v.toFixed(2) + (param.unit || '');
+  if (v < 10) return v.toFixed(2) + (param.unit || '');
+  return Math.round(v) + (param.unit || '');
+}
+
+// ============================================================
+// KEYBOARD
+// ============================================================
+const keyboard = document.getElementById('keyboard');
+const keyMap = {
+  'a': 0, 'w': 1, 's': 2, 'e': 3, 'd': 4, 'f': 5, 't': 6,
+  'g': 7, 'y': 8, 'h': 9, 'u': 10, 'j': 11, 'k': 12, 'o': 13,
+  'l': 14, 'p': 15
+};
+const noteNames = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+
+function buildKeyboard() {
+  keyboard.innerHTML = '';
+  const startOctave = baseOctave;
+  const numOctaves = 2;
+  const totalKeys = numOctaves * 12 + 1;
+  
+  // Create white keys container
+  const whiteKeys = [];
+  for (let i = 0; i <= numOctaves * 7; i++) {
+    const octaveOffset = Math.floor(i / 7);
+    const noteInOctave = [0, 2, 4, 5, 7, 9, 11][i % 7];
+    const midi = (startOctave + octaveOffset) * 12 + noteInOctave + 12; // C2 = 36
+    
+    const key = document.createElement('div');
+    key.className = 'key white';
+    key.dataset.midi = midi;
+    key.dataset.note = noteNames[noteInOctave];
+    
+    const label = document.createElement('div');
+    label.className = 'key-label';
+    label.textContent = noteNames[noteInOctave] + (startOctave + octaveOffset);
+    key.appendChild(label);
+    
+    keyboard.appendChild(key);
+    whiteKeys.push({ el: key, midi });
+  }
+  
+  // Add black keys (positioned absolutely)
+  const blackPattern = [1, 3, null, 6, 8, 10, null]; // semitone offsets within octave
+  const whiteKeyWidth = 100 / (numOctaves * 7 + 1);
+  
+  for (let oct = 0; oct < numOctaves; oct++) {
+    const blackNotes = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
+    const positions = [0.6, 1.6, 3.6, 4.6, 5.6]; // position relative to white keys
+    
+    positions.forEach((pos, i) => {
+      const midi = (startOctave + oct) * 12 + blackNotes[i] + 12;
+      const key = document.createElement('div');
+      key.className = 'key black';
+      key.dataset.midi = midi;
+      key.dataset.note = noteNames[blackNotes[i]];
+      key.style.left = `calc(${(oct * 7 + pos) * whiteKeyWidth}% + ${whiteKeyWidth * 0.2}%)`;
+      key.style.width = `${whiteKeyWidth * 0.6}%`;
+      keyboard.appendChild(key);
+    });
+  }
+  
+  // Mouse/touch events
+  keyboard.querySelectorAll('.key').forEach(key => {
+    const midi = parseInt(key.dataset.midi);
+    
+    const start = (e) => {
+      e.preventDefault();
+      initAudio();
+      playNote(midi, velocity);
+      key.classList.add('active');
+    };
+    const end = () => {
+      stopNote(midi);
+      key.classList.remove('active');
+    };
+    
+    key.addEventListener('mousedown', start);
+    key.addEventListener('mouseup', end);
+    key.addEventListener('mouseleave', end);
+    key.addEventListener('touchstart', start);
+    key.addEventListener('touchend', end);
+  });
+}
+
+// ============================================================
+// NOTE PLAYBACK
+// ============================================================
+function playNote(midi, vel) {
+  if (!audioCtx) initAudio();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  
+  const synth = synths[currentSynth];
+  const now = audioCtx.currentTime;
+  
+  // Stop existing voice for this note (polyphony = 1 per note)
+  if (activeVoices.has(midi)) {
+    stopNote(midi);
+  }
+  
+  synth.play(midi, vel, now);
+  activeVoices.set(midi, { startTime: now });
+  
+  // Update UI
+  const freq = mtof(midi);
+  document.getElementById('currentNote').textContent = 
+    noteNames[midi % 12] + Math.floor(midi / 12 - 1);
+  document.getElementById('currentFreq').textContent = freq.toFixed(2);
+  document.getElementById('voiceCount').textContent = activeVoices.size;
+  
+  // Highlight key
+  const key = keyboard.querySelector(`[data-midi="${midi}"]`);
+  if (key) key.classList.add('active');
+  
+  // Auto-remove after some time (for non-sustained synths)
+  setTimeout(() => {
+    if (activeVoices.has(midi)) {
+      activeVoices.delete(midi);
+      document.getElementById('voiceCount').textContent = activeVoices.size;
+      if (key) key.classList.remove('active');
+    }
+  }, 2000);
+}
+
+function stopNote(midi) {
+  activeVoices.delete(midi);
+  document.getElementById('voiceCount').textContent = activeVoices.size;
+  const key = keyboard.querySelector(`[data-midi="${midi}"]`);
+  if (key) key.classList.remove('active');
+}
+
+// ============================================================
+// COMPUTER KEYBOARD INPUT
+// ============================================================
+const pressedKeys = new Set();
+
+document.addEventListener('keydown', e => {
+  if (e.repeat) return;
+  const k = e.key.toLowerCase();
+  
+  if (k === 'z') {
+    baseOctave = Math.max(1, baseOctave - 1);
+    document.getElementById('octaveDisplay').textContent = baseOctave;
+    buildKeyboard();
+    return;
+  }
+  if (k === 'x') {
+    baseOctave = Math.min(6, baseOctave + 1);
+    document.getElementById('octaveDisplay').textContent = baseOctave;
+    buildKeyboard();
+    return;
+  }
+  
+  if (keyMap.hasOwnProperty(k) && !pressedKeys.has(k)) {
+    pressedKeys.add(k);
+    initAudio();
+    const semitone = keyMap[k];
+    const octaveOffset = Math.floor(semitone / 12);
+    const noteInOctave = semitone % 12;
+    const midi = baseOctave * 12 + noteInOctave + 12;
+    playNote(midi, velocity);
+  }
+});
+
+document.addEventListener('keyup', e => {
+  const k = e.key.toLowerCase();
+  if (keyMap.hasOwnProperty(k)) {
+    pressedKeys.delete(k);
+    const semitone = keyMap[k];
+    const noteInOctave = semitone % 12;
+    const midi = baseOctave * 12 + noteInOctave + 12;
+    stopNote(midi);
+  }
+});
+
+// Octave buttons
+document.getElementById('octDown').onclick = () => {
+  baseOctave = Math.max(1, baseOctave - 1);
+  document.getElementById('octaveDisplay').textContent = baseOctave;
+  buildKeyboard();
+};
+document.getElementById('octUp').onclick = () => {
+  baseOctave = Math.min(6, baseOctave + 1);
+  document.getElementById('octaveDisplay').textContent = baseOctave;
+  buildKeyboard();
+};
+
+// Velocity slider
+document.getElementById('velocity').oninput = e => {
+  velocity = parseFloat(e.target.value);
+};
+
+// ============================================================
+// CPU MONITOR
+// ============================================================
+setInterval(() => {
+  if (audioCtx && audioCtx.state === 'running') {
+    const load = audioCtx.currentTime % 1;
+    document.getElementById('cpuLoad').textContent = 
+      (audioCtx.baseLatency ? (audioCtx.baseLatency * 1000).toFixed(1) + 'ms' : '—');
+  }
+}, 500);
+
+// ============================================================
+// INIT
+// ============================================================
+selectSynth('pluck');
+buildKeyboard();
+
+// Unlock audio on first click
+document.body.addEventListener('click', () => {
+  initAudio();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}, { once: false });
+
+</script>
 </body>
 </html>
