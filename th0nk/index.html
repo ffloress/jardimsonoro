@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#9fe0d6">
 <title>th0nk3000 · collider</title>
 <!-- optional pixel font; the page works without it -->
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -26,15 +27,15 @@ main{max-width:720px;margin:0 auto}
 .ic svg{width:24px;height:24px}
 .ic.big svg{width:56px;height:56px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;margin:0 8px 8px 0;font:inherit;font-weight:bold;
- color:var(--ink);background:var(--c,#fff);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+ color:var(--ink);background:var(--c,#fff);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;touch-action:manipulation}
 .btn:active,.btn.on{transform:translate(3px,3px);box-shadow:none}
 .btn:disabled{opacity:.4;box-shadow:none;transform:none;cursor:default}
+a.btn{text-decoration:none}
 #go{width:100%;min-height:68px;justify-content:center;font-size:24px;letter-spacing:.35em;margin:0 0 6px}
 #go .ic svg{width:36px;height:36px}
 input[type=file]{display:none}
 input[type=number],select{font:inherit;border:2px solid var(--ink);background:#fff;padding:8px;border-radius:4px;min-height:40px;color:var(--ink)}
-input[type=number]{width:100%}
-select{width:100%}
+input[type=number],select{width:100%}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);margin:0 8px 0 0;vertical-align:middle}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .f{flex:1 1 100px;display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:bold;text-transform:uppercase}
@@ -45,16 +46,15 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);margin:0 8p
 .seg button.on{background:var(--cyan)}
 .note{background:var(--yel);border:2px solid var(--ink);padding:8px 10px;margin:10px 0;min-height:3.6em;border-radius:4px}
 .chk{display:block;margin:6px 0;font-weight:bold}
-canvas{width:100%;height:100px;display:block;border:2px solid var(--ink);background:#fff;image-rendering:pixelated;border-radius:4px}
-#log{background:#fff;border:2px solid var(--ink);padding:8px;height:128px;overflow:auto;margin:8px 0;white-space:pre-wrap;
- font:12px/1.35 Monaco,Menlo,Consolas,monospace;border-radius:4px}
+canvas{width:100%;height:100px;display:block;border:2px solid var(--ink);background:#fff;border-radius:4px}
+.tm{font:12px Monaco,Menlo,Consolas,monospace;margin-left:4px}
+#log{background:#fff;border:2px solid var(--ink);padding:8px;height:128px;overflow:auto;margin:8px 0;white-space:pre-wrap;font:12px/1.35 Monaco,Menlo,Consolas,monospace;border-radius:4px}
 .pbar{height:22px;border:2px solid var(--ink);background:#fff;margin:10px 0;border-radius:4px;overflow:hidden}
 .pbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--pink) 0 6px,#fff 6px 12px);background-size:17px 17px;animation:bp .5s linear infinite}
 @keyframes bp{to{background-position:17px 0}}
-audio{width:100%;margin:10px 0}
-a.btn{text-decoration:none}
+@media (prefers-reduced-motion:reduce){.pbar i{animation:none}}
 small{opacity:.75;font-size:12px}
-footer{font-size:11px;opacity:.8;background:var(--paper);border:2px solid var(--ink);padding:8px 10px;border-radius:4px}
+footer{font-size:11px;opacity:.85;background:var(--paper);border:2px solid var(--ink);padding:8px 10px;border-radius:4px}
 footer a{color:var(--ink)}
 [hidden]{display:none!important}
 </style>
@@ -69,13 +69,13 @@ footer a{color:var(--ink)}
 
 <section class="win"><div class="tb" style="--c:var(--pink)"><span class="cb"></span><b class="pix">1 · source</b><span class="sp"></span></div><div class="bd">
 <button class="btn" style="--c:var(--yel)" type="button" onclick="fileIn.click()"><i class="ic" data-ic="folder"></i><span>Load</span></button><input id="fileIn" type="file" accept="audio/*,.aif,.aiff,.wav"><button class="btn" id="rec" style="--c:#ffc2d9" type="button"><i class="ic" data-ic="rec"></i><span>Rec</span></button><button class="btn" id="pv" style="--c:var(--grn)" type="button" disabled><i class="ic" data-ic="play"></i><span>Play</span></button>
-<span id="recT"></span>
+<span id="recT" class="tm"></span>
 <canvas id="srcC"></canvas>
 <small>Source is normalized to −0.3 dBFS on load.</small>
 </div></section>
 
 <section class="win"><div class="tb" style="--c:var(--cyan)"><span class="cb"></span><b class="pix">2 · score</b><span class="sp"></span></div><div class="bd">
-<select id="score"></select>
+<select id="score" aria-label="Score"></select>
 <div class="note" id="desc"><small></small></div>
 <div class="seg" id="seg"><button type="button" data-m="2" id="mCut" class="on" title="Play the score at its own pace and stop at this length">60s</button><button type="button" data-m="1" title="Fit the whole score into this length">Stretch</button><button type="button" data-m="0" title="The score's own full length">Full</button></div>
 <div class="row">
@@ -93,14 +93,16 @@ footer a{color:var(--ink)}
 <button class="btn" id="go" style="--c:var(--org)" type="button" disabled><i class="ic" data-ic="thonk"></i><span>Thonk</span></button>
 <div class="pbar" id="pbar" hidden><i id="pfill"></i></div>
 <button class="btn" id="stop" type="button" hidden>Cancel</button>
-<div id="log"></div>
+<div id="log" role="log"></div>
 </div></section>
 
 <section class="win"><div class="tb" style="--c:var(--grn)"><span class="cb"></span><b class="pix">4 · output</b><span class="sp"></span></div><div class="bd">
 <canvas id="outC" style="height:140px"></canvas>
-<audio id="player" controls hidden></audio>
+<audio id="player" preload="auto"></audio>
+<div style="margin-top:10px">
+<button class="btn" id="op" style="--c:var(--grn)" type="button" hidden><i class="ic" data-ic="play"></i><span>Play</span></button><a id="dl" class="btn" style="--c:var(--cyan)" hidden><i class="ic" data-ic="disk"></i><span>Download WAV</span></a><span id="opT" class="tm"></span>
+</div>
 <p id="noPlay" hidden><small>Playback unavailable in this browser. Use download.</small></p>
-<a id="dl" class="btn" style="--c:var(--cyan)" hidden><i class="ic" data-ic="disk"></i><span>Download WAV</span></a>
 </div></section>
 
 <footer>Unofficial recreation of thOnk_0+2 © 1995–97 Arjen van der Schoot / Audio Ease. Original interface by =cw4t7abs (antiorp).
@@ -112,7 +114,7 @@ Open source: <a href="https://github.com/nagualcode/th0nk3000">github.com/nagual
 "use strict";
 /* ================= WORKER: port of engine.rs + score.rs ================= */
 function workerMain(){
-const STEP=0.01,MAXG=441000,RING=1<<20,MASK=RING-1,LOOK=1.0,FADE=0.03,SEEDMIX=0x54684f6e,DEF=1e9;
+const STEP=0.01,MAXG=441000,RING=1<<20,MASK=RING-1,LOOK=1.0,FADE=0.03,SEEDMIX=0x54684f6e,DEF=1e9,W=1200;
 const F=Math.fround;
 const I32=x=>x>2147483647?2147483647:x<-2147483648?-2147483648:Math.trunc(x)||0;
 const T16=x=>(I32(x)<<16)>>16;
@@ -126,24 +128,30 @@ class Rnd{
   rand(n){const v=this.r()&0xffff;return Math.floor(v/Math.floor(65536/n))+1}
 }
 const cmp=(a,b)=>a.t<b.t?-1:a.t>b.t?1:b.q-a.q;
-const part=(arr,t)=>{let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m].t<t)lo=m+1;else hi=m}return lo>0?lo-1:0};
+/* index of the last node with t < time (or 0), with a cached hint */
+function loc(o,t){
+  const a=o.p,n=a.length,h=o.h;
+  if(h<n&&(h===0||a[h].t<t)&&(h+1>=n||a[h+1].t>=t))return h;
+  let lo=0,hi=n;while(lo<hi){const m=(lo+hi)>>1;if(a[m].t<t)lo=m+1;else hi=m}
+  return o.h=lo>0?lo-1:0;
+}
 class BP{
-  constructor(){this.p=[]}
+  constructor(){this.p=[];this.h=0}
   set(v,t,q){this.p.push({t,v,q})}
-  fin(){this.p.sort(cmp)}
-  lin(t){const p=this.p;if(!p.length)return 0;if(t<p[0].t)return p[0].v;const i=part(p,t),a=p[i],n=p[i+1];if(!n)return a.v;let dt=n.t-a.t;if(dt===0)dt=0.01;return(t-a.t)/dt*(n.v-a.v)+a.v}
-  exp(t){const p=this.p;if(!p.length)return 0;if(t<p[0].t)return p[0].v;const i=part(p,t),a=p[i],v0=a.v===0?1e-4:a.v,n=p[i+1];if(!n)return v0;const v1=n.v===0?1e-4:n.v;let dt=n.t-a.t;if(dt===0)dt=0.01;const l0=Math.log(v0),l1=Math.log(v1);return Math.exp((t-a.t)/dt*(l1-l0)+l0)}
+  fin(){this.p.sort(cmp);this.h=0}
+  lin(t){const p=this.p;if(!p.length)return 0;if(t<p[0].t)return p[0].v;const i=loc(this,t),a=p[i],n=p[i+1];if(!n)return a.v;let dt=n.t-a.t;if(dt===0)dt=0.01;return(t-a.t)/dt*(n.v-a.v)+a.v}
+  exp(t){const p=this.p;if(!p.length)return 0;if(t<p[0].t)return p[0].v;const i=loc(this,t),a=p[i],v0=a.v===0?1e-4:a.v,n=p[i+1];if(!n)return v0;const v1=n.v===0?1e-4:n.v;let dt=n.t-a.t;if(dt===0)dt=0.01;const l0=Math.log(v0),l1=Math.log(v1);return Math.exp((t-a.t)/dt*(l1-l0)+l0)}
 }
 class FM{
-  constructor(){this.n=[]}
-  set(p,t,w,q){this.n.push({t,p,w:w.map(x=>(x<<16)>>16),q})}
-  fin(){this.n.sort(cmp)}
+  constructor(){this.p=[];this.h=0}
+  set(p,t,w,q){this.p.push({t,p,w:w.map(x=>(x<<16)>>16),q})}
+  fin(){this.p.sort(cmp);this.h=0}
   ev(t,rnd,rng){
-    const n=this.n;let p,w;
+    const n=this.p;let p,w;
     if(!n.length){p=[0,0,0,0];w=[100,0,0]}
-    else if(t<n[0].t){p=n[0].p;w=[0,1,2].map(k=>T16(n[0].w[k]))}
-    else{const i=part(n,t),a=n[i],b=n[i+1];
-      if(!b){p=a.p;w=[0,1,2].map(k=>T16(a.w[k]))}
+    else if(t<n[0].t){p=n[0].p;w=[T16(n[0].w[0]),T16(n[0].w[1]),T16(n[0].w[2])]}
+    else{const i=loc(this,t),a=n[i],b=n[i+1];
+      if(!b){p=a.p;w=[T16(a.w[0]),T16(a.w[1]),T16(a.w[2])]}
       else{let dt=b.t-a.t;if(dt===0)dt=0.01;const fr=(t-a.t)/dt;
         p=[0,1,2,3].map(k=>fr*(b.p[k]-a.p[k])+a.p[k]);
         w=[0,1,2].map(k=>{const dw=T16(b.w[k]-a.w[k]);return T16(fr*dw+a.w[k])})}}
@@ -166,7 +174,6 @@ function gen(type,srcDur,seed,len){
   fm([0,0,0,0],DEF,[100,0,0,0]);fmr(0,DEF);SO(0,DEF);SOr(0,DEF);B(0,DEF);Br(0,DEF);
   let res=type;
   if(type===11)res=Math.min(rng.rand(11)-1,10);
-  let total=NATIVE[res];
   const classic=s=>{
     const dur=1200,src=srcDur;
     for(let i=0;i<=s.l1;i++){
@@ -254,12 +261,12 @@ function gen(type,srcDur,seed,len){
       base(2500,2000,100,0.05,0.07);
       const t=d*f();fm([0,0,0,0],t,[100,0,0,0]);fmr(0,0);B(0,0);Br(7,0);SO(0,0);SO(srcDur,d);SOr(0,0);break}
   }
-  let native=NATIVE[res];total=native;
+  const native=NATIVE[res];let total=native;
   if(len.mode===1)total=len.secs;else if(len.mode===2)total=Math.min(len.secs,native);
   const hard=len.mode!==0;
   if(len.mode===1){const k=total/native;
     for(const key in L)for(const p of L[key].p)if(p.t<DEF)p.t*=k;
-    for(const n of fml.n)if(n.t<DEF)n.t*=k}
+    for(const n of fml.p)if(n.t<DEF)n.t*=k}
   for(const key in L)L[key].fin();fml.fin();
   return{L,fm:fml,total,hard,res};
 }
@@ -267,16 +274,35 @@ function gen(type,srcDur,seed,len){
 const ATT=new Int32Array(1000),DEC=new Int32Array(1000);
 for(let i=0;i<1000;i++){const c=Math.cos((2*i)/2000*3.1415926536);ATT[i]=T16(-(16384*c-16384));DEC[i]=T16(16383*c+16384)}
 
+/* grain mixer: ring buffers + hot loop (module level, no allocation per grain) */
+const rl=new Int32Array(RING),rr=new Int32Array(RING);
+let D=null,TOT=0,SOF=0,FMV=1,GV=1,PL=0,PR=0,ON=0,POS=0,ENV=0;
+function mix(k0,k1,mode,es){
+  const d=D,tot=TOT,so=SOF,fm=FMV,g=GV,pl=PL,pr=PR,on=ON;
+  let pos=POS,env=ENV;
+  for(let k=k0;k<k1;k++){
+    let s;
+    if(fm===1){const i=so+k;s=i<tot?d[i]:0}
+    else{const i=pos>>>0,fr=pos-i,i0=so+i,i1=i0+1,a=i0<tot?d[i0]:0,b=i1<tot?d[i1]:0;pos+=fm;s=(((fr*(b-a)+a)|0)<<16)>>16}
+    if(mode===0){s=(((s*g*(ATT[env>=999?999:env|0]/32767))|0)<<16)>>16;env+=es}
+    else if(mode===1){if(g!==1)s=(((s*g)|0)<<16)>>16}
+    else{s=(((s*g*(DEC[env>=999?999:env|0]/32767))|0)<<16)>>16;env+=es}
+    const ix=(on+k)&MASK;
+    rl[ix]+=(((pl*s)|0)<<16)>>16;rr[ix]+=(((pr*s)|0)<<16)>>16;
+  }
+  POS=pos;ENV=env;
+}
+
 function run(P,emit,prog){
+  rl.fill(0);rr.fill(0);
   const sr=P.sr,data=P.pcm,tot=data.length;
   const sc=gen(P.score,tot/sr,P.seed,{mode:P.lenMode,secs:P.lenSecs});
-  const L=sc.L,rl=new Int32Array(RING),rr=new Int32Array(RING);
-  const rng=new Rnd((P.seed^SEEDMIX)>>>0);
-  const density=P.density;
-  let schedT=0,grainT=0,acc=0,finished=false,base=0,readPos=0,clearedTo=-4,maxEnd=0;
-  const endPos=sc.hard?Math.trunc(sc.total*sr):null;
+  const L=sc.L,rng=new Rnd((P.seed^SEEDMIX)>>>0),density=P.density;
+  let schedT=0,grainT=0,acc=0,finished=false,readPos=0,clearedTo=-4,maxEnd=0;
+  const base=0,endPos=sc.hard?Math.trunc(sc.total*sr):null;
   const rnd=(a,b,t)=>{const v=L[a].lin(t),r=L[b].lin(t);return v+(r*rng.f()-0.5*r)};
   const cl=(x,a,b)=>x<a?a:x>b?b:x;
+  D=data;TOT=tot;
 
   function put(t,jit){
     const gl=I32(rnd('gl','glr',t)),a0=rnd('a','ar',t),d0=rnd('d','dr',t),g0=rnd('g','gr',t),fm0=sc.fm.ev(t,L.fmr,rng),b0=rnd('b','br',t),so0=rnd('so','sor',t);
@@ -290,25 +316,13 @@ function run(P,emit,prog){
     const readLen=I32(len*fm);
     const so=Math.min(Math.max(I32(F(sr)*so0),0),Math.max(tot-readLen,0));
     if(a+d>1)d=1-a;
-    const nAtt=Math.trunc(a*len),nDec=Math.trunc(d*len),susEnd=len-nDec,attStep=1000/nAtt,decStep=1000/nDec;
-    let env=0;
-    const half=b*0.5,pr=Math.sqrt(half),pl=Math.sqrt(1-half);
-    let pos=0;
-    for(let k=0;k<len;k++){
-      let s;
-      if(fm===1){const i=so+k;s=(i<0||i>=tot)?0:data[i]}
-      else{
-        const i=Math.trunc(pos),fr=pos-i;
-        const i0=so+i,i1=i0+1;
-        const s0=(i0<0||i0>=tot)?0:data[i0],s1=(i1<0||i1>=tot)?0:data[i1];
-        pos+=fm;s=T16(fr*(s1-s0)+s0);
-      }
-      if(k<nAtt){s=T16(s*g*(ATT[Math.min(Math.trunc(env),999)]/32767));env+=attStep;if(k+1===nAtt)env=0}
-      else if(k<susEnd){if(g!==1)s=T16(s*g)}
-      else{s=T16(s*g*(DEC[Math.min(Math.trunc(env),999)]/32767));env+=decStep}
-      const ix=(onset+k)&MASK;
-      rl[ix]+=T16(pl*s);rr[ix]+=T16(pr*s);
-    }
+    const nAtt=Math.trunc(a*len),nDec=Math.trunc(d*len),susEnd=len-nDec;
+    const half=b*0.5;
+    SOF=so;FMV=fm;GV=g;PL=Math.sqrt(1-half);PR=Math.sqrt(half);ON=onset;POS=0;ENV=0;
+    const kEnd=fm===1?Math.min(len,tot-so):len;
+    mix(0,Math.min(nAtt,kEnd),0,1000/nAtt);
+    if(kEnd>nAtt)mix(nAtt,Math.min(susEnd,kEnd),1,0);
+    if(kEnd>susEnd){ENV=0;mix(susEnd,kEnd,2,1000/nDec)}
     if(onset+len>maxEnd)maxEnd=onset+len;
   }
   function stepF(){
@@ -335,9 +349,14 @@ function run(P,emit,prog){
   const isFin=()=>endPos!==null?readPos>=endPos:(finished&&readPos>=maxEnd);
 
   const gain=F(Math.pow(10,P.gainDb/20)),fade=FADE*sr,BLK=4096,CH=65536,wrap=P.wrap,scale=P.scale||1;
-  const ob=emit?new Int16Array(CH*2):null;let fill=0,at0=0,peak=0,blocks=0;
-  if(emit)postMessage({t:'info',est:Math.round(sc.total*sr)+1,sr,res:sc.res});
-  const flush=()=>{if(!fill)return;const o=ob.slice(0,fill*2);postMessage({t:'chunk',buf:o.buffer,at:at0},[o.buffer]);at0+=fill;fill=0};
+  const ob=emit?new Int16Array(CH*2):null,pk=emit?new Float32Array(W+8):null,colF=Math.max(1,(Math.round(sc.total*sr)+1)/W);
+  let fill=0,at0=0,peak=0,blocks=0;
+  if(emit)postMessage({t:'info',res:sc.res});
+  const flush=()=>{
+    if(!fill)return;
+    for(let k=0;k<fill;k+=8){const c=Math.min(W+7,Math.floor((at0+k)/colF)),v=Math.max(Math.abs(ob[2*k]),Math.abs(ob[2*k+1]))/32768;if(v>pk[c])pk[c]=v}
+    const o=ob.slice(0,fill*2);postMessage({t:'chunk',buf:o.buffer},[o.buffer]);at0+=fill;fill=0;
+  };
   const q16=x=>{x=Math.round(x*scale*32768);return x>32767?32767:x<-32768?-32768:x};
   while(!isFin()){
     schedule(readPos+BLK+LOOK*sr);
@@ -354,16 +373,16 @@ function run(P,emit,prog){
       while(clearedTo<upto){if(clearedTo>=0){const z=clearedTo&MASK;rl[z]=0;rr[z]=0}clearedTo++}
     }
     if(n===0)break;
-    if((++blocks&15)===0)prog(endPos!==null?Math.min(readPos/endPos,1):finished?1:Math.min(schedT/sc.total,1));
+    if((++blocks&15)===0)prog(endPos!==null?Math.min(readPos/endPos,1):finished?1:Math.min(schedT/sc.total,1),emit?pk.slice():null);
   }
   flush();
-  return peak;
+  return{peak,pk,cols:Math.min(W+8,Math.max(1,Math.ceil(at0/colF)))};
 }
 onmessage=e=>{
   const P=e.data;
-  if(P.normalize){const pk=run(P,null,v=>postMessage({t:'p',v:v*0.5}));P.scale=pk>0?0.966/pk:1}
-  run(P,true,v=>postMessage({t:'p',v:P.normalize?0.5+v*0.5:v}));
-  postMessage({t:'done'});
+  if(P.normalize){const r=run(P,false,v=>postMessage({t:'p',v:v*0.5}));P.scale=r.peak>0?0.966/r.peak:1}
+  const r=run(P,true,(v,pk)=>postMessage({t:'p',v:P.normalize?0.5+v*0.5:v,pk}));
+  postMessage({t:'done',pk:r.pk,cols:r.cols});
 };
 }
 
@@ -377,8 +396,13 @@ folder:["............",".kkkk.......",".kyyykkkkkk.",".kyyyyyyyyk.",".kyyyyyyyyk
 thonk:[".....kk.....",".....kk.....","..k..yy..k..","...kkyykk...","kkkyyyyyykkk",".kyyyyyyyyk.","..kyyyyyyk..",".kyyyyyyyyk.","kkkyyyyyykkk","...kkyykk...","..k..yy..k..",".....kk....."],
 disk:[".kkkkkkkkkk.",".kbbkkkkbbk.",".kbbkwwkbbk.",".kbbkkkkbbk.",".kbbbbbbbbk.",".kbwwwwwwbk.",".kbwkkkkwbk.",".kbwwwwwwbk.",".kbwkkkkwbk.",".kbwwwwwwbk.",".kkkkkkkkkk.","............"],
 grains:["............","..c...p.....",".....y...g..",".o.......c..","...g...o....",".p....y...c.","......p.....",".y...c....o.","....o...g...",".c......p...","...g..y.....","............"]};
-function icon(n){const m=IC[n];let s='<svg viewBox="0 0 12 12" shape-rendering="crispEdges">';
-  m.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PAL[ch])s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+PAL[ch]+'"/>'}));return s+"</svg>"}
+const ICON_CACHE={};
+function icon(n){
+  if(ICON_CACHE[n])return ICON_CACHE[n];
+  let s='<svg viewBox="0 0 12 12" shape-rendering="crispEdges">';
+  IC[n].forEach((row,y)=>[...row].forEach((ch,x)=>{if(PAL[ch])s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+PAL[ch]+'"/>'}));
+  return ICON_CACHE[n]=s+"</svg>";
+}
 document.querySelectorAll("[data-ic]").forEach(el=>el.innerHTML=icon(el.dataset.ic));
 function setBtn(b,ic,txt){b.firstElementChild.innerHTML=icon(ic);b.lastElementChild.textContent=txt}
 
@@ -402,8 +426,9 @@ const NATIVE=[1200,1200,1200,1200,1200,60,300,60,300,1200,1200,1200];
 NAMES.forEach((s,i)=>$("score").add(new Option((i+1)+" · "+s,i)));
 let ctx=null,pcm=null,sr=44100,worker=null,outURL=null,peaks=null,peakCols=0,srcPk=null,lenMode=2;
 
-function log(s){const l=$("log");l.textContent+=s+"\n";l.scrollTop=l.scrollHeight}
-function getCtx(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC()}return ctx}
+const log=s=>{const l=$("log");l.textContent+=s+"\n";l.scrollTop=l.scrollHeight};
+const getCtx=()=>ctx||(ctx=new(window.AudioContext||window.webkitAudioContext)());
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 function updateUI(){
   const sc=+$("score").value,s=+$("secs").value||60,nat=NATIVE[sc];
   $("desc").firstChild.textContent=DESC[sc];
@@ -471,7 +496,8 @@ async function decode(ab,name){
   const k=0.966/pk,p=new Int16Array(d.data.length);
   for(let i=0;i<p.length;i++){const x=Math.round(d.data[i]*k*32768);p[i]=x>32767?32767:x<-32768?-32768:x}
   pcm=p;sr=d.rate;
-  log("SOURCE OK · "+(pcm.length/sr).toFixed(2)+" s @ "+sr+" Hz · mono 16-bit · NORMALIZED "+(20*Math.log10(k)>=0?"+":"")+(20*Math.log10(k)).toFixed(1)+" dB");
+  const db=20*Math.log10(k);
+  log("SOURCE OK · "+(pcm.length/sr).toFixed(2)+" s @ "+sr+" Hz · mono 16-bit · NORMALIZED "+(db>=0?"+":"")+db.toFixed(1)+" dB");
   drawSrc();$("go").disabled=false;$("pv").disabled=false;updateUI();
 }
 $("fileIn").onchange=e=>{const f=e.target.files[0];if(f)f.arrayBuffer().then(ab=>decode(ab,f.name));e.target.value=""};
@@ -480,7 +506,7 @@ $("fileIn").onchange=e=>{const f=e.target.files[0];if(f)f.arrayBuffer().then(ab=
 let pv=null,pvT0=0,pvRAF=0;
 function stopPrev(){
   if(pv){pv.onended=null;try{pv.stop()}catch(e){}pv=null}
-  cancelAnimationFrame(pvRAF);setBtn($("pv"),"play","Play");if(srcPk)redrawSrc();
+  cancelAnimationFrame(pvRAF);setBtn($("pv"),"play","Play");redrawSrc();
 }
 function pvLoop(){if(!pv)return;redrawSrc(Math.min((getCtx().currentTime-pvT0)/(pcm.length/sr),1));pvRAF=requestAnimationFrame(pvLoop)}
 $("pv").onclick=()=>{
@@ -536,13 +562,29 @@ function drawSrc(){
   for(let i=0;i<W;i++){let m=0;const e=Math.min(pcm.length,((i+1)*step)|0),k=Math.max(1,(step/64)|0);for(let j=(i*step)|0;j<e;j+=k)m=Math.max(m,Math.abs(pcm[j]));pk[i]=m/32768}
   srcPk=pk;redrawSrc();
 }
-const redrawSrc=c=>srcPk&&drawPeaks($("srcC"),srcPk,srcPk.length,c,"#37b8e8");
-const redraw=c=>peaks&&drawPeaks($("outC"),peaks,peakCols,c,"#ff4f9a");
-function loop(){const p=$("player");redraw(p.duration?p.currentTime/p.duration:0);if(!p.paused)requestAnimationFrame(loop)}
-$("player").onplay=loop;$("player").onseeked=()=>{const p=$("player");redraw(p.duration?p.currentTime/p.duration:0)};
-$("outC").onclick=e=>{const p=$("player");if(!outURL||!p.duration)return;const r=$("outC").getBoundingClientRect();p.currentTime=(e.clientX-r.left)/r.width*p.duration};
+const redrawSrc=c=>drawPeaks($("srcC"),srcPk||new Float32Array(1),srcPk?srcPk.length:1,c,"#37b8e8");
+const redraw=c=>drawPeaks($("outC"),peaks||new Float32Array(1),peaks?peakCols:1,c,"#ff4f9a");
 window.onresize=()=>{redrawSrc();redraw()};
-redraw();
+redrawSrc();redraw();
+
+/* output player (custom button, same style as the source preview) */
+const P_=$("player");
+function oloop(){
+  const d=P_.duration||0;
+  redraw(d?P_.currentTime/d:0);
+  $("opT").textContent=P_.paused?"":fmt(P_.currentTime)+" / "+fmt(d);
+  if(!P_.paused)requestAnimationFrame(oloop);
+}
+P_.onplay=()=>{setBtn($("op"),"stop","Stop");oloop()};
+P_.onpause=()=>{setBtn($("op"),"play","Play");$("opT").textContent=""};
+P_.onended=()=>{P_.currentTime=0;redraw(0)};
+P_.onseeked=()=>redraw(P_.duration?P_.currentTime/P_.duration:0);
+P_.onerror=()=>{if(outURL){$("op").hidden=true;$("noPlay").hidden=false}};
+$("op").onclick=()=>{
+  if(P_.paused){P_.play().catch(()=>{$("op").hidden=true;$("noPlay").hidden=false})}
+  else{P_.pause();P_.currentTime=0;redraw(0)}
+};
+$("outC").onclick=e=>{if(!outURL||!P_.duration)return;const r=$("outC").getBoundingClientRect();P_.currentTime=(e.clientX-r.left)/r.width*P_.duration};
 
 /* render */
 function wavHeader(frames,rate){
@@ -552,7 +594,7 @@ function wavHeader(frames,rate){
   v.setUint32(24,rate,true);v.setUint32(28,rate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);s(36,"data");v.setUint32(40,dl,true);return b;
 }
 const setProg=v=>$("pfill").style.width=(v*100)+"%";
-function busy(b){$("go").disabled=b;$("stop").hidden=!b;$("pbar").hidden=!b;$("fileIn").disabled=b;$("rec").disabled=b;$("pv").disabled=b||!pcm}
+function busy(b){$("go").disabled=b;$("stop").hidden=!b;$("pbar").hidden=!b;$("rec").disabled=b;$("pv").disabled=b||!pcm}
 $("stop").onclick=()=>{if(worker){worker.terminate();worker=null}busy(false);log("CANCELLED.")};
 $("go").onclick=()=>{
   if(!pcm)return;
@@ -562,32 +604,32 @@ $("go").onclick=()=>{
   if(!(seed>=1&&seed<=999999))seed=Math.floor(Math.random()*999999)+1;
   const P={pcm:pcm.slice(),sr,score:sc,seed,wrap:$("wrap").checked,density:(+$("dens").value||100)/100,gainDb:+$("gain").value||0,
     lenMode,lenSecs:+$("secs").value||60,normalize:$("norm").checked};
-  const W=1200,chunks=[];let frames=0,colF=1,t0=performance.now();
-  peaks=new Float32Array(W+8);peakCols=W;
-  $("dl").hidden=true;$("player").hidden=true;$("noPlay").hidden=true;$("player").pause();
+  const chunks=[];let frames=0,t0=performance.now();
+  P_.pause();P_.removeAttribute("src");
+  $("dl").hidden=true;$("op").hidden=true;$("opT").textContent="";$("noPlay").hidden=true;
   if(outURL){URL.revokeObjectURL(outURL);outURL=null}
-  redraw();
+  peaks=null;redraw();
   log("THONK · "+NAMES[sc]+" · SEED "+seed+(P.wrap?" · WRAP":" · SOFT CLIP"));
   busy(true);setProg(0);
-  const wurl=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));
-  worker=new Worker(wurl);
+  let wurl;
+  try{
+    wurl=URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}));
+    worker=new Worker(wurl);
+  }catch(e){log("WEB WORKERS NOT AVAILABLE IN THIS BROWSER.");busy(false);return}
   worker.onerror=e=>{log("WORKER ERROR: "+(e.message||"unknown"));busy(false)};
   worker.onmessage=e=>{
     const m=e.data;
-    if(m.t==="info"){colF=Math.max(1,m.est/W);if(sc===11)log("STOCHASTIC PICKED: "+NAMES[m.res])}
-    else if(m.t==="chunk"){
-      const a=new Int16Array(m.buf);chunks.push(a);frames+=a.length/2;
-      for(let k=0;k<a.length;k+=16){const col=Math.min(W+7,Math.floor((m.at+(k>>1))/colF));const v=Math.max(Math.abs(a[k]),Math.abs(a[k+1]))/32768;if(v>peaks[col])peaks[col]=v}
-    }else if(m.t==="p"){setProg(m.v);redraw()}
+    if(m.t==="info"){if(sc===11)log("STOCHASTIC PICKED: "+NAMES[m.res])}
+    else if(m.t==="chunk"){const a=new Int16Array(m.buf);chunks.push(a);frames+=a.length>>1}
+    else if(m.t==="p"){setProg(m.v);if(m.pk){peaks=m.pk;peakCols=1200;redraw()}}
     else if(m.t==="done"){
       worker.terminate();worker=null;URL.revokeObjectURL(wurl);busy(false);
       log("DONE IN "+((performance.now()-t0)/1000).toFixed(1)+" s · "+(frames/sr).toFixed(1)+" s of audio");
-      peakCols=Math.min(W+8,Math.max(1,Math.ceil(frames/colF)));
-      const blob=new Blob([wavHeader(frames,sr),...chunks],{type:"audio/wav"});
-      outURL=URL.createObjectURL(blob);redraw(0);
+      peaks=m.pk;peakCols=m.cols;
+      outURL=URL.createObjectURL(new Blob([wavHeader(frames,sr),...chunks],{type:"audio/wav"}));
+      redraw(0);
       const dl=$("dl");dl.href=outURL;dl.download="th0nk_"+(sc+1)+"_seed"+seed+".wav";dl.hidden=false;
-      const p=$("player");p.hidden=false;p.src=outURL;
-      p.onerror=()=>{p.hidden=true;$("noPlay").hidden=false};p.load();
+      P_.src=outURL;$("op").hidden=false;P_.load();
     }
   };
   worker.postMessage(P,[P.pcm.buffer]);
