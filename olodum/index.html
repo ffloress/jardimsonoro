@@ -1,296 +1,1881 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<title>Tambook Groove Station</title>
-<meta name="claude:search" content="Instrumento de percussão no navegador: toque os ritmos de samba-reggae da Escola Olodum (Tambook) com controlador MIDI ou teclado, mais baixo e guitarra afro-reggae. Pads trigger ou latch para verso, refrão, fills, ending e camadas. Sons por síntese modal e Karplus-Strong. Visual amarelo e verde do livro.">
+<html lang="pt-BR" data-theme="night">
+<head>
+<meta charset="utf-8">
+<title>OLODUM · Roda de Tambores — Jardim Sonoro</title>
+<meta name="description" content="Experiência artística interativa sobre os ritmos, claves e harmonias do Olodum. 10 músicos animados em traço brush sincronizados em Web Audio com partituras do Tambook, Olodum em 30 Músicas e Método UPB.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#00402f;--ink:#fdbd00;--dim:rgba(253,189,0,.6);--line:rgba(253,189,0,.35);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fdbd00;--ink:#00402f;--dim:rgba(0,64,47,.65);--line:rgba(0,64,47,.35);color-scheme:light}}
-:root[data-theme="light"]{--bg:#fdbd00;--ink:#00402f;--dim:rgba(0,64,47,.65);--line:rgba(0,64,47,.35);color-scheme:light}
-:root[data-theme="dark"]{--bg:#00402f;--ink:#fdbd00;--dim:rgba(253,189,0,.6);--line:rgba(253,189,0,.35);color-scheme:dark}
+:root{
+  --green:#007A4D;
+  --green-deep:#062319;
+  --gold:#FDBD00;
+  --red:#E02B20;
+  --cream:#F6F1E5;
+  --ink-black:#0B0C0B;
+
+  --bg:#071711;
+  --surface:#0D241B;
+  --surface-2:#122F23;
+  --fg:#F6F1E5;
+  --muted:rgba(246,241,229,.64);
+  --line:rgba(253,189,0,.22);
+  --line-strong:rgba(253,189,0,.62);
+  --accent:var(--gold);
+  --card-off-bg:rgba(255,255,255,.025);
+  --shadow:0 18px 48px rgba(0,0,0,.42);
+  color-scheme:dark;
+}
+:root[data-theme="gallery"]{
+  --bg:#F4EFE2;
+  --surface:#FBF8F0;
+  --surface-2:#EFE8D6;
+  --fg:#111412;
+  --muted:rgba(17,20,18,.62);
+  --line:rgba(17,20,18,.16);
+  --line-strong:rgba(17,20,18,.82);
+  --accent:#006B42;
+  --card-off-bg:rgba(17,20,18,.03);
+  --shadow:0 16px 40px rgba(17,20,18,.09);
+  color-scheme:light;
+}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Space Mono',ui-monospace,monospace;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.w{max-width:980px;margin:0 auto;padding:18px 16px 48px}
-header{display:flex;align-items:flex-end;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:10px}
-header svg{width:clamp(48px,11vw,84px);flex:none}
-h1{font:400 clamp(64px,19vw,176px)/.82 'Bebas Neue',Impact,'Arial Narrow',sans-serif;margin:0;letter-spacing:.01em}
-header p{margin:0 0 6px auto;text-align:right;max-width:15ch;color:var(--dim);font-size:12px}
-h2{font:400 26px/1 'Bebas Neue',Impact,sans-serif;margin:26px 0 10px;letter-spacing:.03em}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;color:var(--ink);background:none;border:2px solid var(--ink);padding:6px 10px;cursor:pointer;text-align:left;line-height:1.15}
-.chip small{display:block;color:var(--dim);font-size:11px}
-.chip.on{background:var(--ink);color:var(--bg)}.chip.on small{color:var(--bg)}
-.bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.bar label{display:flex;gap:8px;align-items:center}
-select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);padding:3px 6px}
-input[type=range]{accent-color:var(--ink);width:150px}
-.dots{display:flex;gap:3px;margin-top:12px}
-.dots i{flex:1;height:10px;border:2px solid var(--ink);max-width:48px}
-.dots i:nth-child(4n+1){height:16px}
-.dots i.on{background:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}
-.pad{position:relative;border:2px solid var(--ink);min-height:112px;padding:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;outline-offset:3px;touch-action:none}
-.pad svg.ic{width:40px;height:40px;margin-bottom:auto}
-.pad b{font:400 22px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em}
-.pad i{font-style:normal;font-size:11px;color:var(--dim)}
-.pad .c{position:absolute;top:4px;right:4px;display:flex;gap:3px}
-.pad u{text-decoration:none;font-size:11px;border:1px solid var(--line);padding:0 5px;color:var(--dim)}
-.pad.on,.pad.hit{background:var(--ink);color:var(--bg)}
-.pad.on i,.pad.on u,.pad.hit i,.pad.hit u{color:var(--bg);border-color:var(--bg)}
-.pad.hit svg.ic{transform:scale(1.18)}
-.pad.learn{border-style:dashed;animation:bl .7s steps(2) infinite}
-@keyframes bl{50%{opacity:.4}}
-@media(prefers-reduced-motion:reduce){.pad.learn{animation:none}.pad.hit svg.ic{transform:none}}
-#ms{margin:0;color:var(--dim)}
-.note{color:var(--dim);font-size:12px;max-width:70ch}
-button:focus-visible,.pad:focus-visible,select:focus-visible{outline:3px solid var(--ink)}
-</style></head><body><div class="w">
-<header>
-<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="50" cy="50" r="42"/><path d="M50 8v84M50 50 20 80M50 50l30 30"/></svg>
-<h1>Tambook</h1><p>Groove Station da Escola Olodum</p></header>
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:400 14px/1.45 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;touch-action:manipulation;overflow-x:hidden}
 
-<h2>Ritmo</h2><div class="chips" id="rit"></div>
+/* Subtle painted plaster / gallery paper grain */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.045;
+  background-image:radial-gradient(rgba(255,255,255,.7) .6px,transparent .6px),radial-gradient(rgba(0,0,0,.6) .6px,transparent .6px);
+  background-size:22px 22px;background-position:0 0,11px 11px;
+}
 
-<h2>Andamento e harmonia</h2>
-<div class="bar">
-<label>Tempo <input type="range" id="bpm" min="60" max="150" value="116"><b id="bv">116</b></label>
-<label>Volume <input type="range" id="vol" min="0" max="100" value="80"></label>
-<label>Tom <select id="key"></select></label>
-<label>Harmonia <select id="prg"></select></label>
+/* Pan-African / Olodum 5-color architectural ribbon */
+.olodum-ribbon{
+  position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;height:6px;width:100%;
+}
+.olodum-ribbon span:nth-child(1){background:var(--green)}
+.olodum-ribbon span:nth-child(2){background:var(--gold)}
+.olodum-ribbon span:nth-child(3){background:var(--red)}
+.olodum-ribbon span:nth-child(4){background:var(--ink-black)}
+.olodum-ribbon span:nth-child(5){background:var(--cream)}
+
+.shell{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:20px clamp(14px,3vw,32px) 64px}
+
+/* Monumental MoMA x Pelourinho Header */
+.masthead{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:18px;
+  border-bottom:2px solid var(--line-strong);padding-bottom:16px;margin-bottom:20px;
+}
+.emblem-wrap{
+  width:clamp(54px,7vw,78px);height:clamp(54px,7vw,78px);flex:none;
+  display:grid;place-items:center;
+}
+.emblem-wrap svg{width:100%;height:100%;overflow:visible}
+.brand-title{min-width:0}
+.kicker{
+  font:700 11px/1 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:6px;
+}
+:root[data-theme="gallery"] .kicker{color:var(--red)}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+h1{
+  font:400 clamp(44px,7.5vw,92px)/.84 'Bebas Neue',Impact,sans-serif;
+  margin:0;letter-spacing:.02em;text-transform:uppercase;
+}
+h1 em{font-style:normal;color:var(--gold)}
+:root[data-theme="gallery"] h1 em{color:var(--green)}
+.masthead-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.curatorial-sub{
+  margin:0;font-size:12px;color:var(--muted);text-align:right;max-width:30ch;
+}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill-btn{
+  appearance:none;border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);
+  font:700 11px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 12px;border-radius:999px;cursor:pointer;transition:transform .14s ease,background .18s ease,color .18s ease,border-color .18s ease;
+}
+.pill-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.pill-btn.active{background:var(--gold);color:var(--ink-black);border-color:var(--gold)}
+:root[data-theme="gallery"] .pill-btn.active{background:var(--ink-black);color:var(--cream);border-color:var(--ink-black)}
+
+/* Repertoire Catalog Strip */
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap;
+}
+.section-label{
+  font:700 11px/1 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:8px;
+}
+.section-label::before{content:"";width:16px;height:2px;background:var(--gold);display:inline-block}
+:root[data-theme="gallery"] .section-label::before{background:var(--red)}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ftab{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+  font:700 10px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;cursor:pointer;transition:.15s;
+}
+.ftab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.repertoire{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px;margin-bottom:16px;
+}
+.rit-card{
+  appearance:none;text-align:left;cursor:pointer;position:relative;overflow:hidden;
+  background:var(--surface);border:1.5px solid var(--line);color:var(--fg);
+  padding:10px 12px 10px 14px;border-radius:10px;
+  transition:border-color .16s ease,transform .14s ease,background .18s ease,box-shadow .18s ease;
+}
+.rit-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green);opacity:.75;transition:.18s;
+}
+.rit-card[data-src="30M"]::before{background:var(--red)}
+.rit-card[data-src="UPB"]::before{background:var(--gold)}
+.rit-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.rit-card.on{
+  background:var(--gold);color:var(--ink-black);border-color:var(--gold);
+  box-shadow:0 8px 24px rgba(253,189,0,.22);
+}
+:root[data-theme="gallery"] .rit-card.on{
+  background:var(--ink-black);color:var(--cream);border-color:var(--ink-black);
+  box-shadow:0 10px 24px rgba(0,0,0,.16);
+}
+.rit-card.on::before{background:var(--red);opacity:1}
+.rit-card strong{display:block;font-size:13px;font-weight:700;line-height:1.2;margin-bottom:4px}
+.rit-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font:400 10px/1 'Space Mono',monospace;opacity:.76;
+}
+.rit-badge{
+  padding:2px 5px;border-radius:4px;border:1px solid currentColor;font-size:9px;letter-spacing:.05em;
+}
+
+/* Curatorial Placard + Circular Sankofa Clave HUD */
+.placard{
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  padding:16px 20px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.placard-text{min-width:0}
+.placard-eyebrow{
+  font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+:root[data-theme="gallery"] .placard-eyebrow{color:var(--green)}
+.placard-title{
+  font:400 clamp(26px,3.2vw,38px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em;margin:0 0 6px;
+}
+.placard-desc{margin:0 0 10px;font-size:13px;color:var(--muted);max-width:74ch}
+.chord-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chord-pill{
+  font:700 12px/1 'Space Mono',monospace;padding:5px 10px;border-radius:6px;
+  border:1.5px solid var(--line);color:var(--muted);transition:.14s;
+}
+.chord-pill.now{
+  background:var(--red);color:var(--cream);border-color:var(--red);transform:scale(1.06);
+}
+.clave-label{
+  font:400 11px/1.2 'Space Mono',monospace;color:var(--muted);margin-left:6px;
+}
+
+/* Circular Sankofa / Clave Wheel */
+.sankofa-hud{
+  display:flex;align-items:center;gap:14px;
+}
+.clave-wheel{width:108px;height:108px;flex:none;display:block}
+.cw-ring{fill:none;stroke:var(--line);stroke-width:2}
+.cw-axis{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.cw-step{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.4;transition:r .08s ease}
+.cw-step.clave{fill:var(--green);stroke:var(--gold)}
+.cw-step.now{fill:var(--gold);stroke:var(--cream);stroke-width:2}
+.cw-chord{
+  font:400 26px/1 'Bebas Neue',sans-serif;fill:var(--fg);text-anchor:middle;dominant-baseline:central;
+}
+.cw-sub{
+  font:700 8px/1 'Space Mono',monospace;fill:var(--muted);text-anchor:middle;letter-spacing:.1em;
+}
+
+/* HERO INTERACTIVE STAGE — THE BRUSH-STROKE ENSEMBLE */
+.stage-frame{
+  position:relative;border-radius:18px;padding:18px 16px 20px;margin-bottom:18px;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 100%,rgba(253,189,0,.11),transparent 65%),
+    radial-gradient(ellipse 50% 45% at 15% 15%,rgba(0,122,77,.16),transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 15%,rgba(224,43,32,.12),transparent 60%),
+    var(--surface);
+  border:2px solid var(--line-strong);
+  box-shadow:var(--shadow);
+}
+:root[data-theme="gallery"] .stage-frame{
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 100%,rgba(253,189,0,.16),transparent 68%),
+    radial-gradient(ellipse 50% 45% at 12% 10%,rgba(0,122,77,.09),transparent 60%),
+    radial-gradient(ellipse 50% 45% at 88% 12%,rgba(224,43,32,.08),transparent 60%),
+    var(--surface);
+}
+.stage-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;
+}
+.stage-hint{
+  font:400 11px/1.3 'Space Mono',monospace;color:var(--muted);
+}
+.stage-hint strong{color:var(--gold)}
+:root[data-theme="gallery"] .stage-hint strong{color:var(--red)}
+.stage-quick{display:flex;gap:6px;flex-wrap:wrap}
+.micro-btn{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+  font:700 10px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 9px;border-radius:6px;cursor:pointer;transition:.14s;
+}
+.micro-btn:hover{border-color:var(--gold);color:var(--fg)}
+
+.band-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;
+}
+
+/* Individual Animated Musician Card */
+.musician{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  border-radius:14px;padding:10px 8px 10px;
+  border:1.5px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.14));
+  transition:border-color .18s ease,background .2s ease,transform .16s ease,box-shadow .2s ease;
+  cursor:pointer;outline-offset:3px;
+}
+:root[data-theme="gallery"] .musician{
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(239,232,214,.65));
+}
+.musician:hover{border-color:var(--gold);transform:translateY(-2px)}
+.musician.active{
+  border-color:var(--m-accent,var(--gold));
+  box-shadow:inset 0 -3px 0 var(--m-accent,var(--gold)),0 10px 26px rgba(0,0,0,.22);
+}
+:root[data-theme="gallery"] .musician.active{
+  box-shadow:inset 0 -3px 0 var(--m-accent,var(--green)),0 10px 24px rgba(17,20,18,.08);
+}
+.musician.muted{
+  background:var(--card-off-bg);border-style:dashed;border-color:var(--line);box-shadow:none;
+}
+.musician.muted .figure-svg{opacity:.32;filter:saturate(.12)}
+.musician.muted .m-name{opacity:.5}
+
+/* Top corner tags on musician */
+.m-top{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:2px;
+  font:700 9px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+}
+.m-status{
+  display:inline-flex;align-items:center;gap:5px;color:var(--muted);
+}
+.m-led{
+  width:7px;height:7px;border-radius:50%;background:var(--line-strong);transition:.15s;
+}
+.musician.active .m-led{background:var(--m-accent,var(--gold));box-shadow:0 0 8px var(--m-accent,var(--gold))}
+.m-tools{display:flex;align-items:center;gap:4px}
+.m-key{
+  color:var(--muted);font-size:9px;padding:2px 4px;border:1px solid var(--line);border-radius:4px;
+}
+.m-solo{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+  font:700 9px/1 'Space Mono',monospace;padding:2px 5px;border-radius:4px;cursor:pointer;
+  opacity:.65;transition:.14s;
+}
+.m-solo:hover,.m-solo.on{opacity:1;background:var(--red);color:var(--cream);border-color:var(--red)}
+
+/* SVG Stage Canvas for Humanoid Brush Figure */
+.figure-wrap{
+  width:100%;max-width:168px;aspect-ratio:160/186;position:relative;display:grid;place-items:center;
+  pointer-events:none;
+}
+.figure-svg{
+  width:100%;height:100%;overflow:visible;transition:opacity .22s ease,filter .22s ease;
+}
+
+.m-name{
+  font:400 22px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;margin-top:2px;text-align:center;
+}
+.m-role{
+  font:400 10px/1.15 'Space Mono',monospace;color:var(--muted);text-align:center;min-height:14px;
+}
+
+/* Inline Style Switcher for Bass & Guitar directly on their pedestals */
+.style-bar{
+  margin-top:7px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;
+  border-top:1px solid var(--line);padding-top:6px;
+}
+.style-arrow{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--fg);
+  width:22px;height:22px;border-radius:6px;cursor:pointer;font:700 11px/1 'Space Mono',monospace;
+  display:grid;place-items:center;flex:none;transition:.14s;
+}
+.style-arrow:hover{background:var(--gold);color:var(--ink-black);border-color:var(--gold)}
+.style-name{
+  font:700 10px/1.15 'Space Mono',monospace;text-align:center;color:var(--gold);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;
+}
+:root[data-theme="gallery"] .style-name{color:var(--green)}
+
+/* 16-step Architectural Pulse Bar inside Stage */
+.pulse-bar{
+  display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:14px;padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.p-step{
+  height:10px;border-radius:3px;border:1.5px solid var(--line);position:relative;
+  background:transparent;transition:background .06s ease,transform .08s ease;
+}
+.p-step:nth-child(4n+1){height:14px;margin-top:-2px;border-color:var(--line-strong)}
+.p-step.clave::after{
+  content:"";position:absolute;left:50%;bottom:-7px;width:4px;height:4px;border-radius:50%;
+  background:var(--green);transform:translateX(-50%);
+}
+.p-step.on{background:var(--gold);border-color:var(--gold);transform:scaleY(1.18)}
+.p-step.on:nth-child(4n+1){background:var(--red);border-color:var(--red)}
+
+/* Regência & Harmonia Console */
+.console{
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.console-group{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.c-btn{
+  appearance:none;cursor:pointer;border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);
+  font:700 11px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:10px 13px;border-radius:9px;transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease;
+}
+.c-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.c-btn.primary{
+  background:var(--gold);color:var(--ink-black);border-color:var(--gold);
+  font:400 22px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em;padding:9px 22px;
+  min-width:124px;
+}
+.c-btn.primary.on{background:var(--red);color:var(--cream);border-color:var(--red)}
+.c-btn.on{background:var(--gold);color:var(--ink-black);border-color:var(--gold)}
+:root[data-theme="gallery"] .c-btn.on{background:var(--ink-black);color:var(--cream);border-color:var(--ink-black)}
+.c-btn.fill.on{background:var(--red);color:var(--cream);border-color:var(--red)}
+.c-div{width:1px;height:28px;background:var(--line);margin:0 4px}
+
+.controls-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:16px;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 16px;margin-bottom:18px;
+}
+.ctrl{display:flex;align-items:center;gap:9px;font:700 11px/1 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ctrl b{color:var(--fg);min-width:34px;font-size:13px}
+.ctrl input[type=range]{accent-color:var(--gold);width:130px;cursor:pointer}
+:root[data-theme="gallery"] .ctrl input[type=range]{accent-color:var(--green)}
+.ctrl select{
+  font:700 12px/1.2 'Space Mono',monospace;color:var(--fg);background:var(--bg);
+  border:1.5px solid var(--line-strong);border-radius:7px;padding:6px 9px;cursor:pointer;
+}
+
+/* Collapsible Studio Drawer: Free Play + MIDI + Keyboard */
+.drawer{
+  border:1.5px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;
+}
+.drawer summary{
+  list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font:700 12px/1 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;
+}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary .midi-pill{
+  font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;
+}
+.drawer-body{padding:0 18px 18px;border-top:1px solid var(--line)}
+.drawer-sub{
+  font:400 22px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;margin:16px 0 10px;
+}
+.pad-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;
+}
+.pad{
+  position:relative;border:1.5px solid var(--line-strong);border-radius:10px;
+  min-height:78px;padding:9px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;
+  background:var(--bg);color:var(--fg);touch-action:none;transition:background .08s ease,transform .08s ease;
+}
+.pad b{font:400 19px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em}
+.pad i{font-style:normal;font:400 10px/1 'Space Mono',monospace;color:var(--muted)}
+.pad .c{position:absolute;top:5px;right:5px;display:flex;gap:3px}
+.pad u{
+  text-decoration:none;font:700 10px/1 'Space Mono',monospace;border:1px solid var(--line);
+  border-radius:4px;padding:2px 5px;color:var(--muted);
+}
+.pad.on,.pad.hit{background:var(--gold);color:var(--ink-black);border-color:var(--gold)}
+.pad.on i,.pad.on u,.pad.hit i,.pad.hit u{color:var(--ink-black);border-color:rgba(0,0,0,.35)}
+.pad.learn{border-style:dashed;border-color:var(--red);animation:blink .65s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+.note{margin:14px 0 0;font-size:12px;color:var(--muted);max-width:85ch}
+
+/* Colophon */
+footer{
+  margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  font:400 11px/1.5 'Space Mono',monospace;color:var(--muted);
+}
+footer strong{color:var(--fg)}
+
+button:focus-visible,.musician:focus-visible,.pad:focus-visible,select:focus-visible{
+  outline:2.5px solid var(--gold);outline-offset:2px;
+}
+
+@media(max-width:1040px){
+  .band-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .console{grid-template-columns:1fr;gap:10px}
+  .c-div{display:none}
+}
+@media(max-width:740px){
+  .masthead{grid-template-columns:auto 1fr;align-items:center}
+  .masthead-right{grid-column:1/-1;align-items:flex-start}
+  .curatorial-sub{text-align:left}
+  .placard{grid-template-columns:1fr}
+  .sankofa-hud{justify-content:flex-start}
+  .band-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .repertoire{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  .pad.learn{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="olodum-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="emblem-wrap" aria-hidden="true">
+      <!-- Hand-brushed Olodum Peace Drum Emblem -->
+      <svg viewBox="0 0 110 110" fill="none">
+        <circle cx="55" cy="55" r="46" stroke="var(--gold)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="275 18" transform="rotate(-18 55 55)"/>
+        <path d="M55 11 C53 34,57 74,54 99" stroke="var(--fg)" stroke-width="8.2" stroke-linecap="round"/>
+        <path d="M55 54 C42 64,31 74,23 86" stroke="var(--red)" stroke-width="7.6" stroke-linecap="round"/>
+        <path d="M55 54 C69 65,79 74,88 85" stroke="var(--green)" stroke-width="7.6" stroke-linecap="round"/>
+        <circle cx="55" cy="55" r="46" stroke="var(--fg)" stroke-width="2.2" stroke-dasharray="9 14" opacity=".45"/>
+      </svg>
+    </div>
+    <div class="brand-title">
+      <div class="kicker"><span class="dot"></span> Pelourinho · Salvador · Bahia · jardimsonoro.com/olodum</div>
+      <h1>Olodum <em>Roda</em></h1>
+    </div>
+    <div class="masthead-right">
+      <p class="curatorial-sub">Instalação interativa de percussão, claves e harmonia afro-baiana. Clique nos músicos para reger o bloco.</p>
+      <div class="top-actions">
+        <button class="pill-btn" id="themeBtn" type="button">Galeria Dia</button>
+        <button class="pill-btn" id="allOnBtn" type="button">Todos no Bloco</button>
+      </div>
+    </div>
+  </header>
+
+  <section aria-label="Repertório de ritmos">
+    <div class="section-head">
+      <div class="section-label">Repertório · Partituras &amp; Claves</div>
+      <div class="filter-tabs" id="filters">
+        <button class="ftab on" data-f="ALL" type="button">Todos (14)</button>
+        <button class="ftab" data-f="TAMBOOK" type="button">Tambook</button>
+        <button class="ftab" data-f="30M" type="button">30 Músicas</button>
+        <button class="ftab" data-f="UPB" type="button">Método UPB</button>
+      </div>
+    </div>
+    <div class="repertoire" id="rit"></div>
+  </section>
+
+  <!-- Curatorial Placard & Circular Sankofa Clave HUD -->
+  <section class="placard" aria-live="polite">
+    <div class="placard-text">
+      <div class="placard-eyebrow" id="pEyebrow"></div>
+      <h2 class="placard-title" id="pTitle"></h2>
+      <p class="placard-desc" id="pDesc"></p>
+      <div class="chord-strip" id="chordStrip"></div>
+    </div>
+    <div class="sankofa-hud">
+      <svg class="clave-wheel" viewBox="0 0 120 120" id="claveWheel" aria-label="Roda circular da clave de 16 tempos">
+        <circle class="cw-ring" cx="60" cy="60" r="46"/>
+        <line class="cw-axis" x1="60" y1="10" x2="60" y2="110"/>
+        <line class="cw-axis" x1="10" y1="60" x2="110" y2="60"/>
+        <g id="cwDots"></g>
+        <text class="cw-chord" x="60" y="56" id="cwChord">Am</text>
+        <text class="cw-sub" x="60" y="74" id="cwStep">RODA</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- HERO STAGE: 10 ANIMATED BRUSH-STROKE MUSICIANS -->
+  <section class="stage-frame" aria-label="Palco interativo da banda">
+    <div class="stage-top">
+      <div class="stage-hint"><strong>Toque nos músicos</strong> para entrar ou sair da roda · <strong>Shift + clique</strong> (ou <strong>S</strong>) para solar · <strong>Espaço</strong> inicia/para</div>
+      <div class="stage-quick">
+        <button class="micro-btn" id="percOnlyBtn" type="button">Só Percussão</button>
+        <button class="micro-btn" id="bandFullBtn" type="button">Banda Completa</button>
+      </div>
+    </div>
+
+    <div class="band-grid" id="stage"></div>
+
+    <div class="pulse-bar" id="dots" aria-hidden="true"></div>
+  </section>
+
+  <!-- REGÊNCIA & TRANSPORTE -->
+  <section class="console" aria-label="Regência do andamento, seções e viradas">
+    <div class="console-group">
+      <button class="c-btn primary" id="btnStart" type="button">▶ Tocar</button>
+      <button class="c-btn" id="btnIntro" type="button">Intro</button>
+      <button class="c-btn" id="btnBrk" type="button">Pausa</button>
+      <button class="c-btn" id="btnEnd" type="button">Final</button>
+    </div>
+    <div class="console-group" style="justify-content:center">
+      <button class="c-btn on" data-sec="0" type="button">Verso A</button>
+      <button class="c-btn" data-sec="1" type="button">Verso B</button>
+      <button class="c-btn" data-sec="2" type="button">Refrão</button>
+      <span class="c-div" aria-hidden="true"></span>
+      <button class="c-btn fill" data-fill="0" type="button">Virada 1</button>
+      <button class="c-btn fill" data-fill="1" type="button">Virada 2</button>
+      <button class="c-btn fill" data-fill="2" type="button">Virada 3</button>
+    </div>
+    <div class="console-group" style="justify-content:flex-end">
+      <label class="ctrl">Vol <input type="range" id="vol" min="0" max="100" value="84" style="width:92px"></label>
+    </div>
+  </section>
+
+  <!-- ANDAMENTO E HARMONIA -->
+  <section class="controls-row" aria-label="Controles de andamento e harmonia">
+    <label class="ctrl">Tempo <input type="range" id="bpm" min="64" max="144" value="116"><b id="bv">116</b></label>
+    <label class="ctrl">Tom <select id="key"></select></label>
+    <label class="ctrl">Harmonia <select id="prg"></select></label>
+    <label class="ctrl">Swing / Human <input type="range" id="hum" min="0" max="100" value="45" style="width:92px"></label>
+  </section>
+
+  <!-- ESTÚDIO RETRÁTIL: TOQUE LIVRE + MIDI -->
+  <details class="drawer" id="studioDrawer">
+    <summary>
+      <span>Estúdio · Toque Livre, Teclado &amp; Controlador MIDI</span>
+      <span class="midi-pill" id="ms">Procurando MIDI...</span>
+    </summary>
+    <div class="drawer-body">
+      <div class="drawer-sub">Toque livre &amp; mapeamento (MIDI / Teclado)</div>
+      <div class="pad-grid" id="freePads"></div>
+      <p class="note">
+        <strong>Atalhos:</strong> <kbd>Espaço</kbd> Tocar/Parar · <kbd>1–0</kbd> Ativa/silencia cada músico do palco · <kbd>Q/W/E</kbd> Verso A, B, Refrão · <kbd>R/T/Y</kbd> Viradas 1–3 · <kbd>B</kbd> Pausa · <kbd>I</kbd> Intro · <kbd>N</kbd> Final.
+        Nos pads de toque livre acima, clique em <strong>◎</strong> e pressione uma tecla MIDI ou do teclado para reatribuir.
+      </p>
+    </div>
+  </details>
+
+  <footer>
+    <div>
+      <strong>Fontes de estudo:</strong> <em>Tambook — Partituras da Percussão Escola Olodum</em> (Gerson Silva &amp; Mara Felipe, 2026) · <em>Olodum, História &amp; Cultura Afro-Brasileiras em 30 Músicas</em> (2026) · <em>Universo Percussivo Baiano (UPB)</em> de Letieres Leite (Guilherme Scott, UFBA, 2019).
+    </div>
+    <div><strong>Jardim Sonoro</strong> · jardimsonoro.com/olodum</div>
+  </footer>
 </div>
-<div class="dots" id="dots"></div>
 
-<div id="pads"></div>
-
-<h2>Controlador</h2>
-<p id="ms">Procurando MIDI...</p>
-<p class="note">Cada pad responde a uma nota MIDI e a uma tecla do computador. Toque em ◎ num pad e depois aperte uma tecla MIDI ou do teclado para reatribuir. T (trigger) age enquanto você segura. L (latch) liga e desliga. No fill, trigger toca uma vez e latch repete a cada compasso. Fill e ending entram no último tempo do compasso. O triângulo está na partitura só em "Búzios do Olodum" e o bloco só em "Angola Jóia Rara": nas outras músicas essas camadas ficam em silêncio, mas os pads de toque livre funcionam sempre. Baixo e guitarra seguem a harmonia escolhida, um acorde por compasso.</p>
-</div>
 <script>
 const $=q=>document.querySelector(q);
-const RIT=[
-{n:'Ponto Principal de Salvador',b:116,db:['X.....x.....xxxx','X..x..x.X..x..xx'],tb:0},
-{n:'Rap do Buzú',b:90,db:['.xx.x.xx.xx.x.xx','x.xxx.xxx.xxx.xx'],tb:1},
-{n:'Olodum Porradão',b:93,db:['..xxx.x...xxx.x.','xxxxx.xxxxxxx.xx'],tb:2},
-{n:'Búzios do Olodum',b:80,db:['X.x..xX.x..xX.x.','X.xxX.x.X.xxX.xx'],tb:0,tri:1},
-{n:'Pout Pourri Afro',b:95,db:['..x..x.x..x..x.x','x.x.xxx.x.x.xxx.'],tb:1},
-{n:'Zumbi Rei',b:112,db:['.x.xx..x.x.xx..x','xxxx.xxxxxxx.xxx'],tb:2},
-{n:'Angola Jóia Rara',b:112,db:['X...x.x.X...x.xx','X.xxx.xxX.xxx.xx'],tb:0,blk:1},
-{n:'Um Canto Para Igualdade',b:128,db:['x..x.x..x..x.x..','x..xx.xxx..xx.xx'],tb:1},
-{n:'Tá na Cara',b:112,db:['x..x..x.x..x..xx','xx.xx.xxxx.xx.xx'],tb:2},
-{n:'Bom Futuro Para Todos Nós',b:102,db:['X.....x.x...xxxx','X..x.xx.X..x.xx.'],tb:0}];
-const RP=['XxxxXxxxXxxxXxxx','XxxXxxXxxxXxxXxx','XxxXxxXxXxxXxxXx'];
-const TB=['o.s.+.s.o.s.o.s.','o.ss+.s.o.ss+.so','o..s+..so..s+.os'];
-const F1='....X.......X...',F2='X.......X.......',TRI='o+++o+++o+++o+++',BLK='X..x..x.X..x.x..',INTRO='....XxxxXxxxXxxx',E='X.xxX.xxX.X.X..X';
-const FILLS=[{r:'xxxX',d:'xxXX',f:'X.X.',t:'ssso'},{r:'X.xX',d:'xXxX',f:'X.XX',t:'o+o+'},{r:'XXXX',d:'XxXx',f:'XXXX',t:'ssss'}];
-const BASS=['1.....1.....5.1.','1..1..5.1..1.58.','1.1.5.1.8.1.5.8.'];
-const GTR=['..x...x...x...x.','x.xx.xx.x.xx.xx.','1.2.3.2.1.2.3.4.'];
+const $$=q=>[...document.querySelectorAll(q)];
+
+/* =========================================================================
+   1. MUSICOLOGICAL REPERTOIRE (TAMBOOK + 30 MÚSICAS + MÉTODO UPB)
+   ========================================================================= */
+const KEYNAMES=['A','B♭','B','C','C♯','D','E♭','E','F','F♯','G','A♭'];
+const KEYSEL=[
+  ['Lá menor (Am)',0],['Si menor (Bm)',2],['Dó menor (Cm)',3],
+  ['Ré menor (Dm)',5],['Mi menor (Em)',7],['Fá menor (Fm)',8],
+  ['Fá♯ menor (F♯m)',9],['Sol menor (Gm)',10]
+];
+
 const PROG=[
-{n:'i · ♭VII · ♭VI · ♭VII',c:[{r:0,q:0},{r:-2,q:1},{r:-4,q:1},{r:-2,q:1}]},
-{n:'i · iv · i · V',c:[{r:0,q:0},{r:5,q:0},{r:0,q:0},{r:7,q:1}]},
-{n:'i · i · ♭VI · ♭VII',c:[{r:0,q:0},{r:0,q:0},{r:-4,q:1},{r:-2,q:1}]}];
-const KEYSEL=[['Mi',-5],['Fá',-4],['Sol',-2],['Lá',0],['Si',2],['Dó',3],['Ré',5]];
-const INS=['f1','f2','db','rp','tr','tb','tri','blk'];
+  {n:'i · ♭VII · ♭VI · V7 (Ranavalona / Faraó)',c:[{r:0,q:'m'},{r:-2,q:'M'},{r:-4,q:'M'},{r:-5,q:'7'}]},
+  {n:'i · ♭VII · ♭VI · V (A Ver Navios · Intro)',c:[{r:0,q:'m'},{r:-2,q:'M'},{r:-4,q:'M'},{r:-5,q:'M'}]},
+  {n:'i · ♭VII · III · ♭VII (A Ver Navios · Refrão)',c:[{r:0,q:'m'},{r:-2,q:'M'},{r:3,q:'M'},{r:-2,q:'M'}]},
+  {n:'i · iv · v · ♭VI7M (Candelária)',c:[{r:0,q:'m'},{r:5,q:'m'},{r:7,q:'m'},{r:8,q:'M7'}]},
+  {n:'i · V7 · iv · V7 (As Duas Histórias)',c:[{r:0,q:'m'},{r:7,q:'7'},{r:5,q:'m'},{r:7,q:'7'}]},
+  {n:'i · iv · i · V7 (Cara Pintada / Pelourinho)',c:[{r:0,q:'m'},{r:5,q:'m'},{r:0,q:'m'},{r:7,q:'7'}]}
+];
 
-/* ---------- áudio ---------- */
-let C,bus,mg,NB;
+/* Authentic Olodum Bass Grooves (2-bar phrases using scale/chord degrees:
+   1=root, 2=2nd, 3=chord 3rd, 4=4th, 5=5th, 6=6th, 7=chord 7th, 8=octave,
+   L=low 5th, S=subtonic/leading tone below root) */
+const BASS_STYLES=[
+  {n:'Pelourinho Swing',p:['1...1.3.5..8.7.5','1..1.5.31..L.S.1']},
+  {n:'A Ver Navios',   p:['1.1.1.5.8..5.3.1','1..1.L..1..3.5.7']},
+  {n:'Ranavalona',     p:['1.....5.1...3.5.','1...5.8.7.5.3.L.']},
+  {n:'Candelária Dub', p:['1.....1...5.3...','1...L.1...8.7.5.']},
+  {n:'Cara Pintada',   p:['1.1.8.7.5.3.4.5.','1..8.7.53.1.L.S.']}
+];
+
+/* Authentic Olodum Guitar & Guitarra Baiana Grooves (2-bar phrases:
+   X=accented full chord, x=crisp skank chop, m=muted percussive chuck,
+   1/3/5/7/8/9=melodic chord-scale degrees, ^=melodic bend hook!) */
+const GTR_STYLES=[
+  {n:'Skank Pelourinho',p:['..x.m.X...x.m.x.','..x.m.X...x.xxm.']},
+  {n:'A Ver Navios Riff',p:['..x...5.^.7.5...','..x...3.5.8.7.5.']},
+  {n:'Guitarra Baiana', p:['1.3.5.8.7.5.3.5.','8.9.8.7.5.3.1.5.']},
+  {n:'Metais / Cara Pintada',p:['..135.8...7.53..','..357.8.9.8.753.']},
+  {n:'Arpejo Ijexá',    p:['1..5.8..3..5.7.5','1..3.5.87..5.3..']}
+];
+
+/* Curated 14 Rhythms directly derived from the 3 reference documents */
+const RIT=[
+  {
+    id:'ponto',src:'TAMBOOK',n:'Ponto Principal de Salvador',au:'Del Dutra · Tambook',b:116,key:0,pr:0,bs:0,gs:0,
+    clv:'X..x..x...x..x..',clvTxt:'Clave Samba-Reggae · Pelourinho',
+    desc:'Samba-reggae clássico da Escola Olodum: diálogo aberto entre Fundo II (24") e Fundo I (22"), respostas de Dobrado em semicolcheias e Timbal contínuo.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['X.....x.....xxxx','X..x..x.X..x..xx','X.xx..x.X.xx.xxx'],
+    rp:['x.X.x.X.x.X.x.X.','X.x.X.x.X.x.X.x.','XxxXxxXxxxXxxXxx'],
+    tr:['x.r.x.r.x.r.x.r.','x.r.X.r.x.r.X.r.','X.r.X.r.X.r.X.rr'],
+    tb:['o.ss+soo+ss+oooo','+ss+oo+s+ss+oooo','o.s.+.s.o.s.oooo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x...x..x..'
+  },
+  {
+    id:'ranavalona',src:'30M',n:'Bravuras Malgaxes (Ranavalona)',au:'Marcelo Gentil & Julinho · 1988',b:92,key:0,pr:0,bs:2,gs:0,
+    clv:'X..x..x...x.x...',clvTxt:'Clave 2/4 · Cadência Am–G–F–E7',
+    desc:'Do LP Núbia Axum Etiópia (1988). Repique desenha a frase sincopada pontuada sobre a marcha régia Am · G · F · E7 em homenagem à rainha de Madagascar.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['......xx......xx','X.....xx..x...xx','X..x..xxX..x.xxx'],
+    rp:['X..xX..xX.X.....','X..xX..xX.x.X.x.','X..xX..xX.xxX.xx'],
+    tr:['X.r.X.r.X.r.X.r.','X.r.X.r.X.r.X.rr','X.r.X.rrX.r.X.rr'],
+    tb:['o..s+..so..s+..s','o.ss+..so.ss+.oo','o.s.+soo.s.+.soo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x...x.x...'
+  },
+  {
+    id:'navios',src:'30M',n:'A Ver Navios',au:'Valmir de Brito & Roque Carvalho · 1992',b:98,key:5,pr:1,bs:1,gs:1,
+    clv:'X..x..x...x..x..',clvTxt:'Balanço Afro-Reggae · Dm–C–B♭–A',
+    desc:'Clássico de 1992 com balanço reggae balançado, baixo melódico em saltos de oitava e riff característico de guitarra com bend sobre Dm · C · B♭ · A.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['....x.x.....x...','X...x.x.....x.xx','X..xx.x.X..xx.xx'],
+    rp:['..x...X...x...X.','x.x.x.X.x.x.x.X.','X.x.x.X.X.x.xxX.'],
+    tr:['..r...x...r...x.','x.r.x.x.x.r.x.x.','x.r.X.x.x.r.X.xx'],
+    tb:['o...+.s.o...+.oo','o.s.+.s.o.s.+.oo','o.ss+.s.o.ss+.oo'],
+    tri:'o+++o+++o+++o+++',blk:'..x...x...x...x.'
+  },
+  {
+    id:'candelaria',src:'30M',n:'Candelária',au:'Lazinho, Jocye Lee & Guiguio · 1999',b:90,key:10,pr:3,bs:3,gs:0,
+    clv:'X..x..x...x.x...',clvTxt:'Reggae-Samba Solene · Gm–Cm–Dm–E♭7M',
+    desc:'Arranjo marcante do álbum 20 Anos (1999): surdos pesados, caixa em tercinas/rebotes cerrados e harmonia melancólica em Sol menor com sétima maior.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['....xx......xx..','..x.xx....x.xx..','X.x.xx..X.x.xxxx'],
+    rp:['X..xX..xX.X.....','X..xX..xX.X.x.x.','X.xxX.xxX.X.xxxx'],
+    tr:['XrrxXrrxXrrxXrrx','XrrxXrrxXrrxXrrr','XrrXXrrXXrrXXrrr'],
+    tb:['+...o.s.+...o.s.','+..so.s.+..so.oo','o.s.+.s.o.s.+.oo'],
+    tri:'o+++o+++o+++o+++',blk:'..x...x...x...x.'
+  },
+  {
+    id:'duashistorias',src:'30M',n:'As Duas Histórias',au:'Marquinhos Marques · 1994',b:82,key:9,pr:4,bs:2,gs:3,
+    clv:'X..x..x...x..x..',clvTxt:'Samba-Reggae Pesado · F♯m–C♯7–Bm–C♯7',
+    desc:'Do álbum Da Atlântida à Bahia (1994), unindo o Saara ao Nordeste. Andamento lento e solene com ataques de metais/guitarra em menor harmônica.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['....xx......xx..','....xxx.....xxx.','..x.xxx...x.xxxx'],
+    rp:['xxxXxxxXxxxXxxxX','xxxXxxxXxxxXxxXX','XxxXxxxXXxxXxxXX'],
+    tr:['xxxrxxxrxxxrxxxr','xxxrxxxrxxxrxxrr','XxxrxxxrXxxrxxrr'],
+    tb:['o.o.+..so.o.+..s','o.os+.sso.os+.oo','o.ss+ssso.ss+ooo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x...x..x..'
+  },
+  {
+    id:'buzu',src:'TAMBOOK',n:'Rap do Buzú',au:'Rafel Manga, Evinha & Itaquaraci · Tambook',b:90,key:7,pr:5,bs:4,gs:3,
+    clv:'X..x..x..x..x...',clvTxt:'Groove Funk-Samba · Em',
+    desc:'Fusão percussiva de samba-reggae com rap baiano. Timbal e Repique cravam grupos sincopados de semicolcheias (oooo+ · ooo) enquanto o Dobrado responde no contratempo.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['....xx......xx..','....xxx...x.xx..','..x.xxx.x.x.xxxx'],
+    rp:['xxxxX.xxx.xxX.xx','xxxxX.xxx.xxX.XX','XXXXx.xxx.XXXXxx'],
+    tr:['X..X..X..X..X..X','X.xX..X.xX..X.xX','X.rX..X.rX..X.rX'],
+    tb:['oooo+.ooo.oo+.oo','oooo+.ooo.oo+soo','ooss+.ooo.os+soo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x..x..x...'
+  },
+  {
+    id:'porradao',src:'TAMBOOK',n:'Olodum Porradão',au:'Rafel Manga, Evinha & Itaquaraci · Tambook',b:93,key:5,pr:0,bs:0,gs:2,
+    clv:'X..X..X...X..X..',clvTxt:'Marcha de Avenida 2/4 · Dm',
+    desc:'Batida de impacto ("porradão") escrita em 2/4 no Tambook: ataque frontal de caixa, repique dobrado e desenhos cheios no Dobrado de 20 polegadas.',
+    f2:'....X.......X...',f1:'X.......X.......',
+    db:['....xxx.....xxx.','xxxx.xxxxxxx.xxx','XXXX.xxxXXXX.xxx'],
+    rp:['xxXx..Xx.xX.xxXx','xxXx.xXxxxXx.xXx','XXXX.xX.XXXX.xXX'],
+    tr:['xxrx.xrx.xrx.xrx','xxrx.xrxxxrx.xrx','XXrx.xrxXXrx.xrr'],
+    tb:['o.s.+.s.o.s.+.oo','o.ss+ss.o.ss+soo','s.ss+ssos.ss+ooo'],
+    tri:'o+++o+++o+++o+++',blk:'X..X..X...X..X..'
+  },
+  {
+    id:'buzios',src:'TAMBOOK',n:'Búzios do Olodum',au:'Marcelo Gentil & Romyr Conde · Tambook',b:80,key:0,pr:0,bs:3,gs:4,
+    triOn:1,
+    clv:'X..x..x.x.X.....',clvTxt:'Toque Cerimonial com Triângulo · Am',
+    desc:'Única partitura do Tambook com Triângulo contínuo (o+++), em andamento lento de 80 BPM e surdos Fundo I & II dobrando em uníssono sincopado.',
+    f2:'....xx......xx..',f1:'....xx......xx..',
+    db:['X..x..x.x.X.....','X..x.xx.X..x.xx.','X.xx.xx.X.xx.xxx'],
+    rp:['xXxxxXxxxXxxxXxx','xXxxxXxxxXxxXxxx','XXxxxXxxxXXxxXxx'],
+    tr:['xrxrxrxrxrxrxrxr','xrxrxrxrxrxrxrrr','XrxrXrxrXrxrXrrr'],
+    tb:['o..s+..so..s+..s','o.s.+..so.s.+.oo','o.ss+..so.ss+.oo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x.x.X.....'
+  },
+  {
+    id:'poutpourri',src:'TAMBOOK',n:'Pout Pourri Afro',au:'Walmir, Gibe, Tatau & Sérgio · Tambook',b:95,key:7,pr:2,bs:0,gs:2,
+    clv:'X..x..x.x.X.....',clvTxt:'Medley Raça Negra / Protesto / Revolta',
+    desc:'Síntese histórica de três hinos do bloco (Raça Negra, Protesto do Olodum e Revolta Olodum), com chamadas de Repique e antecipações nos surdos.',
+    f2:'X......xX......x',f1:'....X.......X..x',
+    db:['....xxx.....xxx.','..x.x.xx..x.x.xx','X.x.xxxxX.x.xxxx'],
+    rp:['X..x..x.x.X.....','XxxXxxXxxxXxxXxx','XxxXxxXxXxxXxxXx'],
+    tr:['xxrx.xrx.xrx.xrx','xxrx.xrxxxrx.xrx','XXrx.xrxXXrx.xrr'],
+    tb:['o.s.+.s.o.s.o.s.','o.ss+.s.o.ss+.so','o.ss+ss.o.ss+soo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x.x.X.....'
+  },
+  {
+    id:'zumbi',src:'TAMBOOK',n:'Zumbi Rei',au:'Germano Meneghel · Tambook',b:112,key:5,pr:0,bs:2,gs:1,
+    clv:'X.X..XX.X.X.X...',clvTxt:'Clave 5 Acentos · Palmares · Dm',
+    desc:'Hino guerreiro em 112 BPM com a acentuação clássica de 5 pontos no Repique e Tarol, conduzindo cortes agressivos no Dobrado.',
+    f2:'....X.......X...',f1:'X.......X.......',
+    db:['....xx......xx..','....xx.x..x.xx..','..x.xxxx.x.xxxxx'],
+    rp:['X.X..XX.X.X.X...','X.X.xXX.X.X.X.x.','X.X.XXX.X.X.XXXX'],
+    tr:['X.r.xXr.X.r.X.r.','X.r.xXr.X.r.X.rr','X.r.XXr.X.r.XXrr'],
+    tb:['o.ss+.s.o.ss+.so','o.ss+ss.o.ss+soo','s.ss+ssso.ss+ooo'],
+    tri:'o+++o+++o+++o+++',blk:'X.X..XX.X.X.X...'
+  },
+  {
+    id:'angola',src:'TAMBOOK',n:'Angola Jóia Rara',au:'Marcos Boa Morte, Pitty & Biquinha · Tambook',b:112,key:10,pr:5,bs:1,gs:2,
+    blkOn:1,
+    clv:'....x.x.x.xx.xx.',clvTxt:'Clave de Bloco (Angola) · Gm',
+    desc:'Destaca o diálogo entre o Bloco de madeira (clave sincopada) e o Especial de Timbal (øø+ · oo+), com swing vigoroso em 112 BPM.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['X...x.x.X...xxxx','X.xxx.xxX.xxx.xx','X.xxx.xxX.xxxxxx'],
+    rp:['X.X.X..X.X.X.X..','X.X.X.xX.X.X.X.x','X.X.X.XX.X.X.XXX'],
+    tr:['x.r.x.r.x.r.x.r.','x.r.X.r.x.r.X.r.','X.r.X.r.X.r.X.rr'],
+    tb:['ss+.oo+.ss+.oo+.','ss+.oo+.ss+.oooo','sss.ooo.sss.oooo'],
+    tri:'o+++o+++o+++o+++',blk:'....x.x.x.xx.xx.'
+  },
+  {
+    id:'igualdade',src:'TAMBOOK',n:'Um Canto Para Igualdade',au:'De Cesares · Tambook',b:128,key:0,pr:2,bs:4,gs:2,
+    clv:'X..x..x...x..x..',clvTxt:'Samba-Reggae Acelerado · 128 BPM',
+    desc:'O andamento mais vibrante do Tambook (128 BPM): energia carnavalesca com Dobrado saltitante e Guitarra Baiana cintilante no refrão.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['x..x.x..x..x.x..','x..xx.xxx..xx.xx','X.xxx.xxX.xxx.xx'],
+    rp:['x.X.x.X.x.X.x.X.','X.x.X.x.X.x.X.xx','XxxXxxXxXxxXxxXx'],
+    tr:['x.r.x.r.x.r.x.r.','x.r.X.r.x.r.X.r.','X.r.X.r.X.r.X.rr'],
+    tb:['o.s.+soo.s.+.soo','o.ss+soo.ss+sooo','s.ss+ssos.ss+ooo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x...x..x..'
+  },
+  {
+    id:'bolopao',src:'UPB',n:'Samba-Reggae ("Bolo, Pão, Chocolate")',au:'Método UPB · Letieres Leite / Guiga Scott',b:86,key:0,pr:0,bs:0,gs:0,
+    blkOn:1,
+    clv:'X..x..x...x..x..',clvTxt:'Mnemônica UPB: "Bo-lo, pão, cho-co-la-te"',
+    desc:'Matriz pedagógica do Universo Percussivo Baiano: o Bloco marca a Clave consciente enquanto o Dobrado vocaliza "bo-lo, pão, cho-co-la-te" sobre a pulsação dos surdos.',
+    f2:'X.......X.......',f1:'....X.......X...',
+    db:['....x...x...xxxx','....x..xx...xxxx','..x.x..xx.x.xxxx'],
+    rp:['X..x..x...x..x..','X.xx..x.X.x..x..','X.xx.xx.X.xx.xxx'],
+    tr:['x.X.x.X.x.X.x.X.','x.r.x.r.x.r.x.r.','X.r.X.r.X.r.X.rr'],
+    tb:['o..s+..so..s+.oo','o.s.+.s.o.s.+.oo','o.ss+.s.o.ss+ooo'],
+    tri:'o+++o+++o+++o+++',blk:'X..x..x...x..x..'
+  },
+  {
+    id:'ijexa',src:'UPB',n:'Ijexá Matriz (Complementaridade)',au:'Método UPB · Letieres Leite · Afoxé',b:82,key:5,pr:2,bs:1,gs:4,
+    triOn:1,agogo:1,
+    clv:'X.X.x..xX.X.x.x.',clvTxt:'Clave Agogô Ijexá · Ubuntu ("Eu sou porque nós somos")',
+    desc:'Exemplo central de complementaridade no UPB: o Agogô sustenta a clave ancestral do Ijexá enquanto surdos e atabaques tecem padrões simples que criam polifonia viva.',
+    f2:'X...X...X...X...',f1:'..x...x...x...x.',
+    db:['X.....x.X...x.x.','X...x.xxX.x.x.x.','X.x.x.xxX.x.xxxx'],
+    rp:['X..x..x.X..x..x.','X..x.xx.X..x.xx.','X.xx.xx.X.xx.xxx'],
+    tr:['x...x...x...x...','x..rx...x..rx...','x..rx..rx..rx..r'],
+    tb:['o..+o.s.o..+o.s.','o.+so.s.o.+so.oo','o.s+o.sso.s+o.oo'],
+    tri:'H.H.L..LH.H.L.L.',blk:'X.X.x..xX.X.x.x.'
+  }
+];
+
+const INTRO='....XxxxXxxxXxxx';
+const ENDING='X.xxX.xxX.X.X..X';
+const FILLS=[
+  {r:'xxxX',d:'xxXX',f:'X.X.',t:'ssso'},
+  {r:'X.xX',d:'xXxX',f:'X.XX',t:'o+o+'},
+  {r:'XXXX',d:'XxXx',f:'XXXX',t:'ssss'}
+];
+
+/* =========================================================================
+   2. WEB AUDIO STUDIO DSP ENGINE (MODAL DRUMS + FRACTIONAL KARPLUS-STRONG)
+   ========================================================================= */
+let C,bus,mbus,mg,NB;
+const ksCache=new Map();
 const MEM=[1,1.593,2.136,2.296,2.653,2.917];
-const D={f1:{f:62,dec:.95,n:4,br:1.2,g:1.3,a:.9,noi:.2},f2:{f:49,dec:1.1,n:4,br:1.2,g:1.4,a:1,noi:.2},db:{f:84,dec:.6,n:5,br:1.1,g:1,a:.6,noi:.3},
-rp:{f:215,dec:.2,n:6,br:.8,g:.55,a:.25,noi:.5},tr:{f:310,dec:.12,n:6,br:.8,g:.45,a:.2,noi:.4,sn:.12},
-tbo:{f:165,dec:.36,n:5,br:1,g:.8,a:.4,noi:.3},tbs:{f:470,dec:.08,n:6,br:.6,g:.5,noi:.9},tbb:{f:118,dec:.12,n:3,br:1.4,g:.8,a:.3,noi:.2}};
-function init(){if(C)return;C=new(window.AudioContext||window.webkitAudioContext)();
-bus=C.createGain();bus.gain.value=.8;const cp=C.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;
-mg=C.createGain();mg.gain.value=.8;bus.connect(cp);cp.connect(mg);mg.connect(C.destination);
-NB=C.createBuffer(1,C.sampleRate,C.sampleRate);const n=NB.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;
-const cv=C.createConvolver(),L=C.sampleRate*1.8|0,b=C.createBuffer(2,L,C.sampleRate);
-for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<L;i++){y+=((Math.random()*2-1)-y)*.35;d[i]=y*Math.pow(1-i/L,3)*2}}
-cv.buffer=b;const w=C.createGain();w.gain.value=.22;bus.connect(w);w.connect(cv);cv.connect(mg);
-const sy=C.createGain();sy.gain.value=.5;bus.connect(sy);
-[49,62,84,78,99,134,215,310].forEach(f=>{const q=C.createBiquadFilter();q.type='bandpass';q.frequency.value=f;q.Q.value=60;
-const g=C.createGain();g.gain.value=3;sy.connect(q);q.connect(g);g.connect(mg)})}
-function mode(t,f,a,dec,v,dest,gl){const o=C.createOscillator(),g=C.createGain();
-o.frequency.setValueAtTime(f*(1+gl*v),t);o.frequency.exponentialRampToValueAtTime(f,t+.03);
-g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
-o.connect(g);g.connect(dest);o.start(t);o.stop(t+dec+.05)}
-function nz(t,dur,type,fq,q,a,dest){const s=C.createBufferSource();s.buffer=NB;const f=C.createBiquadFilter();f.type=type;f.frequency.value=fq;f.Q.value=q;
-const g=C.createGain();g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
-function drum(P,v,t){for(let i=0;i<P.n;i++)mode(t,P.f*MEM[i],P.g*.5/Math.pow(i+1,P.br),P.dec/(1+.5*i),v,bus,.18);
-if(P.a)mode(t,P.f*.63,P.a*.5,P.dec*1.5,v,bus,.1);
-nz(t,.012,'bandpass',P.f*4+900,1.2,P.noi*v,bus);if(P.sn)nz(t,P.sn,'highpass',2800,.7,.3*v,bus)}
-function tri(v,t,open){const l=C.createBiquadFilter();l.type='lowpass';l.frequency.value=4500;l.connect(bus);const d=open?.9:.08;
-[1,2.76,5.4].forEach((m,i)=>mode(t,1500*m,.05/(i+1),d/(1+i*.3),v,l,0))}
-function blk(v,t){mode(t,880,.35,.07,v,bus,0);mode(t,1480,.2,.05,v,bus,0);nz(t,.005,'bandpass',2500,2,.3*v,bus)}
-/* corda: Karplus-Strong com linha de atraso e filtro no laço */
-function ks(f,t,dur,fb,fc,v,dest){const dl=C.createDelay(.1),lp=C.createBiquadFilter(),g=C.createGain(),o=C.createGain(),bf=C.createBiquadFilter(),s=C.createBufferSource();
-lp.type='lowpass';lp.frequency.value=fc;lp.Q.value=.707;g.gain.value=fb;
-dl.delayTime.value=Math.max(1/f-.225/fc,128/C.sampleRate);
-bf.type='lowpass';bf.frequency.value=fc*1.5;s.buffer=NB;
-s.connect(bf);bf.connect(dl);dl.connect(lp);lp.connect(g);g.connect(dl);dl.connect(o);
-o.gain.setValueAtTime(v,t);o.gain.setValueAtTime(v,t+dur*.5);o.gain.exponentialRampToValueAtTime(.001,t+dur);
-o.connect(dest);s.start(t,Math.random()*.5);s.stop(t+1/f);
-setTimeout(()=>{o.disconnect();dl.disconnect();g.disconnect()},Math.max(0,(t-C.currentTime+dur)*1000)+300)}
-function chordNow(){return PROG[S.pr].c[S.cb]}
-function bass(c,t,v){const h=chordNow();let f=55*Math.pow(2,(S.K+h.r+(c=='5'?7:c=='8'?12:0))/12);while(f<41)f*=2;
-ks(f,t,.5,.996,900,.9*v,bus);mode(t,f,.45,.45,v,bus,0)}
-function gtr(c,t,v){const h=chordNow(),iv=h.q?[0,7,12,16]:[0,7,12,15];
-const fr=n=>{let f=110*Math.pow(2,(S.K+h.r+iv[n])/12);while(f>340)f/=2;return f};
-if(c>='1'&&c<='4')return ks(fr(c-1),t,.8,.994,2600,.55*v,bus);
-iv.forEach((_,n)=>ks(fr(n),t+n*.006,c=='X'?.45:.09,c=='X'?.99:.95,2200,.3*v,bus))}
-function play(i,c,t,v){const d=Math.max(0,(t-C.currentTime)*1000)+performance.now();
-P.forEach(q=>{if(q.ic==i&&(q.k=='layer'||((q.k=='bass'||q.k=='gtr')&&isOn(q)))){q.t0=d;q.t1=d+110}});
-if(i=='tri')return tri(v,t,c!=='+');if(i=='blk')return blk(v,t);if(i=='bass')return bass(c,t,v);if(i=='gtr')return gtr(c,t,v);
-drum(i=='tb'?D[c=='s'?'tbs':c=='+'?'tbb':'tbo']:D[i],v,t)}
+const DRUM_CFG={
+  f2:{f:47,dec:.76,n:4,br:1.35,g:1.12,a:.82,noi:.18,pan:-.32},
+  f1:{f:61,dec:.64,n:4,br:1.30,g:1.04,a:.72,noi:.20,pan:.32},
+  db:{f:83,dec:.42,n:5,br:1.22,g:.90,a:.52,noi:.30,pan:-.16},
+  rp:{f:218,dec:.17,n:6,br:.78,g:.56,a:.16,noi:.48,pan:.20},
+  tr:{f:318,dec:.11,n:6,br:.82,g:.44,a:.14,noi:.44,sn:.12,pan:0},
+  tbo:{f:172,dec:.31,n:5,br:.98,g:.80,a:.32,noi:.28,pan:.38},
+  tbs:{f:485,dec:.075,n:6,br:.58,g:.56,a:.06,noi:.88,pan:.38},
+  tbb:{f:116,dec:.14,n:3,br:1.45,g:.82,a:.26,noi:.18,pan:.38}
+};
 
-/* ---------- sequenciador ---------- */
-const S={run:false,step:0,sec:0,ps:0,rit:0,bpm:116,brk:false,fp:-1,fl:-1,fa:-1,endP:false,phase:'verse',learn:null,bp:-1,bq:-1,gp:-1,gq:-1,K:0,pr:0,cb:0};
-const L={f1:1,f2:1,db:1,rp:1,tr:1,tb:1,tri:1,blk:1};
-let nextT=0,cur=0;const vis=[];
+function initAudio(){
+  if(C){if(C.state==='suspended')C.resume();return;}
+  C=new(window.AudioContext||window.webkitAudioContext)();
+  NB=C.createBuffer(1,C.sampleRate,C.sampleRate);
+  const nd=NB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+
+  bus=C.createGain();bus.gain.value=.66;
+  mbus=C.createGain();mbus.gain.value=.76;
+
+  const comp=C.createDynamicsCompressor();
+  comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=3.2;comp.attack.value=.004;comp.release.value=.18;
+
+  mg=C.createGain();mg.gain.value=+$('#vol').value/100;
+  const hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=28;hp.Q.value=.707;
+  const lim=C.createDynamicsCompressor();
+  lim.threshold.value=-4;lim.knee.value=5;lim.ratio.value=18;lim.attack.value=.002;lim.release.value=.10;
+
+  bus.connect(comp);mbus.connect(comp);comp.connect(mg);mg.connect(hp);hp.connect(lim);lim.connect(C.destination);
+
+  // Pelourinho stone courtyard algorithmic stereo reverb
+  const cv=C.createConvolver(),len=Math.floor(C.sampleRate*1.45),ir=C.createBuffer(2,len,C.sampleRate);
+  for(let ch=0;ch<2;ch++){
+    const d=ir.getChannelData(ch);let y=0;
+    for(let i=0;i<len;i++){
+      y+=((Math.random()*2-1)-y)*.32;
+      const env=Math.pow(1-i/len,2.8)*(i<C.sampleRate*.018?i/(C.sampleRate*.018):1);
+      d[i]=y*env;
+    }
+  }
+  cv.buffer=ir;
+  const wet=C.createGain();wet.gain.value=.14;
+  bus.connect(wet);mbus.connect(wet);wet.connect(cv);cv.connect(mg);
+
+  // Sympathetic surdo body resonance
+  const sl=C.createBiquadFilter();sl.type='lowpass';sl.frequency.value=380;
+  const sy=C.createGain();sy.gain.value=.22;
+  bus.connect(sl);sl.connect(sy);
+  [47,61,83,94,122].forEach(f=>{
+    const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=16;
+    const g=C.createGain();g.gain.value=1.1;sy.connect(bp);bp.connect(g);g.connect(mg);
+  });
+}
+
+function makePan(panVal,dest){
+  if(C.createStereoPanner){const p=C.createStereoPanner();p.pan.value=panVal||0;p.connect(dest);return p;}
+  return dest;
+}
+
+function oscMode(t,f,a,dec,v,dest,gl){
+  const o=C.createOscillator(),g=C.createGain();
+  o.frequency.setValueAtTime(f*(1+gl*v),t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20,f),t+.032);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(a*v,t+.0025);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+  o.connect(g);g.connect(dest);o.start(t);o.stop(t+dec+.04);
+}
+
+function noiseBurst(t,dur,type,fq,q,a,dest){
+  const s=C.createBufferSource();s.buffer=NB;
+  const f=C.createBiquadFilter();f.type=type;f.frequency.value=fq;f.Q.value=q;
+  const g=C.createGain();g.gain.setValueAtTime(Math.max(.0001,a),t);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f);f.connect(g);g.connect(dest);
+  s.start(t,Math.random()*.5);s.stop(t+dur+.02);
+}
+
+function playDrum(P,v,t,rebound){
+  const out=makePan(P.pan,bus);
+  for(let i=0;i<P.n;i++){
+    oscMode(t,P.f*MEM[i],P.g*.48/Math.pow(i+1,P.br),P.dec/(1+.52*i),v,out,.18);
+  }
+  if(P.a)oscMode(t,P.f*.63,P.a*.36,P.dec,v,out,.1);
+  noiseBurst(t,.013,'bandpass',P.f*4+920,1.2,P.noi*v,out);
+  if(P.sn)noiseBurst(t,rebound?P.sn*1.45:P.sn,'highpass',2900,.72,(rebound?.40:.30)*v,out);
+  if(rebound){
+    // Authentic Tarol buzz/rebound ("rebote" from Tambook nomenclature)
+    const t2=t+.028;
+    noiseBurst(t2,.065,'highpass',3200,.8,.22*v,out);
+    oscMode(t2,P.f*1.04,P.g*.22,.05,v*.65,out,.06);
+  }
+}
+
+function playTriOrAgogo(v,t,ch){
+  const out=makePan(-.38,bus);
+  if(ch==='H'||ch==='L'){
+    // Authentic dual-bell Agogô for Ijexá
+    const base=ch==='H'?784:587.3;
+    [1,2.38,4.12].forEach((m,i)=>oscMode(t,base*m,.19/(i+1),(.34/(1+i*.4)),v,out,.01));
+    noiseBurst(t,.008,'bandpass',3600,2.2,.24*v,out);
+    return;
+  }
+  const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;lp.connect(out);
+  const open=ch!=='+';
+  const d=open?.82:.075;
+  [1,2.76,5.4].forEach((m,i)=>oscMode(t,1560*m,.055/(i+1),d/(1+i*.32),v,lp,0));
+}
+
+function playBlock(v,t){
+  const out=makePan(.42,bus);
+  oscMode(t,920,.36,.068,v,out,.02);
+  oscMode(t,1540,.21,.045,v,out,0);
+  noiseBurst(t,.006,'bandpass',2600,2.2,.32*v,out);
+}
+
+/* Sample-accurate fractional Karplus-Strong buffer cache:
+   Works cleanly from 41 Hz bass to 1200 Hz Guitarra Baiana with zero 128-sample detuning */
+function getKSBuffer(freq,kind){
+  const key=kind+'_'+Math.round(freq*2);
+  if(ksCache.has(key))return ksCache.get(key);
+  const sr=C.sampleRate;
+  const dur=kind==='bass'?1.05:kind==='baiana'?1.0:.78;
+  const len=Math.floor(sr*dur);
+  const buf=C.createBuffer(1,len,sr);
+  const out=buf.getChannelData(0);
+
+  const exactP=sr/freq;
+  const N=Math.max(2,Math.floor(exactP));
+  const frac=exactP-N;
+  const ring=new Float32Array(N+2);
+
+  // Colored pluck excitation (warmer for bass, brighter for guitarra baiana)
+  const smooth=kind==='bass'?.18:kind==='baiana'?.72:.54;
+  let prev=0;
+  for(let i=0;i<=N;i++){
+    const raw=Math.random()*2-1;
+    prev=prev*(1-smooth)+raw*smooth;
+    ring[i]=prev;
+  }
+  const decay=kind==='bass'?.9968:kind==='baiana'?.9948:.9915;
+  const lpA=kind==='bass'?.26:kind==='baiana'?.68:.52;
+  let lp=0,idx=0;
+  for(let i=0;i<len;i++){
+    const next=(idx+1)%(N+1);
+    const s=ring[idx]*(1-frac)+ring[next]*frac;
+    lp=lp*(1-lpA)+s*lpA;
+    out[i]=s;
+    ring[idx]=lp*decay;
+    idx=next;
+  }
+  if(ksCache.size>180)ksCache.clear();
+  ksCache.set(key,buf);
+  return buf;
+}
+
+function chordAt(bar){return PROG[S.pr].c[bar%4]}
+function degToSemi(ch,q){
+  switch(ch){
+    case '1':return 0; case '2':return 2;
+    case '3':return q==='m'?3:4;
+    case '4':return 5; case '5':return 7;
+    case '6':return q==='m'?8:9;
+    case '7':return q==='M7'?11:10;
+    case '8':return 12; case '9':return 14;
+    case 'L':return -5; case 'S':return q==='m'?-2:-1;
+    default:return 0;
+  }
+}
+
+function playBass(ch,t,v){
+  const h=chordAt(S.cb);
+  const semi=S.K+h.r+degToSemi(ch,h.q);
+  let f=55*Math.pow(2,semi/12);
+  while(f<41)f*=2;while(f>112)f/=2;
+
+  const out=makePan(-.08,mbus);
+  const src=C.createBufferSource();src.buffer=getKSBuffer(f,'bass');
+  const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(980,t);lp.frequency.exponentialRampToValueAtTime(340,t+.24);
+  const g=C.createGain();g.gain.setValueAtTime(.56*v,t);g.gain.setValueAtTime(.48*v,t+.24);g.gain.exponentialRampToValueAtTime(.0008,t+.48);
+  src.connect(lp);lp.connect(g);g.connect(out);src.start(t);src.stop(t+.52);
+
+  // Warm fundamental sub body
+  oscMode(t,f,.32,.38,v,out,0);
+  return (semi%12+12)%12;
+}
+
+function playGuitar(ch,t,v){
+  const h=chordAt(S.cb);
+  const out=makePan(.26,mbus);
+  const isBaiana=S.gs===2||S.gs===3;
+
+  if(ch==='m'){
+    // Percussive muted reggae chuck
+    noiseBurst(t,.038,'bandpass',1950,2.4,.22*v,out);
+    return 4;
+  }
+  if(ch==='X'||ch==='x'){
+    // Reggae skank / Afro-Bahian triad voicing
+    const iv=h.q==='m'?[0,3,7,12]:h.q==='7'?[0,4,7,10]:h.q==='M7'?[0,4,7,11]:[0,4,7,12];
+    const dur=ch==='X'?.36:.12;
+    iv.forEach((st,n)=>{
+      let f=220*Math.pow(2,(S.K+h.r+st)/12);
+      while(f<240)f*=2;while(f>660)f/=2;
+      const src=C.createBufferSource();src.buffer=getKSBuffer(f,'gtr');
+      const g=C.createGain();g.gain.setValueAtTime(.19*v,t+n*.007);
+      g.gain.exponentialRampToValueAtTime(.0008,t+n*.007+dur);
+      src.connect(g);g.connect(out);src.start(t+n*.007);src.stop(t+n*.007+dur+.03);
+    });
+    return 7;
+  }
+  // Melodic single-note hook (with expressive bend on '^' inspired by A Ver Navios!)
+  const bend=ch==='^';
+  const deg=bend?'7':ch;
+  const st=degToSemi(deg,h.q);
+  let f=(isBaiana?440:293.66)*Math.pow(2,(S.K+h.r+st)/12);
+  while(f<260)f*=2;while(f>(isBaiana?980:680))f/=2;
+
+  const src=C.createBufferSource();src.buffer=getKSBuffer(f,isBaiana?'baiana':'gtr');
+  if(bend){
+    src.detune.setValueAtTime(-160,t);
+    src.detune.exponentialRampToValueAtTime(10,t+.11);
+  }
+  const bp=C.createBiquadFilter();bp.type='peaking';bp.frequency.value=isBaiana?2400:1450;bp.gain.value=3.5;
+  const g=C.createGain();
+  const dur=isBaiana?.34:.46;
+  g.gain.setValueAtTime(.42*v,t);
+  g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  src.connect(bp);bp.connect(g);g.connect(out);
+  src.start(t);src.stop(t+dur+.04);
+  return Math.max(0,Math.min(11,st));
+}
+
+/* =========================================================================
+   3. STATE & SEQUENCER ENGINE
+   ========================================================================= */
+const BAND=[
+  {id:'f2',  n:'Fundo II',  role:'Surdo 24" · Pulso 1 & 3',  accent:'#00A86B',key:'1'},
+  {id:'f1',  n:'Fundo I',   role:'Surdo 22" · Resposta 2 & 4',accent:'#FDBD00',key:'2'},
+  {id:'db',  n:'Dobrado',   role:'Surdo 20" · Marcação',     accent:'#E02B20',key:'3'},
+  {id:'rp',  n:'Repique',   role:'Condução & Chamadas',      accent:'#FDBD00',key:'4'},
+  {id:'tr',  n:'Tarol',     role:'Caixa & Rebote',           accent:'#F6F1E5',key:'5'},
+  {id:'tb',  n:'Timbal',    role:'Aberto · Slap · Grave',    accent:'#E02B20',key:'6'},
+  {id:'tri', n:'Triângulo', role:'Brilho / Agogô Ijexá',     accent:'#FDBD00',key:'7'},
+  {id:'blk', n:'Bloco',     role:'Clave de Madeira',         accent:'#00A86B',key:'8'},
+  {id:'bass',n:'Baixo',     role:'Groove Afro-Reggae',       accent:'#FDBD00',key:'9',isBass:1},
+  {id:'gtr', n:'Guitarra',  role:'Skank & Guitarra Baiana',  accent:'#E02B20',key:'0',isGtr:1}
+];
+
+const S={
+  run:false,step:0,sec:0,rit:0,bpm:116,brk:false,
+  fp:-1,fl:-1,fa:-1,endP:false,phase:'verse',
+  K:0,pr:0,cb:0,bs:0,gs:0,hum:.45,
+  solo:null,learn:null,filter:'ALL'
+};
+const ON={f2:1,f1:1,db:1,rp:1,tr:1,tb:1,tri:0,blk:0,bass:1,gtr:1};
+const vis=[];
+const hitEvents=[];
+let nextT=0,curStep=0,curBar=0;
+
+function isMusicianActive(id){
+  if(S.solo)return S.solo===id;
+  return !!ON[id];
+}
+
+function triggerSound(id,ch,t,v){
+  let pitch=5;
+  if(id==='tri')playTriOrAgogo(v,t,ch);
+  else if(id==='blk')playBlock(v,t);
+  else if(id==='bass')pitch=playBass(ch,t,v);
+  else if(id==='gtr')pitch=playGuitar(ch,t,v);
+  else if(id==='tb')playDrum(DRUM_CFG[ch==='s'?'tbs':ch==='+'?'tbb':'tbo'],v,t,false);
+  else if(id==='tr')playDrum(DRUM_CFG.tr,v,t,ch==='r');
+  else playDrum(DRUM_CFG[id],v,t,false);
+
+  hitEvents.push({t,id,ch,v,pitch});
+}
+
 function tick(t){
-const s=S.step%16,R=RIT[S.rit];S.cb=(S.step>>4)%4;
-if(s==0&&S.step>0){if(S.phase=='intro')S.phase='verse';else if(S.phase=='end')S.phase='final'}
-if(s==0&&S.phase=='verse'&&S.endP){S.phase='end';S.endP=false}
-vis.push({t,s});
-if(S.phase=='final'){if(s){stop();return}
-['f1','f2','db','rp','tr'].forEach(i=>{if(L[i])play(i,'X',t,1.1)});if(L.tb)play('tb','o',t,1);if(R.tri&&L.tri)play('tri','o',t,1);
-if(S.bp>=0)play('bass','1',t,1.1);if(S.gp>=0)play('gtr','X',t,1);return}
-if(s==12&&S.phase=='verse'){const f=S.fp>=0?S.fp:S.fl;if(f>=0){S.fa=f;S.fp=-1}}
-if(s==0)S.fa=-1;
-let p;const sc=S.sec;
-if(S.phase=='intro')p={rp:INTRO,tr:INTRO};
-else if(S.phase=='end')p={f1:E,f2:E,db:E,rp:E,tr:E,tb:E};
-else p={f1:F1,f2:F2,db:R.db[sc?1:0],rp:RP[sc],tr:RP[sc],tb:TB[(R.tb+(sc?1:0))%3],tri:R.tri?TRI:'',blk:R.blk?BLK:''};
-INS.forEach(i=>{let c;
-if(S.fa>=0&&s>=12&&!'tri,blk'.includes(i)){const F=FILLS[S.fa];c=({rp:F.r,tr:F.r,db:F.d,f1:F.f,f2:F.f,tb:F.t})[i][s-12]}
-else c=(p[i]||'')[s];
-if(!c||c=='.'||!L[i]||S.brk)return;
-const v=({X:1,x:.6,r:.3})[c]||.85;
-play(i,c,t+(Math.random()-.5)*.006,v*(.92+Math.random()*.16))});
-if(S.brk||S.phase=='intro')return;
-const bs=S.phase=='end'?E.replace(/[Xx]/g,'1'):S.bp>=0?BASS[S.bp]:'',gs=S.phase=='end'?E:S.gp>=0?GTR[S.gp]:'';
-let c=bs[s];if(c&&c!='.')play('bass',c,t,.9+Math.random()*.1);
-c=gs[s];if(c&&c!='.')play('gtr',c,t+(Math.random()-.5)*.004,.9+Math.random()*.1)}
-function sched(){while(S.run&&nextT<C.currentTime+.12){tick(nextT);S.step++;nextT+=60/S.bpm/4}}
-setInterval(()=>{if(C)sched()},25);
-function start(intro){init();C.resume();S.step=0;S.phase=intro?'intro':'verse';S.fa=-1;S.fp=-1;S.endP=false;nextT=C.currentTime+.08;S.run=true}
-function stop(){S.run=false;S.phase='verse';S.cb=0}
+  const s=S.step%16,R=RIT[S.rit];
+  const bar=(S.step>>4)%4;
+  S.cb=bar;
 
-/* ---------- pads e ícones ---------- */
-const dr=(x,y,rx,ry,h,ex='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/><path d="M${x-rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${rx*2} 0v${-h}"/>${ex}`;
-const peace='<circle cx="30" cy="12" r="4"/><path d="M30 8v8M30 12l-3 3M30 12l3 3"/>';
-const IC={
-f1:dr(30,12,24,7,32,peace+'<path d="M6 28a24 7 0 0 0 48 0M6 38a24 7 0 0 0 48 0"/>'),
-f2:dr(30,10,27,8,34,peace.replace(/12/g,'10')+'<path d="M3 26a27 8 0 0 0 54 0M3 38a27 8 0 0 0 54 0"/>'),
-db:dr(30,16,22,6,26,'<path d="M8 28a22 6 0 0 0 44 0M8 36a22 6 0 0 0 44 0"/>'),
-rp:dr(30,22,17,5,18,'<path d="M13 33a17 5 0 0 0 34 0"/>'),
-tr:dr(30,26,19,5,10,'<path d="M13 33h34"/>'),
-tb:'<ellipse cx="30" cy="9" rx="12" ry="3.5"/><path d="M18 9 24 54h12L42 9M22 24h16M24 38h12"/>',
-tri:'<path d="M30 8 52 48H8z"/><path d="M12 54l10-6"/>',
-blk:'<rect x="6" y="20" width="48" height="22" rx="3"/><path d="M16 31h28M12 26v10M48 26v10"/>',
-bass:'<ellipse cx="20" cy="44" rx="11" ry="9"/><path d="M27 38 53 8M50 5l6 6M15 40l8 8"/>',
-gtr:'<circle cx="21" cy="44" r="11"/><circle cx="31" cy="33" r="6"/><circle cx="21" cy="44" r="3"/><path d="M35 29 53 9M50 6l6 6"/>'};
-const NAMES=['Fundo I','Fundo II','Dobrado','Repique','Tarol','Timbal','Triângulo','Bloco'];
-const P=[
-{id:'start',g:'Transporte',n:'Start / Stop',k:'start',m:'L'},
-{id:'intro',g:'Transporte',n:'Intro',k:'intro'},
-{id:'end',g:'Transporte',n:'Ending',k:'end'},
-{id:'brk',g:'Transporte',n:'Pausa',k:'brk',m:'T'},
-{id:'sA',g:'Seção',n:'Verso A',k:'sec',v:0,m:'L'},
-{id:'sB',g:'Seção',n:'Verso B',k:'sec',v:1,m:'L'},
-{id:'sR',g:'Seção',n:'Refrão',k:'sec',v:2,m:'L'},
-{id:'fl1',g:'Fills',n:'Fill 1',k:'fill',v:0,m:'T'},
-{id:'fl2',g:'Fills',n:'Fill 2',k:'fill',v:1,m:'T'},
-{id:'fl3',g:'Fills',n:'Fill 3',k:'fill',v:2,m:'T'},
-...INS.map((x,i)=>({id:'L'+x,g:'Camadas de percussão',n:NAMES[i],k:'layer',v:x,m:'L',ic:x})),
-{id:'b0',g:'Baixo',n:'Baixo um drop',k:'bass',v:0,m:'L',ic:'bass'},
-{id:'b1',g:'Baixo',n:'Baixo Olodum',k:'bass',v:1,m:'L',ic:'bass'},
-{id:'b2',g:'Baixo',n:'Baixo marcha',k:'bass',v:2,m:'L',ic:'bass'},
-{id:'g0',g:'Guitarra',n:'Skank',k:'gtr',v:0,m:'L',ic:'gtr'},
-{id:'g1',g:'Guitarra',n:'Palhetada',k:'gtr',v:1,m:'L',ic:'gtr'},
-{id:'g2',g:'Guitarra',n:'Arpejo',k:'gtr',v:2,m:'L',ic:'gtr'},
-{id:'hf1',g:'Toque livre',n:'Fundo I',k:'hit',v:['f1','o'],ic:'f1'},
-{id:'hf2',g:'Toque livre',n:'Fundo II',k:'hit',v:['f2','o'],ic:'f2'},
-{id:'hdb',g:'Toque livre',n:'Dobrado',k:'hit',v:['db','o'],ic:'db'},
-{id:'hrp',g:'Toque livre',n:'Repique',k:'hit',v:['rp','o'],ic:'rp'},
-{id:'htr',g:'Toque livre',n:'Tarol',k:'hit',v:['tr','o'],ic:'tr'},
-{id:'hto',g:'Toque livre',n:'Timbal aberto',k:'hit',v:['tb','o'],ic:'tb'},
-{id:'hts',g:'Toque livre',n:'Timbal agudo',k:'hit',v:['tb','s'],ic:'tb'},
-{id:'htb',g:'Toque livre',n:'Timbal baixo',k:'hit',v:['tb','+'],ic:'tb'},
-{id:'ht1',g:'Toque livre',n:'Triângulo aberto',k:'hit',v:['tri','o'],ic:'tri'},
-{id:'ht2',g:'Toque livre',n:'Triângulo abafado',k:'hit',v:['tri','+'],ic:'tri'},
-{id:'hbl',g:'Toque livre',n:'Bloco',k:'hit',v:['blk','x'],ic:'blk'},
-{id:'hba',g:'Toque livre',n:'Nota grave',k:'hit',v:['bass','1'],ic:'bass'},
-{id:'hgc',g:'Toque livre',n:'Acorde',k:'hit',v:['gtr','X'],ic:'gtr'}];
-const KEYS='1234567890qwertyuiopasdfghjklzxcvbnm,';
+  if(s===0&&S.step>0){
+    if(S.phase==='intro')S.phase='verse';
+    else if(S.phase==='end')S.phase='final';
+  }
+  if(s===0&&S.phase==='verse'&&S.endP){S.phase='end';S.endP=false;}
+  vis.push({t,s,bar});
+
+  if(S.phase==='final'){
+    if(s){stop();return;}
+    ['f2','f1','db','rp','tr'].forEach(i=>{if(isMusicianActive(i))triggerSound(i,'X',t,1.15)});
+    if(isMusicianActive('tb'))triggerSound('tb','o',t,1.05);
+    if(isMusicianActive('tri'))triggerSound('tri',R.agogo?'H':'o',t,1);
+    if(isMusicianActive('blk'))triggerSound('blk','X',t,1);
+    if(isMusicianActive('bass'))triggerSound('bass','1',t,1.15);
+    if(isMusicianActive('gtr'))triggerSound('gtr','X',t,1.1);
+    return;
+  }
+
+  if(s===12&&S.phase==='verse'){
+    const f=S.fp>=0?S.fp:S.fl;
+    if(f>=0){S.fa=f;S.fp=-1;}
+  }
+  if(s===0)S.fa=-1;
+
+  const sc=S.sec;
+  let pat;
+  if(S.phase==='intro')pat={rp:INTRO,tr:INTRO};
+  else if(S.phase==='end')pat={f2:ENDING,f1:ENDING,db:ENDING,rp:ENDING,tr:ENDING,tb:ENDING};
+  else pat={
+    f2:R.f2,f1:R.f1,
+    db:R.db[sc%R.db.length],
+    rp:R.rp[sc%R.rp.length],
+    tr:R.tr[sc%R.tr.length],
+    tb:R.tb[sc%R.tb.length],
+    tri:R.tri,blk:R.blk
+  };
+
+  const jitter=S.hum*.009;
+  ['f2','f1','db','rp','tr','tb','tri','blk'].forEach(id=>{
+    let ch;
+    if(S.fa>=0&&s>=12&&id!=='tri'&&id!=='blk'){
+      const F=FILLS[S.fa];
+      ch=({rp:F.r,tr:F.r,db:F.d,f1:F.f,f2:F.f,tb:F.t})[id][s-12];
+    }else ch=(pat[id]||'')[s];
+    if(!ch||ch==='.'||!isMusicianActive(id)||S.brk)return;
+    const v=({X:1,x:.66,r:.52,H:.92,L:.76,o:.88,s:.95,'+':.78})[ch]||.82;
+    const dt=(Math.random()-.5)*jitter;
+    triggerSound(id,ch,Math.max(C.currentTime,t+dt),v*(.9+Math.random()*.18));
+  });
+
+  if(S.brk||S.phase==='intro')return;
+
+  if(isMusicianActive('bass')){
+    const bStr=S.phase==='end'?ENDING.replace(/[Xx]/g,'1'):BASS_STYLES[S.bs].p[bar%2];
+    const ch=bStr[s];
+    if(ch&&ch!=='.')triggerSound('bass',ch,t,.92+Math.random()*.12);
+  }
+  if(isMusicianActive('gtr')){
+    const gStr=S.phase==='end'?ENDING:GTR_STYLES[S.gs].p[bar%2];
+    const ch=gStr[s];
+    if(ch&&ch!=='.')triggerSound('gtr',ch,t+(Math.random()-.5)*jitter*.6,.88+Math.random()*.14);
+  }
+}
+
+function sched(){
+  while(S.run&&nextT<C.currentTime+.12){
+    tick(nextT);
+    S.step++;
+    nextT+=60/S.bpm/4;
+  }
+}
+setInterval(()=>{if(C)sched()},24);
+
+function start(intro){
+  initAudio();
+  S.step=0;S.phase=intro?'intro':'verse';S.fa=-1;S.fp=-1;S.endP=false;
+  nextT=C.currentTime+.06;S.run=true;
+  syncTransportUI();
+}
+function stop(){
+  S.run=false;S.phase='verse';S.cb=0;S.fa=-1;S.endP=false;
+  syncTransportUI();
+}
+
+/* =========================================================================
+   4. ARTICULATED BRUSH-STROKE HUMANOID SVGs (OLODUM CALLIGRAPHIC STYLE)
+   ========================================================================= */
+function buildBrushFigureSVG(m){
+  // Expressive brush-stroke colors per musician echoing the Olodum flag & logo
+  const palettes={
+    f2:{body:'#009B5A',band:'#FDBD00',drum1:'#007A4D',drum2:'#FDBD00',drum3:'#E02B20',spark:'#FDBD00'},
+    f1:{body:'#FDBD00',band:'#E02B20',drum1:'#FDBD00',drum2:'#007A4D',drum3:'#E02B20',spark:'#E02B20'},
+    db:{body:'#E02B20',band:'#FDBD00',drum1:'#E02B20',drum2:'#FDBD00',drum3:'#007A4D',spark:'#FDBD00'},
+    rp:{body:'#F6F1E5',band:'#009B5A',drum1:'#FDBD00',drum2:'#111412',drum3:'#007A4D',spark:'#FDBD00'},
+    tr:{body:'#00A86B',band:'#F6F1E5',drum1:'#F6F1E5',drum2:'#E02B20',drum3:'#FDBD00',spark:'#F6F1E5'},
+    tb:{body:'#FDBD00',band:'#009B5A',drum1:'#E02B20',drum2:'#FDBD00',drum3:'#007A4D',spark:'#E02B20'},
+    tri:{body:'#FDBD00',band:'#E02B20',drum1:'#FDBD00',drum2:'#F6F1E5',drum3:'#007A4D',spark:'#FDBD00'},
+    blk:{body:'#009B5A',band:'#E02B20',drum1:'#E02B20',drum2:'#FDBD00',drum3:'#111412',spark:'#00A86B'},
+    bass:{body:'#FDBD00',band:'#009B5A',drum1:'#007A4D',drum2:'#FDBD00',drum3:'#E02B20',spark:'#FDBD00'},
+    gtr:{body:'#E02B20',band:'#FDBD00',drum1:'#FDBD00',drum2:'#E02B20',drum3:'#007A4D',spark:'#FDBD00'}
+  };
+  const c=palettes[m.id];
+
+  // Unique brush instrument geometry for each performer
+  let instSVG='';
+  if(m.id==='f2'||m.id==='f1'||m.id==='db'){
+    const r=m.id==='f2'?32:m.id==='f1'?29:25;
+    const h=m.id==='f2'?44:m.id==='f1'?40:34;
+    instSVG=`
+      <g class="p-inst">
+        <path d="M${80-r} 102 C${80-r} 93,${80+r} 93,${80+r} 102 L${80+r-2} ${102+h} C${80+r-2} ${111+h},${80-r+2} ${111+h},${80-r+2} ${102+h} Z" fill="${c.drum1}" stroke="var(--fg)" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M${80-r+1} ${102+h*.34} Q80 ${108+h*.34} ${80+r-1} ${102+h*.34}" stroke="${c.drum2}" stroke-width="8" stroke-linecap="round"/>
+        <path d="M${80-r+2} ${102+h*.68} Q80 ${108+h*.68} ${80+r-2} ${102+h*.68}" stroke="${c.drum3}" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="80" cy="102" rx="${r}" ry="8.5" fill="var(--cream)" stroke="var(--fg)" stroke-width="4"/>
+        <!-- Mini brushed peace emblem on drum head -->
+        <circle cx="80" cy="102" r="5" fill="none" stroke="#111" stroke-width="1.6"/>
+        <path d="M80 97v10M80 102l-3.5 3.5M80 102l3.5 3.5" stroke="#111" stroke-width="1.4" stroke-linecap="round"/>
+      </g>`;
+  }else if(m.id==='rp'||m.id==='tr'){
+    const tilt=m.id==='rp'?-14:4;
+    const h=m.id==='rp'?26:16;
+    instSVG=`
+      <g class="p-inst" transform="rotate(${tilt} 80 112)">
+        <path d="M56 104 C56 97,104 97,104 104 L103 ${104+h} C103 ${111+h},57 ${111+h},57 ${104+h} Z" fill="${c.drum1}" stroke="var(--fg)" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M57 ${104+h*.52} Q80 ${109+h*.52} 103 ${104+h*.52}" stroke="${c.drum2}" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="80" cy="104" rx="24" ry="7" fill="var(--cream)" stroke="var(--fg)" stroke-width="3.8"/>
+      </g>`;
+  }else if(m.id==='tb'){
+    instSVG=`
+      <g class="p-inst">
+        <path d="M62 96 L70 158 C73 163,87 163,90 158 L98 96 Z" fill="${c.drum1}" stroke="var(--fg)" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M65 117 Q80 122 95 117" stroke="${c.drum2}" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M68 138 Q80 142 92 138" stroke="${c.drum3}" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="80" cy="96" rx="18" ry="6" fill="var(--cream)" stroke="var(--fg)" stroke-width="3.8"/>
+      </g>`;
+  }else if(m.id==='tri'){
+    instSVG=`
+      <g class="p-inst">
+        <path class="tri-shape" d="M80 78 L104 124 L56 124 Z" fill="none" stroke="${c.drum1}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="tri-shape" d="M80 78 L104 124 L56 124 Z" fill="none" stroke="var(--fg)" stroke-width="2" stroke-dasharray="14 8" opacity=".6"/>
+        <g class="agogo-shape" opacity="0">
+          <path d="M62 118 L74 86 C78 82,84 82,87 88 L98 118" fill="none" stroke="${c.drum1}" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M55 112 L68 122 L63 130 L50 120 Z" fill="${c.drum1}" stroke="var(--fg)" stroke-width="3.2"/>
+          <path d="M92 110 L107 118 L103 128 L88 120 Z" fill="${c.drum3}" stroke="var(--fg)" stroke-width="3.2"/>
+        </g>
+      </g>`;
+  }else if(m.id==='blk'){
+    instSVG=`
+      <g class="p-inst">
+        <path d="M54 98 C64 94,96 94,106 98 L104 122 C94 126,66 126,56 122 Z" fill="${c.drum1}" stroke="var(--fg)" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M62 110 H98" stroke="${c.drum2}" stroke-width="5.5" stroke-linecap="round"/>
+      </g>`;
+  }else if(m.id==='bass'){
+    instSVG=`
+      <g class="p-inst">
+        <!-- Electric Bass body & long neck -->
+        <path d="M54 114 C44 106,46 92,59 94 C66 95,72 100,76 105 C83 112,81 128,67 132 C55 135,46 124,54 114 Z" fill="${c.drum1}" stroke="var(--fg)" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M72 106 L124 62" stroke="${c.drum2}" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M72 106 L124 62" stroke="var(--fg)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M122 57 L133 65 L129 70 L118 62 Z" fill="${c.drum3}" stroke="var(--fg)" stroke-width="2.8"/>
+        <circle cx="63" cy="114" r="4.5" fill="${c.drum2}"/>
+      </g>`;
+  }else if(m.id==='gtr'){
+    instSVG=`
+      <g class="p-inst">
+        <!-- Guitarra Baiana / Afro-Reggae Guitar -->
+        <path d="M56 116 C45 108,48 94,61 97 C68 99,73 103,77 108 C83 115,80 128,67 130 C56 132,49 124,56 116 Z" fill="${c.drum1}" stroke="var(--fg)" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M73 108 L119 69" stroke="${c.drum2}" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M73 108 L119 69" stroke="var(--fg)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M117 64 L128 71 L124 76 L114 69 Z" fill="${c.drum3}" stroke="var(--fg)" stroke-width="2.6"/>
+        <circle cx="64" cy="114" r="5" fill="${c.drum3}" stroke="var(--fg)" stroke-width="2"/>
+      </g>`;
+  }
+
+  // Arms & sticks tailored to instrument type
+  const hasLeftStick=(m.id==='db'||m.id==='tr'||m.id==='rp');
+  const hasRightStick=(m.id!=='tb'&&m.id!=='bass'&&m.id!=='gtr');
+  const isString=(m.id==='bass'||m.id==='gtr');
+
+  const leftArmSVG=isString
+    ? `<path d="M62 74 C52 88,52 102,64 112" stroke="${c.body}" stroke-width="10" stroke-linecap="round" fill="none"/>
+       <circle cx="65" cy="113" r="5.5" fill="var(--fg)"/>`
+    : `<path d="M60 72 C42 80,38 96,58 102" stroke="${c.body}" stroke-width="10" stroke-linecap="round" fill="none"/>
+       ${hasLeftStick?'<path d="M58 102 L74 96" stroke="var(--cream)" stroke-width="4.2" stroke-linecap="round"/><circle cx="75" cy="95" r="4" fill="var(--gold)"/>':'<circle cx="60" cy="102" r="5.5" fill="var(--fg)"/>'}`;
+
+  const rightArmSVG=isString
+    ? `<path d="M98 74 C109 78,112 78,104 82" stroke="${c.body}" stroke-width="10" stroke-linecap="round" fill="none"/>
+       <circle cx="102" cy="83" r="5.5" fill="var(--fg)"/>`
+    : `<path d="M100 72 C118 80,122 96,102 102" stroke="${c.body}" stroke-width="10" stroke-linecap="round" fill="none"/>
+       ${hasRightStick?'<path d="M102 102 L85 95" stroke="var(--cream)" stroke-width="4.5" stroke-linecap="round"/><circle cx="84" cy="94" r="4.5" fill="var(--red)"/>':'<circle cx="100" cy="102" r="5.5" fill="var(--fg)"/>'}`;
+
+  return `
+  <svg class="figure-svg" viewBox="0 0 160 186" fill="none" aria-hidden="true">
+    <!-- Ground shadow pulse -->
+    <ellipse class="p-shadow" cx="80" cy="172" rx="44" ry="8" fill="rgba(0,0,0,.32)"/>
+
+    <!-- Expressive Olodum brush energy burst on hits -->
+    <g class="p-burst" opacity="0">
+      <path d="M24 72 C16 62,18 52,26 44" stroke="${c.spark}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M136 72 C144 62,142 52,134 44" stroke="${c.spark}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M36 32 L46 42 M124 32 L114 42 M80 10 L80 22" stroke="${c.band}" stroke-width="4.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Legs (grounded in Roda Banto rhythm) -->
+    <g class="p-legs">
+      <path d="M70 124 C63 144,58 158,52 170" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round"/>
+      <path d="M90 124 C97 144,102 158,108 170" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Whole Upper Body Group (sways with pulse) -->
+    <g class="p-body">
+      <!-- Expressive Brush Torso -->
+      <path d="M62 66 C56 90,59 112,68 128 L92 128 C101 112,104 90,98 66 C88 61,72 61,62 66 Z" fill="${c.body}" stroke="var(--fg)" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Sash / Strap -->
+      <path d="M64 68 C74 86,88 96,98 112" stroke="${c.band}" stroke-width="5.5" stroke-linecap="round"/>
+
+      <!-- Head & Brush Crown/Headband -->
+      <g class="p-head">
+        <path d="M65 40 C63 24,74 16,81 17 C92 18,98 28,95 42 C92 52,70 53,65 40 Z" fill="var(--fg)"/>
+        <!-- Painted Olodum Headband -->
+        <path d="M65 30 Q80 25 96 31" stroke="${c.band}" stroke-width="6" stroke-linecap="round"/>
+        <!-- Joyful minimalist eye/smile glint -->
+        <circle cx="75" cy="38" r="2" fill="var(--bg)"/>
+        <circle cx="86" cy="38" r="2" fill="var(--bg)"/>
+        <path d="M76 44 Q80.5 48 85 44" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Instrument in front of torso -->
+      ${instSVG}
+
+      <!-- Articulated Left & Right Arms -->
+      <g class="p-arm-l">${leftArmSVG}</g>
+      <g class="p-arm-r">${rightArmSVG}</g>
+    </g>
+  </svg>`;
+}
+
+/* =========================================================================
+   5. STAGE CONSTRUCTION & DIRECT CLICK INTERACTION
+   ========================================================================= */
+const rigs={};
+
+function buildStage(){
+  const stage=$('#stage');
+  stage.innerHTML='';
+  BAND.forEach(m=>{
+    const card=document.createElement('div');
+    card.className='musician';
+    card.tabIndex=0;
+    card.setAttribute('role','button');
+    card.setAttribute('aria-pressed',String(!!ON[m.id]));
+    card.style.setProperty('--m-accent',m.accent);
+
+    const styleBar=m.isBass?`
+      <div class="style-bar" data-no-toggle>
+        <button class="style-arrow" data-bs="-1" type="button" aria-label="Levada de baixo anterior">◀</button>
+        <span class="style-name" id="bsLab"></span>
+        <button class="style-arrow" data-bs="1" type="button" aria-label="Próxima levada de baixo">▶</button>
+      </div>`
+    :m.isGtr?`
+      <div class="style-bar" data-no-toggle>
+        <button class="style-arrow" data-gs="-1" type="button" aria-label="Levada de guitarra anterior">◀</button>
+        <span class="style-name" id="gsLab"></span>
+        <button class="style-arrow" data-gs="1" type="button" aria-label="Próxima levada de guitarra">▶</button>
+      </div>`:'';
+
+    card.innerHTML=`
+      <div class="m-top">
+        <span class="m-status"><span class="m-led"></span><span class="m-st-txt">ATIVO</span></span>
+        <span class="m-tools">
+          <span class="m-key">${m.key}</span>
+          <button class="m-solo" data-solo="${m.id}" type="button" title="Solar ${m.n}">S</button>
+        </span>
+      </div>
+      <div class="figure-wrap">${buildBrushFigureSVG(m)}</div>
+      <div class="m-name">${m.n}</div>
+      <div class="m-role">${m.role}</div>
+      ${styleBar}
+    `;
+
+    card.addEventListener('click',e=>{
+      const soloBtn=e.target.closest('[data-solo]');
+      if(soloBtn){
+        e.stopPropagation();
+        toggleSolo(m.id);
+        return;
+      }
+      const bsBtn=e.target.closest('[data-bs]');
+      if(bsBtn){
+        e.stopPropagation();
+        S.bs=(S.bs+(+bsBtn.dataset.bs)+BASS_STYLES.length)%BASS_STYLES.length;
+        if(!ON.bass){ON.bass=1;S.solo=null;}
+        syncBandUI();
+        auditionMusician('bass');
+        return;
+      }
+      const gsBtn=e.target.closest('[data-gs]');
+      if(gsBtn){
+        e.stopPropagation();
+        S.gs=(S.gs+(+gsBtn.dataset.gs)+GTR_STYLES.length)%GTR_STYLES.length;
+        if(!ON.gtr){ON.gtr=1;S.solo=null;}
+        syncBandUI();
+        auditionMusician('gtr');
+        return;
+      }
+      if(e.target.closest('[data-no-toggle]'))return;
+      if(e.shiftKey){toggleSolo(m.id);return;}
+      toggleMusician(m.id);
+    });
+
+    card.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        if(e.target!==card)return;
+        e.preventDefault();
+        toggleMusician(m.id);
+      }
+    });
+
+    stage.appendChild(card);
+
+    rigs[m.id]={
+      card,
+      stTxt:card.querySelector('.m-st-txt'),
+      soloBtn:card.querySelector('.m-solo'),
+      body:card.querySelector('.p-body'),
+      head:card.querySelector('.p-head'),
+      armL:card.querySelector('.p-arm-l'),
+      armR:card.querySelector('.p-arm-r'),
+      inst:card.querySelector('.p-inst'),
+      burst:card.querySelector('.p-burst'),
+      shadow:card.querySelector('.p-shadow'),
+      triShape:card.querySelectorAll('.tri-shape'),
+      agogoShape:card.querySelector('.agogo-shape'),
+      energy:0,vel:0,side:1,pitch:5,kind:'o'
+    };
+  });
+}
+
+function toggleMusician(id){
+  initAudio();
+  if(S.solo){
+    if(S.solo===id)S.solo=null;
+    else{S.solo=null;ON[id]=1;}
+  }else{
+    ON[id]=ON[id]?0:1;
+  }
+  syncBandUI();
+  if(isMusicianActive(id)&&!S.run)auditionMusician(id);
+}
+
+function toggleSolo(id){
+  initAudio();
+  S.solo=S.solo===id?null:id;
+  syncBandUI();
+  if(S.solo&&!S.run)auditionMusician(id);
+}
+
+function auditionMusician(id){
+  initAudio();
+  const R=RIT[S.rit];
+  const map={f2:'X',f1:'X',db:'X',rp:'X',tr:'r',tb:'o',tri:R.agogo?'H':'o',blk:'X',bass:'1',gtr:'X'};
+  triggerSound(id,map[id]||'X',C.currentTime+.01,.92);
+}
+
+function syncBandUI(){
+  const R=RIT[S.rit];
+  BAND.forEach(m=>{
+    const r=rigs[m.id];
+    const act=isMusicianActive(m.id);
+    r.card.classList.toggle('active',act);
+    r.card.classList.toggle('muted',!act);
+    r.card.setAttribute('aria-pressed',String(act));
+    r.stTxt.textContent=S.solo===m.id?'SOLO':act?'NA RODA':'PAUSA';
+    r.soloBtn.classList.toggle('on',S.solo===m.id);
+  });
+  // Switch Triângulo / Agogô visual when Ijexá is selected
+  if(rigs.tri){
+    const isAg=!!R.agogo;
+    rigs.tri.triShape.forEach(el=>el.setAttribute('opacity',isAg?'0':'1'));
+    rigs.tri.agogoShape.setAttribute('opacity',isAg?'1':'0');
+    rigs.tri.card.querySelector('.m-name').textContent=isAg?'Agogô':'Triângulo';
+  }
+  if($('#bsLab'))$('#bsLab').textContent=BASS_STYLES[S.bs].n;
+  if($('#gsLab'))$('#gsLab').textContent=GTR_STYLES[S.gs].n;
+}
+
+/* =========================================================================
+   6. REPERTOIRE, PLACARD, SANKOFA WHEEL & TRANSPORT UI
+   ========================================================================= */
+function chordName(c){
+  const idx=((S.K+c.r)%12+12)%12;
+  const suf=c.q==='m'?'m':c.q==='7'?'7':c.q==='M7'?'7M':'';
+  return KEYNAMES[idx]+suf;
+}
+
+function renderRepertoire(){
+  const box=$('#rit');
+  box.innerHTML='';
+  RIT.forEach((r,i)=>{
+    if(S.filter!=='ALL'&&r.src!==S.filter)return;
+    const btn=document.createElement('button');
+    btn.className='rit-card'+(S.rit===i?' on':'');
+    btn.dataset.src=r.src;
+    btn.type='button';
+    btn.innerHTML=`
+      <strong>${r.n}</strong>
+      <div class="rit-meta">
+        <span>♩ ${r.b}</span>
+        <span class="rit-badge">${r.src}</span>
+      </div>`;
+    btn.onclick=()=>selectRhythm(i);
+    box.appendChild(btn);
+  });
+}
+
+function selectRhythm(i){
+  S.rit=i;
+  const r=RIT[i];
+  S.bpm=r.b;S.K=r.key;S.pr=r.pr;S.bs=r.bs;S.gs=r.gs;
+  ON.tri=r.triOn?1:0;
+  ON.blk=r.blkOn?1:0;
+  $('#bpm').value=r.b;$('#bv').textContent=r.b;
+  $('#key').value=String(r.key);
+  $('#prg').value=String(r.pr);
+  renderRepertoire();
+  updatePlacard();
+  syncBandUI();
+  updateClaveVisuals();
+}
+
+function updatePlacard(){
+  const r=RIT[S.rit];
+  $('#pEyebrow').innerHTML=`<span>${r.src}</span> · <span>${r.au}</span> · <span>♩ = ${S.bpm} BPM</span>`;
+  $('#pTitle').textContent=r.n;
+  $('#pDesc').textContent=r.desc;
+  const strip=$('#chordStrip');
+  const pr=PROG[S.pr];
+  strip.innerHTML=pr.c.map((c,idx)=>`<span class="chord-pill${idx===curBar&&S.run?' now':''}" data-bar="${idx}">${chordName(c)}</span>`).join('')+
+    `<span class="clave-label">${r.clvTxt}</span>`;
+  $('#cwChord').textContent=chordName(pr.c[curBar%4]);
+}
+
+// Build 16-step linear pulse bar & circular Sankofa wheel
+const linearDots=[],wheelDots=[];
+function buildMeters(){
+  const dotsEl=$('#dots');
+  const cwEl=$('#cwDots');
+  dotsEl.innerHTML='';cwEl.innerHTML='';
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div');
+    d.className='p-step';
+    dotsEl.appendChild(d);
+    linearDots.push(d);
+
+    const ang=(i/16)*Math.PI*2-Math.PI/2;
+    const x=60+Math.cos(ang)*46;
+    const y=60+Math.sin(ang)*46;
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x.toFixed(1));
+    c.setAttribute('cy',y.toFixed(1));
+    c.setAttribute('r',i%4===0?'4.2':'3.1');
+    c.setAttribute('class','cw-step');
+    cwEl.appendChild(c);
+    wheelDots.push(c);
+  }
+}
+
+function updateClaveVisuals(){
+  const clv=RIT[S.rit].clv;
+  for(let i=0;i<16;i++){
+    const isClv=clv[i]&&clv[i]!=='.';
+    linearDots[i].classList.toggle('clave',isClv);
+    wheelDots[i].classList.toggle('clave',isClv);
+  }
+}
+
+function syncTransportUI(){
+  const st=$('#btnStart');
+  st.textContent=S.run?'■ Parar':'▶ Tocar';
+  st.classList.toggle('on',S.run);
+  $('#btnBrk').classList.toggle('on',S.brk);
+  $('#btnEnd').classList.toggle('on',S.endP||S.phase==='end');
+  $$('[data-sec]').forEach(b=>b.classList.toggle('on',+b.dataset.sec===S.sec));
+  $$('[data-fill]').forEach(b=>{
+    const v=+b.dataset.fill;
+    b.classList.toggle('on',S.fp===v||S.fl===v||S.fa===v);
+  });
+}
+
+/* =========================================================================
+   7. FREE PLAY PADS + KEYBOARD + WEB MIDI
+   ========================================================================= */
+const FREE_PADS=[
+  {id:'hf2',n:'Fundo II',v:['f2','X'],key:'z'},
+  {id:'hf1',n:'Fundo I',v:['f1','X'],key:'x'},
+  {id:'hdb',n:'Dobrado',v:['db','X'],key:'c'},
+  {id:'hrp',n:'Repique',v:['rp','X'],key:'v'},
+  {id:'htr',n:'Tarol',v:['tr','r'],key:'a'},
+  {id:'hto',n:'Timbal Aberto',v:['tb','o'],key:'s'},
+  {id:'hts',n:'Timbal Slap',v:['tb','s'],key:'d'},
+  {id:'htb',n:'Timbal Grave',v:['tb','+'],key:'f'},
+  {id:'ht1',n:'Triângulo / Agogô',v:['tri','H'],key:'g'},
+  {id:'hbl',n:'Bloco',v:['blk','X'],key:'h'},
+  {id:'hba',n:'Baixo Nota',v:['bass','1'],key:'j'},
+  {id:'hgc',n:'Guitarra Acorde',v:['gtr','X'],key:'k'}
+];
 const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const nn=n=>n<0?'--':NN[n%12]+(Math.floor(n/12)-1);
-let saved={};try{saved=JSON.parse(localStorage.getItem('tambook-map2')||'{}')}catch(e){}
-P.forEach((p,i)=>{const s=saved[p.id]||[];p.note=s[0]??36+i;p.key=s[1]??KEYS[i];if(s[2])p.m=s[2]});
-function save(){try{const o={};P.forEach(p=>o[p.id]=[p.note,p.key,p.m]);localStorage.setItem('tambook-map2',JSON.stringify(o))}catch(e){}}
-P.filter(p=>p.k=='layer'&&p.m=='T').forEach(p=>L[p.v]=0);
 
-const root=$('#pads');let grp='';
-P.forEach(p=>{if(p.g!=grp){grp=p.g;root.insertAdjacentHTML('beforeend','<h2>'+grp+'</h2><div class="grid"></div>')}
-const el=document.createElement('div');el.className='pad';el.tabIndex=0;p.el=el;
-const ico=p.ic?'<svg class="ic" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+IC[p.ic]+'</svg>':'';
-el.innerHTML='<span class="c">'+(p.m?'<u data-m>'+p.m+'</u>':'')+'<u data-l title="Reatribuir">◎</u></span>'+ico+'<b>'+p.n+'</b><i></i>';
-root.lastElementChild.appendChild(el);
-p.lab=()=>{el.querySelector('i').textContent=p.key.toUpperCase()+' · '+nn(p.note);const m=el.querySelector('[data-m]');if(m)m.textContent=p.m};p.lab();
-el.addEventListener('pointerdown',e=>{
-if(e.target.closest('[data-m]')){p.m=p.m=='L'?'T':'L';if(p.k=='layer')L[p.v]=p.m=='L'?1:0;p.lab();save();return}
-if(e.target.closest('[data-l]')){S.learn=p;ms('Aperte uma tecla MIDI ou do teclado para "'+p.n+'"');return}
-el.setPointerCapture(e.pointerId);press(p,.9)});
-['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>rel(p)))});
+let savedMap={};
+try{savedMap=JSON.parse(localStorage.getItem('olodum-roda-map')||'{}')}catch(e){}
+FREE_PADS.forEach((p,i)=>{
+  const sv=savedMap[p.id]||[];
+  p.note=sv[0]??36+i;
+  p.key=sv[1]??p.key;
+});
+function saveMap(){
+  try{
+    const o={};FREE_PADS.forEach(p=>o[p.id]=[p.note,p.key]);
+    localStorage.setItem('olodum-roda-map',JSON.stringify(o));
+  }catch(e){}
+}
 
-function press(p,vel){init();const lt=p.m=='L';
-if(p.k=='hit'||p.k=='intro'||p.k=='end'){p.t0=performance.now();p.t1=p.t0+120}
-switch(p.k){
-case'start':if(lt)S.run?stop():start();else start();break;
-case'intro':if(!S.run)start(true);break;
-case'brk':S.brk=lt?!S.brk:true;break;
-case'end':if(S.run&&S.phase=='verse')S.endP=true;break;
-case'sec':if(!lt)S.ps=S.sec;S.sec=p.v;break;
-case'fill':if(lt)S.fl=S.fl==p.v?-1:p.v;else S.fp=p.v;break;
-case'layer':L[p.v]=lt?!L[p.v]:1;break;
-case'bass':if(lt)S.bp=S.bp==p.v?-1:p.v;else{S.bq=S.bp;S.bp=p.v}break;
-case'gtr':if(lt)S.gp=S.gp==p.v?-1:p.v;else{S.gq=S.gp;S.gp=p.v}break;
-case'hit':play(p.v[0],p.v[1],C.currentTime+.005,.5+vel*.6)}}
-function rel(p){if(p.m!='T')return;
-if(p.k=='start')stop();if(p.k=='brk')S.brk=false;if(p.k=='sec')S.sec=S.ps;if(p.k=='layer')L[p.v]=0;
-if(p.k=='bass')S.bp=S.bq;if(p.k=='gtr')S.gp=S.gq}
-const isOn=p=>!!({start:S.run,sec:S.sec==p.v,layer:L[p.v],brk:S.brk,fill:S.fl==p.v||S.fp==p.v||S.fa==p.v,end:S.endP||S.phase=='end',bass:S.bp==p.v,gtr:S.gp==p.v})[p.k];
+function buildFreePads(){
+  const wrap=$('#freePads');
+  wrap.innerHTML='';
+  FREE_PADS.forEach(p=>{
+    const el=document.createElement('div');
+    el.className='pad';el.tabIndex=0;p.el=el;
+    el.innerHTML=`<span class="c"><u data-l title="Reatribuir MIDI/Tecla">◎</u></span><b>${p.n}</b><i></i>`;
+    p.lab=()=>el.querySelector('i').textContent=p.key.toUpperCase()+' · '+nn(p.note);
+    p.lab();
+    el.addEventListener('pointerdown',e=>{
+      if(e.target.closest('[data-l]')){
+        S.learn=p;setMidiStatus('Pressione uma tecla MIDI ou do teclado para "'+p.n+'"');return;
+      }
+      fireFreePad(p,.95);
+    });
+    wrap.appendChild(el);
+  });
+}
 
-/* ---------- ritmos, tempo, volume, tom ---------- */
-RIT.forEach((r,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML=r.n+'<small>♩ = '+r.b+(r.tri?' · triângulo':'')+(r.blk?' · bloco':'')+'</small>';
-b.onclick=()=>{S.rit=i;S.bpm=r.b;$('#bpm').value=r.b;$('#bv').textContent=r.b;[...$('#rit').children].forEach((c,j)=>c.classList.toggle('on',i==j))};$('#rit').appendChild(b)});
-$('#rit').children[0].classList.add('on');
-KEYSEL.forEach(([n,k])=>$('#key').add(new Option(n+' menor',k,k==0,k==0)));
-PROG.forEach((g,i)=>$('#prg').add(new Option(g.n,i)));
-$('#key').onchange=e=>S.K=+e.target.value;$('#prg').onchange=e=>S.pr=+e.target.value;
-$('#bpm').oninput=e=>{S.bpm=+e.target.value;$('#bv').textContent=S.bpm};
-$('#vol').oninput=e=>{init();mg.gain.value=e.target.value/100};
-const dots=[];for(let i=0;i<16;i++){const d=document.createElement('i');dots.push(d);$('#dots').appendChild(d)}
-(function loop(){if(C)while(vis.length&&vis[0].t<=C.currentTime)cur=vis.shift().s;
-const n=performance.now();
-dots.forEach((d,i)=>d.classList.toggle('on',S.run&&i==cur));
-P.forEach(p=>{p.el.classList.toggle('on',isOn(p));p.el.classList.toggle('hit',n>=(p.t0||1e18)&&n<(p.t1||0));p.el.classList.toggle('learn',S.learn==p)});
-requestAnimationFrame(loop)})();
+function fireFreePad(p,vel){
+  initAudio();
+  const R=RIT[S.rit];
+  const ch=p.v[0]==='tri'?(R.agogo?'H':'o'):p.v[1];
+  triggerSound(p.v[0],ch,C.currentTime+.005,.55+vel*.55);
+  p.t0=performance.now();p.t1=p.t0+125;
+}
 
-/* ---------- teclado e MIDI ---------- */
-function assign(p,o){P.forEach(q=>{if(q!==p){if(o.note!=null&&q.note==o.note)q.note=-1;if(o.key&&q.key==o.key)q.key='·'}});
-Object.assign(p,o);P.forEach(q=>q.lab());save();ms('Atribuído: '+p.n)}
-addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.target.tagName=='SELECT')return;const k=e.key.toLowerCase();
-if(S.learn){if(k.length==1){assign(S.learn,{key:k});S.learn=null;e.preventDefault()}return}
-const p=P.find(q=>q.key==k);if(p){e.preventDefault();press(p,.9)}});
-addEventListener('keyup',e=>{const p=P.find(q=>q.key==e.key.toLowerCase());if(p)rel(p)});
-function ms(t){$('#ms').textContent=t}
-function mm(e){const[s,n,v]=e.data,c=s&240,on=c==144&&v>0;
-if(!on&&!(c==128||c==144))return;
-if(S.learn){if(on){assign(S.learn,{note:n});S.learn=null}return}
-const p=P.find(q=>q.note==n);if(!p)return;on?press(p,v/127):rel(p)}
-if(!navigator.requestMIDIAccess)ms('Web MIDI indisponível neste navegador. Use o teclado ou toque nos pads.');
-else navigator.requestMIDIAccess().then(a=>{const bind=()=>{const n=[];a.inputs.forEach(i=>{i.onmidimessage=mm;n.push(i.name)});
-ms(n.length?'MIDI conectado: '+n.join(', '):'Nenhum controlador MIDI encontrado. Conecte um; teclado e toque funcionam.')};a.onstatechange=bind;bind()})
-.catch(()=>ms('Acesso MIDI bloqueado. Abra esta página em aba própria e permita o MIDI; teclado e toque funcionam.'));
-</script></body></html>
+function setMidiStatus(t){$('#ms').textContent=t}
+function assignPad(p,o){
+  FREE_PADS.forEach(q=>{
+    if(q!==p){
+      if(o.note!=null&&q.note===o.note)q.note=-1;
+      if(o.key&&q.key===o.key)q.key='·';
+    }
+  });
+  Object.assign(p,o);FREE_PADS.forEach(q=>q.lab());saveMap();
+  setMidiStatus('Atribuído: '+p.n);
+}
+
+if(!navigator.requestMIDIAccess){
+  setMidiStatus('Web MIDI indisponível neste navegador · teclado e toque ativos.');
+}else{
+  navigator.requestMIDIAccess().then(acc=>{
+    const bind=()=>{
+      const names=[];
+      acc.inputs.forEach(inp=>{
+        names.push(inp.name);
+        inp.onmidimessage=e=>{
+          const[st,note,vel]=e.data,cmd=st&240,on=cmd===144&&vel>0;
+          if(!on)return;
+          if(S.learn){assignPad(S.learn,{note});S.learn=null;return;}
+          const p=FREE_PADS.find(q=>q.note===note);
+          if(p)fireFreePad(p,vel/127);
+        };
+      });
+      setMidiStatus(names.length?'MIDI: '+names.join(', '):'Nenhum MIDI conectado · teclado e toque ativos.');
+    };
+    acc.onstatechange=bind;bind();
+  }).catch(()=>setMidiStatus('MIDI bloqueado · teclado e toque ativos.'));
+}
+
+/* =========================================================================
+   8. 60 FPS GROOVE & BRUSH HUMANOID ANIMATION ENGINE
+   ========================================================================= */
+function animate(now){
+  const acNow=C?C.currentTime:0;
+
+  // Advance step/bar visuals synchronized with Web Audio clock
+  let barChanged=false;
+  while(vis.length&&vis[0].t<=acNow){
+    const ev=vis.shift();
+    curStep=ev.s;
+    if(ev.bar!==curBar){curBar=ev.bar;barChanged=true;}
+  }
+
+  // Consume scheduled audio hits into performer spring impulses
+  while(hitEvents.length&&hitEvents[0].t<=acNow+.012){
+    const h=hitEvents.shift();
+    const r=rigs[h.id];
+    if(r){
+      r.energy=Math.min(1.35,r.energy+(.65+h.v*.55));
+      r.side*=-1;
+      r.pitch=h.pitch;
+      r.kind=h.ch;
+    }
+  }
+
+  // Update linear pulse bar & Sankofa wheel
+  for(let i=0;i<16;i++){
+    const isNow=S.run&&i===curStep;
+    linearDots[i].classList.toggle('on',isNow);
+    wheelDots[i].classList.toggle('now',isNow);
+    wheelDots[i].setAttribute('r',isNow?'6.2':i%4===0?'4.2':'3.1');
+  }
+  $('#cwStep').textContent=S.run?`${Math.floor(curStep/4)+1} · ${(curStep%4)+1}`:'RODA';
+  if(barChanged||!S.run){
+    const pr=PROG[S.pr];
+    $('#cwChord').textContent=chordName(pr.c[curBar%4]);
+    $$('.chord-pill').forEach(el=>el.classList.toggle('now',S.run&&+el.dataset.bar===curBar));
+  }
+
+  // Continuous Roda Banto lateral groove sway synced to BPM
+  const beatPhase=(now/1000)*(S.bpm/60)*Math.PI;
+  const swayBase=S.run?Math.sin(beatPhase):Math.sin(now/1400)*.18;
+  const bounceBase=S.run?Math.abs(Math.sin(beatPhase)):0;
+
+  BAND.forEach((m,idx)=>{
+    const r=rigs[m.id];
+    r.energy*=.84;
+    if(r.energy<.004)r.energy=0;
+
+    const act=isMusicianActive(m.id);
+    const e=r.energy;
+    const phaseOff=idx*.38;
+    const sway=act?(S.run?Math.sin(beatPhase+phaseOff)*4.2:swayBase*2.4):0;
+    const bob=act?(S.run?bounceBase*3.2:0)+e*5.5:0;
+
+    // Upper body sway + knee dip
+    r.body.setAttribute('transform',`translate(${(sway*.65).toFixed(2)},${bob.toFixed(2)}) rotate(${(sway*.95).toFixed(2)},80,126)`);
+
+    // Head nod in the pocket
+    const headRot=act?sway*1.2+(e*11*r.side):0;
+    const headY=act?e*3.8:0;
+    r.head.setAttribute('transform',`translate(0,${headY.toFixed(2)}) rotate(${headRot.toFixed(2)},80,42)`);
+
+    // Instrument recoil / vibration
+    const instScale=1+e*.085;
+    r.inst.setAttribute('transform',`translate(80,112) scale(${instScale.toFixed(3)}) translate(-80,-112)`);
+
+    // Arms choreography tailored per instrument
+    if(m.isBass||m.isGtr){
+      // Left hand plucks/strums; right hand slides along neck with note pitch!
+      const strum=act?(e*(m.isGtr?36:24)*r.side):0;
+      const neckSlide=act?((r.pitch-5)*1.4):0;
+      r.armL.setAttribute('transform',`rotate(${strum.toFixed(1)},62,74)`);
+      r.armR.setAttribute('transform',`translate(${neckSlide.toFixed(1)},${(-neckSlide*.7).toFixed(1)}) rotate(${(e*8).toFixed(1)},98,74)`);
+    }else if(m.id==='tb'){
+      // Timbal expressive two-hand slap/open/bass dance
+      const lift=r.kind==='s'?-42:r.kind==='+'?14:-26;
+      const lAng=act?(r.side>0?e*lift:e*lift*.45):0;
+      const rAng=act?(r.side<0?-e*lift:-e*lift*.45):0;
+      r.armL.setAttribute('transform',`rotate(${lAng.toFixed(1)},60,72)`);
+      r.armR.setAttribute('transform',`rotate(${rAng.toFixed(1)},100,72)`);
+    }else if(m.id==='f2'||m.id==='f1'){
+      // Heavy mallet arc on downbeats / upbeats
+      const swing=act?(-e*44):0;
+      r.armR.setAttribute('transform',`rotate(${swing.toFixed(1)},100,72)`);
+      r.armL.setAttribute('transform',`rotate(${(e*14).toFixed(1)},60,72)`);
+    }else{
+      // Alternating rapid drumming arms (Dobrado, Repique, Tarol, Triângulo, Bloco)
+      const amp=m.id==='tr'||m.id==='rp'?34:38;
+      const lA=act?(r.side>0?e*amp:-e*10):0;
+      const rA=act?(r.side<0?-e*amp:e*10):0;
+      r.armL.setAttribute('transform',`rotate(${lA.toFixed(1)},60,72)`);
+      r.armR.setAttribute('transform',`rotate(${rA.toFixed(1)},100,72)`);
+    }
+
+    // Brush energy burst arcs
+    r.burst.setAttribute('opacity',Math.min(1,e*1.15).toFixed(2));
+    const bScale=.9+e*.18;
+    r.burst.setAttribute('transform',`translate(80,60) scale(${bScale.toFixed(3)}) translate(-80,-60)`);
+    r.shadow.setAttribute('rx',(44+e*8).toFixed(1));
+  });
+
+  // Update free pads hit state
+  FREE_PADS.forEach(p=>{
+    if(!p.el)return;
+    p.el.classList.toggle('hit',now>=(p.t0||1e18)&&now<(p.t1||0));
+    p.el.classList.toggle('learn',S.learn===p);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+/* =========================================================================
+   9. WIRING CONTROLS & KEYBOARD SHORTCUTS
+   ========================================================================= */
+function initApp(){
+  buildStage();
+  buildMeters();
+  buildFreePads();
+
+  KEYSEL.forEach(([n,v])=>$('#key').add(new Option(n,v,v===0,v===0)));
+  PROG.forEach((p,i)=>$('#prg').add(new Option(p.n,i)));
+
+  $('#key').onchange=e=>{S.K=+e.target.value;updatePlacard()};
+  $('#prg').onchange=e=>{S.pr=+e.target.value;updatePlacard()};
+  $('#bpm').oninput=e=>{S.bpm=+e.target.value;$('#bv').textContent=S.bpm;updatePlacard()};
+  $('#vol').oninput=e=>{if(mg)mg.gain.value=+e.target.value/100};
+  $('#hum').oninput=e=>{S.hum=+e.target.value/100};
+
+  // Repertoire source filters
+  $$('#filters .ftab').forEach(btn=>{
+    btn.onclick=()=>{
+      S.filter=btn.dataset.f;
+      $$('#filters .ftab').forEach(b=>b.classList.toggle('on',b===btn));
+      renderRepertoire();
+    };
+  });
+
+  // Transport buttons
+  $('#btnStart').onclick=()=>S.run?stop():start(false);
+  $('#btnIntro').onclick=()=>start(true);
+  $('#btnBrk').onclick=()=>{S.brk=!S.brk;syncTransportUI()};
+  $('#btnEnd').onclick=()=>{if(S.run&&S.phase==='verse'){S.endP=true;syncTransportUI();}};
+
+  $$('[data-sec]').forEach(b=>{
+    b.onclick=()=>{S.sec=+b.dataset.sec;syncTransportUI()};
+  });
+  $$('[data-fill]').forEach(b=>{
+    b.onclick=()=>{
+      const v=+b.dataset.fill;
+      if(!S.run)start(false);
+      S.fp=v;syncTransportUI();
+    };
+  });
+
+  // Theme switcher (Pelourinho Night <-> MoMA Gallery Daylight)
+  $('#themeBtn').onclick=()=>{
+    const root=document.documentElement;
+    const next=root.dataset.theme==='gallery'?'night':'gallery';
+    root.dataset.theme=next;
+    $('#themeBtn').textContent=next==='gallery'?'Pelourinho Noite':'Galeria Dia';
+  };
+
+  // Ensemble presets
+  $('#allOnBtn').onclick=()=>{
+    S.solo=null;BAND.forEach(m=>ON[m.id]=1);syncBandUI();
+  };
+  $('#percOnlyBtn').onclick=()=>{
+    S.solo=null;
+    BAND.forEach(m=>ON[m.id]=(m.isBass||m.isGtr)?0:1);
+    ON.tri=RIT[S.rit].triOn?1:0;ON.blk=RIT[S.rit].blkOn?1:0;
+    syncBandUI();
+  };
+  $('#bandFullBtn').onclick=()=>{
+    S.solo=null;
+    BAND.forEach(m=>ON[m.id]=1);
+    ON.tri=RIT[S.rit].triOn?1:0;ON.blk=RIT[S.rit].blkOn?1:0;
+    syncBandUI();
+  };
+
+  // Global keyboard controls
+  addEventListener('keydown',e=>{
+    if(e.repeat||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+    const k=e.key.toLowerCase();
+    if(S.learn){
+      if(k.length===1){assignPad(S.learn,{key:k});S.learn=null;e.preventDefault();}
+      return;
+    }
+    if(e.code==='Space'&&e.target.tagName!=='BUTTON'){
+      e.preventDefault();S.run?stop():start(false);return;
+    }
+    // 1-0 toggles musicians on stage
+    const m=BAND.find(x=>x.key===k);
+    if(m){e.preventDefault();toggleMusician(m.id);return;}
+    // Sections & Fills & Transport
+    if(k==='q'){S.sec=0;syncTransportUI();return;}
+    if(k==='w'){S.sec=1;syncTransportUI();return;}
+    if(k==='e'){S.sec=2;syncTransportUI();return;}
+    if(k==='r'){S.fp=0;syncTransportUI();return;}
+    if(k==='t'){S.fp=1;syncTransportUI();return;}
+    if(k==='y'){S.fp=2;syncTransportUI();return;}
+    if(k==='b'){S.brk=!S.brk;syncTransportUI();return;}
+    if(k==='i'){start(true);return;}
+    if(k==='n'&&S.run&&S.phase==='verse'){S.endP=true;syncTransportUI();return;}
+
+    const fp=FREE_PADS.find(q=>q.key===k);
+    if(fp){e.preventDefault();fireFreePad(fp,.95);}
+  });
+
+  selectRhythm(0);
+  syncTransportUI();
+  requestAnimationFrame(animate);
+}
+
+initApp();
+</script>
+</body>
+</html>
