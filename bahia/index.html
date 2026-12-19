@@ -3,16 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>BAHIA · Paisagem Rítmica — Jardim Sonoro</title>
-<meta name="description" content="Instalação artística interativa de ritmos baianos: Samba-Reggae, Pixote, Tamanquinho, Samba Afro, Ijexá, Samba de Roda, Pagodão, Samba Duro, Fricote e mais. Turminha de 10 músicos abstratos interativos, Fender Bass, guitarra quente e reverb Lexicon de números primos.">
+<meta name="description" content="Experiência artística interativa de ritmos baianos inspirada em Paisagem Sonora: 10 músicos abstratos, heurística de combinação entre percussão, Fender Bass e guitarra, auto-arranjo vivo e simulação otimizada de bateria coletiva (Bloco 24×).">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Piazzolla:ital,opsz,wght@0,8..30,400;1,8..30,400;1,8..30,600&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* =========================================================================
-   JARDIMSONORO.COM/BAHIA — CONTEMPORARY GALLERY ART PALETTE × LOW-POLY
-   Ultramarine Cobalt · Terracotta Coral · Atlantic Teal · Saffron · Orchid
-   ========================================================================= */
 :root{
   --cobalt:#2447D8;
   --coral:#E6523A;
@@ -20,46 +16,43 @@
   --saffron:#EDA624;
   --orchid:#C9467C;
   --periwinkle:#7B74F2;
-  --plum:#231D36;
   --ink:#14161B;
-  --plaster:#F6F3EC;
+  --plaster:#F6F2E9;
 
-  /* Theme 1: ATELIER (Galeria Moderna · Papel Algodão & Pigmentos Contemporâneos) */
-  --bg:#F6F3EC;
+  --bg:#F6F2E9;
   --fg:#14161B;
   --muted:rgba(20,22,27,.56);
   --hairline:rgba(20,22,27,.13);
-  --glass:rgba(255,253,249,.76);
-  --glass-hi:rgba(255,254,251,.94);
-  --facet-1:rgba(36,71,216,.09);
-  --facet-2:rgba(230,82,58,.09);
-  --facet-3:rgba(14,155,136,.10);
-  --facet-4:rgba(201,70,124,.08);
-  --facet-5:rgba(237,166,36,.12);
-  --stage-plane:rgba(36,71,216,.045);
+  --glass:rgba(255,252,246,.72);
+  --glass-hi:rgba(255,253,249,.92);
+  --facet-1:rgba(36,71,216,.10);
+  --facet-2:rgba(230,82,58,.10);
+  --facet-3:rgba(14,155,136,.11);
+  --facet-4:rgba(201,70,124,.09);
+  --facet-5:rgba(237,166,36,.14);
+  --stage-plane:rgba(36,71,216,.05);
   color-scheme:light;
 }
 :root[data-theme="noite"]{
-  /* Theme 2: PALCO NOITE (Índigo Profundo & Pigmentos Luminosos) */
-  --cobalt:#5578FF;
-  --coral:#FF6B54;
+  --cobalt:#5A7DFF;
+  --coral:#FF6E57;
   --teal:#22D3B8;
-  --saffron:#FFC045;
-  --orchid:#E96BA0;
+  --saffron:#FFC34D;
+  --orchid:#EC6CA3;
   --periwinkle:#A29BFF;
 
-  --bg:#0E111A;
-  --fg:#F4F1EA;
-  --muted:rgba(244,241,234,.58);
+  --bg:#0C101A;
+  --fg:#F4F0E7;
+  --muted:rgba(244,240,231,.58);
   --hairline:rgba(162,155,255,.20);
-  --glass:rgba(20,25,38,.74);
-  --glass-hi:rgba(26,32,48,.92);
-  --facet-1:rgba(85,120,255,.14);
-  --facet-2:rgba(255,107,84,.12);
-  --facet-3:rgba(34,211,184,.12);
-  --facet-4:rgba(233,107,160,.12);
-  --facet-5:rgba(255,192,69,.11);
-  --stage-plane:rgba(85,120,255,.08);
+  --glass:rgba(18,23,36,.72);
+  --glass-hi:rgba(24,30,46,.90);
+  --facet-1:rgba(90,125,255,.15);
+  --facet-2:rgba(255,110,87,.13);
+  --facet-3:rgba(34,211,184,.13);
+  --facet-4:rgba(236,108,163,.13);
+  --facet-5:rgba(255,195,77,.12);
+  --stage-plane:rgba(90,125,255,.09);
   color-scheme:dark;
 }
 
@@ -69,24 +62,26 @@ html,body{
   font:400 14px/1.4 'Space Mono',ui-monospace,monospace;
   -webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;
   touch-action:manipulation;overflow-x:hidden;
-  transition:background .35s ease,color .35s ease;
+  transition:background .38s ease,color .38s ease;
 }
 
-/* Soft gallery paper grain + atmospheric ambient washes */
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 65% 50% at 14% 12%,var(--facet-1),transparent 65%),
-    radial-gradient(ellipse 58% 50% at 88% 16%,var(--facet-4),transparent 62%),
-    radial-gradient(ellipse 70% 55% at 50% 90%,var(--facet-3),transparent 68%);
+    radial-gradient(ellipse 68% 52% at 10% 8%,var(--facet-1),transparent 64%),
+    radial-gradient(ellipse 56% 52% at 90% 14%,var(--facet-4),transparent 60%),
+    radial-gradient(ellipse 65% 48% at 22% 72%,var(--facet-5),transparent 65%),
+    radial-gradient(ellipse 72% 55% at 78% 90%,var(--facet-3),transparent 66%);
 }
 body::after{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.045;
-  background-image:radial-gradient(var(--fg) .6px,transparent .6px);
-  background-size:20px 20px;
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.048;
+  background-image:
+    radial-gradient(var(--fg) .65px,transparent .65px),
+    radial-gradient(var(--cobalt) .45px,transparent .45px);
+  background-size:20px 20px,34px 34px;
+  background-position:0 0,11px 17px;
 }
 
-/* Full-viewport Low-Poly Abstract Sculpture Backdrop */
 .poly-sky{
   position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;
   will-change:transform;
@@ -94,46 +89,60 @@ body::after{
 
 .wrap{
   position:relative;z-index:2;max-width:1380px;margin:0 auto;
-  padding:14px clamp(10px,2.5vw,28px) 60px;
+  padding:14px clamp(10px,2.5vw,28px) 64px;
 }
 
-/* =========================================================================
-   MINIMAL ART-GALLERY TOP BAR
-   ========================================================================= */
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:6px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:4px;
 }
-.brand{display:flex;align-items:center;gap:11px}
-.brand-gem{width:34px;height:34px;flex:none;display:block}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-gem{width:38px;height:38px;flex:none;display:block}
+.brand-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .brand-name{
-  font:800 clamp(22px,3vw,32px)/.9 'Syne',sans-serif;letter-spacing:-.04em;
+  font:800 clamp(24px,3.2vw,34px)/.88 'Syne',sans-serif;letter-spacing:-.045em;
 }
 .brand-name span{color:var(--coral)}
+.brand-poet{
+  font:italic 400 14px/1 'Piazzolla',Georgia,serif;color:var(--muted);
+}
 .brand-url{
-  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  display:inline-block;margin-left:10px;
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  display:inline-block;opacity:.75;
 }
 .top-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .chip-btn{
   appearance:none;border:1.5px solid var(--hairline);background:var(--glass-hi);color:var(--fg);
-  font:700 10px/1 'Space Mono',monospace;letter-spacing:.09em;text-transform:uppercase;
+  font:700 10px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
   padding:8px 13px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);
-  transition:transform .14s,background .16s,color .16s,border-color .16s;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:transform .14s,background .18s,color .18s,border-color .18s,box-shadow .18s;
 }
-.chip-btn:hover{transform:translateY(-1px);background:var(--cobalt);color:#FFF;border-color:var(--cobalt)}
+.chip-btn:hover{transform:translateY(-1px);border-color:var(--cobalt);color:var(--cobalt)}
 .chip-btn.solid{background:var(--fg);color:var(--bg);border-color:transparent}
+.chip-btn.solid:hover{background:var(--cobalt);color:#FFF}
 
-/* =========================================================================
-   TOP HERO: A TURMINHA DE 10 MÚSICOS ABSTRATOS (VISÍVEIS & INTERATIVOS)
-   Explicit box dimensions -> 100% Safari/Chrome/Firefox safe (zero collapse!)
-   ========================================================================= */
+.chip-btn.bloco-btn{border-color:rgba(230,82,58,.45)}
+.chip-btn.bloco-btn i{
+  width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block;
+  transition:.18s;
+}
+.chip-btn.bloco-btn.on{
+  background:var(--coral);color:#FFF;border-color:var(--coral);
+  box-shadow:0 6px 20px rgba(230,82,58,.36);
+}
+.chip-btn.bloco-btn.on i{background:#FFF;box-shadow:0 0 8px #FFF}
+
 .crowd-stage{
-  position:relative;width:100%;height:clamp(370px,46vw,505px);
+  position:relative;width:100%;height:clamp(378px,47vw,515px);
   margin:0 0 14px;overflow:visible;
 }
 .stage-backdrop{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible;
+}
+.sound-canvas{
+  position:absolute;inset:-18px -10px;width:calc(100% + 20px);height:calc(100% + 36px);
+  pointer-events:none;z-index:1;
 }
 
 .actor{
@@ -147,24 +156,33 @@ body::after{
   transition:filter .24s ease,opacity .24s ease;
 }
 .actor:hover{z-index:30 !important}
-.actor:hover .actor-art{transform:translateY(-5px) scale(1.06)}
+.actor:hover .actor-art{transform:translateY(-6px) scale(1.06)}
 .actor:focus-visible .actor-tag{outline:2.5px solid var(--cobalt);outline-offset:2px}
 
-/* Explicit aspect-ratio container prevents any WebKit/Safari SVG height collapse */
 .actor-art{
   position:relative;width:100%;aspect-ratio:160 / 188;
   transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .25s ease,filter .25s ease;
 }
+.actor-echo{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  opacity:0;transform:translate(-14px,-8px) scale(.88);
+  transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1);
+  filter:blur(.4px);
+}
+.actor-echo.e2{transform:translate(15px,-10px) scale(.86)}
+.crowd-stage.bloco-on .actor.active .actor-echo{opacity:.24}
+.crowd-stage.bloco-on .actor.active .actor-echo.e2{opacity:.19}
+
 .actor-svg{
-  position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;
-  filter:drop-shadow(0 12px 14px rgba(20,22,27,.11));
+  position:relative;z-index:2;width:100%;height:100%;display:block;overflow:visible;
+  filter:drop-shadow(0 12px 15px rgba(20,22,27,.11));
 }
 :root[data-theme="noite"] .actor-svg{
   filter:drop-shadow(0 14px 18px rgba(0,0,0,.46));
 }
 
-.actor.muted .actor-art{opacity:.23;filter:grayscale(.95) contrast(.82)}
-.actor.muted .actor-tag{opacity:.46}
+.actor.muted .actor-art{opacity:.22;filter:grayscale(.95) contrast(.82)}
+.actor.muted .actor-tag{opacity:.44}
 
 .actor-tag{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
@@ -201,9 +219,6 @@ body::after{
 .hud-pill.live{border-color:var(--teal)}
 .hud-pill.live strong{color:var(--teal)}
 
-/* =========================================================================
-   RHYTHM COMBINER: 12 BAHIAN RHYTHMS + FREE BASS & GUITAR GROOVES
-   ========================================================================= */
 .mixer-zone{
   display:flex;flex-direction:column;gap:12px;margin-bottom:14px;
 }
@@ -212,11 +227,12 @@ body::after{
 .rit-tile{
   appearance:none;cursor:pointer;position:relative;text-align:left;
   border:1.5px solid var(--hairline);background:var(--glass);color:var(--fg);
-  padding:10px 16px 10px 13px;backdrop-filter:blur(8px);
-  border-radius:20px 8px 20px 8px;
+  padding:10px 16px 10px 13px;backdrop-filter:blur(10px);
+  border-radius:24px 8px 22px 10px;
   display:inline-flex;align-items:center;gap:10px;
   transition:transform .14s ease,background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
+.rit-tile:nth-child(3n+2){border-radius:10px 24px 10px 22px}
 .rit-tile:hover{transform:translateY(-2px);border-color:var(--cobalt)}
 .rit-tile.on{
   background:var(--cobalt);color:#FFF;border-color:var(--cobalt);
@@ -232,23 +248,40 @@ body::after{
 
 .combo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .combo-strip{
-  border-radius:22px 12px 22px 12px;
-  background:var(--glass);backdrop-filter:blur(10px);
+  border-radius:28px 14px 26px 16px;
+  background:var(--glass);backdrop-filter:blur(12px);
   box-shadow:inset 0 0 0 1.5px var(--hairline);
-  padding:10px 14px;display:flex;flex-direction:column;gap:8px;
+  padding:11px 15px;display:flex;flex-direction:column;gap:8px;
 }
+.combo-strip.gtr{border-radius:14px 28px 16px 26px}
 .combo-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
 }
-.combo-head span{display:inline-flex;align-items:center;gap:7px}
+.combo-head-left{display:inline-flex;align-items:center;gap:7px}
+.combo-head-right{display:inline-flex;align-items:center;gap:6px}
 .c-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.combo-pills{display:flex;flex-wrap:wrap;gap:6px}
+.match-badge{
+  font:700 8.5px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 7px;border-radius:999px;background:var(--facet-3);color:var(--teal);
+  border:1px solid rgba(14,155,136,.32);
+}
+.match-badge.manual{background:var(--hairline);color:var(--muted);border-color:transparent}
+.combo-strip.gtr .match-badge:not(.manual){background:var(--facet-2);color:var(--coral);border-color:rgba(230,82,58,.32)}
+
+.sug-btn{
+  appearance:none;border:1px solid var(--hairline);background:var(--glass-hi);color:var(--fg);
+  font:700 9px/1 'Space Mono',monospace;padding:3px 8px;border-radius:999px;cursor:pointer;
+  transition:.14s;
+}
+.sug-btn:hover{background:var(--saffron);color:#14161B;border-color:var(--saffron)}
+
+.combo-pills{display:flex;flex-wrap:wrap;gap:5.5px}
 .gpill{
   appearance:none;cursor:pointer;
   border:1.5px solid var(--hairline);background:var(--glass-hi);color:var(--fg);
-  font:700 10px/1 'Space Mono',monospace;letter-spacing:.04em;
-  padding:7px 11px;border-radius:999px;
+  font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.03em;
+  padding:6.5px 10px;border-radius:999px;
   transition:transform .12s,background .14s,color .14s,border-color .14s;
 }
 .gpill:hover{transform:translateY(-1px);border-color:var(--teal)}
@@ -257,18 +290,16 @@ body::after{
 .combo-strip.gtr .gpill.on{background:var(--coral);color:#FFF;border-color:var(--coral)}
 .gpill.off-pill.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
-/* =========================================================================
-   SCULPTURAL BAUHAUS × CONTEMPORARY REGÊNCIA DECK
-   ========================================================================= */
 .deck{
-  border-radius:30px 18px 30px 18px;
+  border-radius:36px 20px 32px 22px;
   background:var(--glass);backdrop-filter:blur(14px);
-  box-shadow:0 16px 42px rgba(20,22,27,.07),inset 0 0 0 1.5px var(--hairline);
-  padding:15px clamp(14px,2vw,24px);
+  box-shadow:0 18px 46px rgba(20,22,27,.075),inset 0 0 0 1.5px var(--hairline);
+  padding:16px clamp(14px,2.1vw,24px);
   margin-bottom:14px;
 }
 .deck-main{
-  display:grid;grid-template-columns:auto 1fr auto auto;gap:18px;align-items:center;
+  display:grid;grid-template-columns:auto auto auto auto auto;gap:16px;align-items:center;
+  justify-content:space-between;
 }
 
 .flow-arc{display:flex;align-items:center;gap:8px}
@@ -282,7 +313,7 @@ body::after{
 .orb svg{width:20px;height:20px;display:block}
 .orb span{font:700 8px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
 
-.orb.intro{width:54px;height:54px;border-radius:50% 18% 18% 50% / 50%}
+.orb.intro{width:52px;height:52px;border-radius:50% 18% 18% 50% / 50%}
 .orb.intro.on{background:var(--saffron);color:#14161B;border-color:var(--saffron)}
 
 .orb.play{
@@ -294,18 +325,18 @@ body::after{
 .orb.play:hover{background:var(--cobalt);color:#FFF;box-shadow:0 10px 26px rgba(36,71,216,.34)}
 .orb.play.on{background:var(--fg);color:var(--bg)}
 
-.orb.brk{width:52px;height:52px;border-radius:16px}
+.orb.brk{width:50px;height:50px;border-radius:16px}
 .orb.brk.on{background:var(--saffron);color:#14161B;border-style:dashed;border-color:#14161B}
 
-.orb.end{width:54px;height:54px;border-radius:18% 50% 50% 18% / 50%}
+.orb.end{width:52px;height:52px;border-radius:18% 50% 50% 18% / 50%}
 .orb.end.on{background:var(--orchid);color:#FFF;border-color:var(--orchid);animation:blink .7s infinite}
 @keyframes blink{50%{opacity:.55}}
 
-.arches{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:66px}
+.arches{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:66px}
 .arch{
   appearance:none;cursor:pointer;border:1.5px solid var(--hairline);
-  background:var(--glass-hi);color:var(--fg);width:58px;
-  border-radius:28px 28px 10px 10px;
+  background:var(--glass-hi);color:var(--fg);width:50px;
+  border-radius:26px 26px 10px 10px;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;
   font:700 10px/1 'Space Mono',monospace;letter-spacing:.06em;
   transition:transform .14s,background .16s,color .16s;
@@ -318,27 +349,46 @@ body::after{
 .arch.on[data-sec="1"]{background:var(--cobalt);color:#FFF;border-color:var(--cobalt)}
 .arch.on[data-sec="2"]{background:var(--coral);color:#FFF;border-color:var(--coral)}
 
+.auto-box{display:flex;flex-direction:column;align-items:center;gap:6px}
+.auto-btn{
+  appearance:none;cursor:pointer;
+  border:1.5px solid var(--hairline);background:var(--glass-hi);color:var(--fg);
+  padding:8px 13px;border-radius:999px;
+  font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:6px;transition:.16s;
+}
+.auto-btn i{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block}
+.auto-btn.on{background:var(--periwinkle);color:#FFF;border-color:var(--periwinkle);box-shadow:0 6px 16px rgba(123,116,242,.3)}
+.auto-btn.on i{background:#FFF}
+.phrase-dots{display:flex;gap:5px}
+.pd{
+  width:7px;height:7px;border-radius:50%;border:1.5px solid var(--hairline);background:transparent;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.pd.on{background:var(--periwinkle);border-color:var(--periwinkle);transform:scale(1.2)}
+.pd.fill-bar.on{background:var(--coral);border-color:var(--coral)}
+
 .fills-wrap{display:flex;align-items:center;gap:6px}
 .tri{
   appearance:none;cursor:pointer;border:1.5px solid var(--hairline);
   background:var(--glass-hi);color:var(--fg);
-  width:56px;height:56px;border-radius:18px 18px 10px 10px;
+  width:52px;height:54px;border-radius:18px 18px 10px 10px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   transition:transform .14s,background .15s,color .15s;
 }
 .tri:hover{transform:translateY(-2px);background:var(--periwinkle);color:#FFF;border-color:var(--periwinkle)}
-.tri svg{width:28px;height:20px;display:block}
+.tri svg{width:26px;height:18px;display:block}
 .tri span{font:700 8px/1 'Space Mono',monospace}
 .tri.queued{background:var(--saffron);color:#14161B;border-style:dashed;border-color:#14161B}
 .tri.firing{background:var(--orchid);color:#FFF;border-color:var(--orchid);transform:scale(1.06)}
 .loop-dot{
-  appearance:none;width:36px;height:36px;border-radius:50%;
+  appearance:none;width:34px;height:34px;border-radius:50%;
   border:1.5px solid var(--hairline);background:var(--glass-hi);color:var(--fg);
-  font:700 10px/1 'Space Mono',monospace;cursor:pointer;display:grid;place-items:center;
+  font:700 9.5px/1 'Space Mono',monospace;cursor:pointer;display:grid;place-items:center;
 }
 .loop-dot.on{background:var(--cobalt);color:#FFF;border-color:var(--cobalt)}
 
-.clave-wheel{width:76px;height:76px;flex:none;display:block}
+.clave-wheel{width:74px;height:74px;flex:none;display:block}
 .cw-ring{fill:none;stroke:var(--hairline);stroke-width:2}
 .cw-step{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
 .cw-step.clave{fill:var(--teal);stroke:var(--teal)}
@@ -370,23 +420,20 @@ body::after{
 .bn.on{background:var(--cobalt);border-color:var(--cobalt);transform:scale(1.35)}
 .bn.on:nth-child(4n+1){background:var(--coral);border-color:var(--coral)}
 
-.knobs{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.knobs{display:flex;flex-wrap:wrap;align-items:center;gap:11px}
 .k-ctrl{
   display:inline-flex;align-items:center;gap:6px;
   font:700 9px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
 }
 .k-ctrl b{color:var(--fg);min-width:26px;font-size:11px}
-.k-ctrl input[type=range]{accent-color:var(--cobalt);width:76px;cursor:pointer}
+.k-ctrl input[type=range]{accent-color:var(--cobalt);width:72px;cursor:pointer}
 .k-ctrl select{
   font:700 10px/1.1 'Space Mono',monospace;color:var(--fg);background:var(--glass-hi);
   border:1.5px solid var(--hairline);border-radius:999px;padding:5px 10px;cursor:pointer;
 }
 
-/* =========================================================================
-   COLLAPSIBLE STUDIO / MIDI DRAWER
-   ========================================================================= */
 .drawer{
-  border-radius:22px;background:var(--glass);backdrop-filter:blur(8px);
+  border-radius:24px;background:var(--glass);backdrop-filter:blur(8px);
   box-shadow:inset 0 0 0 1.5px var(--hairline);overflow:hidden;
 }
 .drawer summary{
@@ -417,7 +464,7 @@ footer{
 }
 footer strong{color:var(--fg)}
 
-@media(max-width:1020px){
+@media(max-width:1100px){
   .deck-main{grid-template-columns:1fr;justify-items:center;gap:14px}
   .deck-foot{grid-template-columns:1fr}
   .combo-grid{grid-template-columns:1fr}
@@ -426,7 +473,7 @@ footer strong{color:var(--fg)}
   .crowd-stage{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;padding:8px 0 42px}
   .actor{position:relative;left:auto !important;top:auto !important;transform:scale(1) !important;width:30%;min-width:102px}
   .actor:nth-child(even){margin-top:18px}
-  .brand-url,.hud-tip{display:none}
+  .brand-url,.brand-poet,.hud-tip{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   .orb.end.on,.pad.learn{animation:none}
@@ -435,9 +482,18 @@ footer strong{color:var(--fg)}
 </head>
 <body>
 
-<!-- CONTEMPORARY LOW-POLY SCULPTURAL SKY -->
 <svg class="poly-sky" id="polySky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g transform="translate(135 125)">
+  <defs>
+    <pattern id="htDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="var(--cobalt)" opacity=".20"/>
+    </pattern>
+  </defs>
+  <path d="M-60 220 C260 60,540 340,860 150 S1300 40,1520 200" fill="none" stroke="var(--cobalt)" stroke-width="2" opacity=".20"/>
+  <path d="M-60 250 C260 90,540 370,860 180 S1300 70,1520 230" fill="none" stroke="var(--coral)" stroke-width="1.3" stroke-dasharray="6 11" opacity=".26"/>
+  <path d="M-40 610 C320 480,660 720,1040 530 S1340 480,1500 580" fill="none" stroke="var(--teal)" stroke-width="2" opacity=".22"/>
+  <circle cx="1290" cy="145" r="138" fill="url(#htDots)"/>
+  <path d="M1210 60 A110 110 0 0 1 1390 190" fill="none" stroke="var(--orchid)" stroke-width="3" stroke-linecap="round" opacity=".26"/>
+  <g transform="translate(115 120)">
     <polygon points="0,-96 80,-32 18,14" fill="var(--facet-1)"/>
     <polygon points="80,-32 88,60 18,14" fill="var(--facet-2)"/>
     <polygon points="88,60 -18,86 18,14" fill="var(--facet-3)"/>
@@ -445,20 +501,16 @@ footer strong{color:var(--fg)}
     <polygon points="-88,22 -64,-68 18,14" fill="var(--facet-5)"/>
     <polygon points="-64,-68 0,-96 18,14" fill="var(--facet-1)"/>
   </g>
-  <g transform="translate(1290 155) rotate(14)">
-    <polygon points="0,-110 92,-12 -14,22" fill="var(--facet-4)"/>
-    <polygon points="92,-12 42,96 -14,22" fill="var(--facet-5)"/>
-    <polygon points="42,96 -86,58 -14,22" fill="var(--facet-1)"/>
-    <polygon points="-86,58 -72,-54 -14,22" fill="var(--facet-3)"/>
-    <polygon points="-72,-54 0,-110 -14,22" fill="var(--facet-2)"/>
+  <path d="M0 900 L0 740 C220 690,390 830,620 755 C850 680,1060 790,1260 710 L1440 680 L1440 900 Z" fill="var(--facet-3)"/>
+  <polygon points="0,900 220,810 490,900 790,785 1120,885 1440,800 1440,900" fill="var(--facet-1)"/>
+  <circle cx="96" cy="785" r="92" fill="var(--facet-5)"/>
+  <g stroke="var(--fg)" stroke-width="1.4" opacity=".16" stroke-linecap="round">
+    <path d="M740 70 L740 96 M754 78 L754 96 M768 62 L768 96 M782 82 L782 96"/>
+    <circle cx="712" cy="84" r="6" fill="none"/>
   </g>
-  <polygon points="0,900 280,760 540,860 880,720 1210,835 1440,740 1440,900" fill="var(--facet-3)"/>
-  <polygon points="0,900 190,820 460,900 780,790 1090,880 1440,805 1440,900" fill="var(--facet-1)"/>
-  <path d="M-20 420 Q360 340 720 420 T1460 400" fill="none" stroke="var(--hairline)" stroke-width="1.4" stroke-dasharray="6 12"/>
 </svg>
 
 <div class="wrap">
-  <!-- MINIMAL TOP BAR -->
   <header class="topbar">
     <div class="brand">
       <svg class="brand-gem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
@@ -468,62 +520,63 @@ footer strong{color:var(--fg)}
         <polygon points="22,23 10,38 4,14" fill="var(--saffron)"/>
         <line x1="22" y1="3" x2="22" y2="41" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/>
       </svg>
-      <div class="brand-name">BAH<span>I</span>A<span class="brand-url">jardimsonoro.com/bahia</span></div>
+      <div class="brand-title">
+        <div class="brand-name">BAH<span>I</span>A</div>
+        <span class="brand-poet">paisagem rítmica</span>
+        <span class="brand-url">jardimsonoro.com/bahia</span>
+      </div>
     </div>
     <div class="top-tools">
+      <button class="chip-btn bloco-btn" id="blocoBtn" type="button" title="Simula dezenas de tambores juntos (buffers estéreo pré-renderizados, baixo uso de CPU)"><i></i>Bloco 24×</button>
       <button class="chip-btn" id="percOnlyBtn" type="button">Tambores</button>
       <button class="chip-btn" id="allOnBtn" type="button">Todos</button>
       <button class="chip-btn solid" id="themeBtn" type="button">Noite</button>
     </div>
   </header>
 
-  <!-- =========================================================================
-       TOP HERO: A TURMINHA DE 10 MÚSICOS ABSTRATOS (VISÍVEIS & INTERATIVOS)
-       ========================================================================= -->
   <section class="crowd-stage" id="stage" aria-label="Turminha de 10 músicos abstratos interativos">
     <svg class="stage-backdrop" viewBox="0 0 1200 460" preserveAspectRatio="none" aria-hidden="true">
-      <polygon points="50,442 330,335 610,382 910,330 1160,442" fill="var(--stage-plane)"/>
-      <polygon points="170,442 480,362 765,392 1045,442" fill="var(--facet-2)" opacity=".55"/>
-      <polygon points="330,335 610,382 480,362" fill="var(--facet-3)" opacity=".5"/>
-      <ellipse cx="600" cy="392" rx="495" ry="52" fill="none" stroke="var(--hairline)" stroke-width="1.3" stroke-dasharray="4 10"/>
+      <polygon points="40,444 320,330 610,380 920,328 1165,444" fill="var(--stage-plane)"/>
+      <polygon points="165,444 480,360 765,392 1050,444" fill="var(--facet-2)" opacity=".55"/>
+      <ellipse cx="600" cy="390" rx="505" ry="54" fill="none" stroke="var(--hairline)" stroke-width="1.3" stroke-dasharray="4 10"/>
     </svg>
+    <canvas class="sound-canvas" id="soundCanvas" aria-hidden="true"></canvas>
     <div class="stage-hud">
-      <div class="hud-tip">Clique nos músicos para ligar/desligar · S para solar</div>
+      <div class="hud-tip">Clique nos músicos · S para solar · Bloco 24× multiplica a bateria</div>
       <div class="hud-pill" id="hudStatus"><strong>TOQUE UM RITMO</strong></div>
     </div>
   </section>
 
-  <!-- =========================================================================
-       RHYTHM COMBINER: 12 BAHIAN RHYTHMS + FREE BASS & GUITAR GROOVES
-       ========================================================================= -->
   <section class="mixer-zone" aria-label="Combinação de ritmos baianos, baixo e guitarra">
     <div class="rit-grid" id="rit"></div>
 
     <div class="combo-grid">
       <div class="combo-strip bass">
         <div class="combo-head">
-          <span><i class="c-dot" style="background:var(--teal)"></i>Baixo · Fender Bass</span>
-          <span id="bassStatus">ON</span>
+          <span class="combo-head-left"><i class="c-dot" style="background:var(--teal)"></i>Baixo · Fender Bass</span>
+          <span class="combo-head-right">
+            <span class="match-badge" id="bassBadge">AUTO</span>
+            <button class="sug-btn" id="mixComboBtn" type="button" title="Testa outra combinação heurística bem pontuada">↻ Mix</button>
+          </span>
         </div>
         <div class="combo-pills" id="bassPills"></div>
       </div>
 
       <div class="combo-strip gtr">
         <div class="combo-head">
-          <span><i class="c-dot" style="background:var(--coral)"></i>Guitarra</span>
-          <span id="gtrStatus">ON</span>
+          <span class="combo-head-left"><i class="c-dot" style="background:var(--coral)"></i>Guitarra</span>
+          <span class="combo-head-right">
+            <span class="match-badge" id="gtrBadge">AUTO</span>
+            <span id="gtrStatus">ON</span>
+          </span>
         </div>
         <div class="combo-pills" id="gtrPills"></div>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================================
-       SCULPTURAL BAUHAUS REGÊNCIA DECK
-       ========================================================================= -->
   <section class="deck" aria-label="Regência e som">
     <div class="deck-main">
-      <!-- 01 · Lifecycle -->
       <div class="flow-arc">
         <button class="orb intro" id="btnIntro" type="button" title="Intro (I)">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -555,14 +608,19 @@ footer strong{color:var(--fg)}
         </button>
       </div>
 
-      <!-- 02 · Rising Intensity Arches -->
       <div class="arches" role="group" aria-label="Intensidade da parte">
         <button class="arch on" data-sec="0" type="button" title="Parte A (Q)">A</button>
         <button class="arch" data-sec="1" type="button" title="Parte B (W)">B</button>
         <button class="arch" data-sec="2" type="button" title="Refrão / Cheio (E)">R</button>
       </div>
 
-      <!-- 03 · Fill Triangles -->
+      <div class="auto-box">
+        <button class="auto-btn on" id="autoArrBtn" type="button" title="Alterna automaticamente entre versos (A/B/R) e viradas a cada frase"><i></i>Auto</button>
+        <div class="phrase-dots" id="phraseDots" title="Progresso da frase até a próxima virada/parte">
+          <span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="pd fill-bar"></span>
+        </div>
+      </div>
+
       <div class="fills-wrap" role="group" aria-label="Viradas">
         <button class="tri" data-fill="0" type="button" title="Virada 1 (R)">
           <svg viewBox="0 0 32 22" fill="currentColor"><polygon points="16,2 28,20 4,20"/></svg>
@@ -579,7 +637,6 @@ footer strong{color:var(--fg)}
         <button class="loop-dot" id="fillLoopBtn" type="button" title="1× ou Loop infinito">1×</button>
       </div>
 
-      <!-- 04 · Sankofa Clave Wheel -->
       <svg class="clave-wheel" viewBox="0 0 120 120" id="claveWheel" aria-label="Roda da clave">
         <circle class="cw-ring" cx="60" cy="60" r="46"/>
         <g id="cwDots"></g>
@@ -599,7 +656,6 @@ footer strong{color:var(--fg)}
     </div>
   </section>
 
-  <!-- RETRACTABLE STUDIO & MIDI DRAWER -->
   <details class="drawer">
     <summary>
       <span>Estúdio · Toque Livre &amp; MIDI</span>
@@ -611,7 +667,7 @@ footer strong{color:var(--fg)}
   </details>
 
   <footer>
-    <div><strong>Bahia · Matriz Percussiva:</strong> Samba-Reggae · Timbalada · Samba Afro · Ijexá · Recôncavo · UPB (Letieres Leite) · <em>Ruídos, timbres, escalas e ritmos</em> (Tiago de Oliveira Pinto)</div>
+    <div><strong>Bahia · Paisagem Rítmica:</strong> Samba-Reggae · Timbalada · Samba Afro · Ijexá · Recôncavo · UPB (Letieres Leite) · <em>Ruídos, timbres, escalas e ritmos</em> (Tiago de Oliveira Pinto)</div>
     <div><strong>jardimsonoro.com/bahia</strong></div>
   </footer>
 </div>
@@ -620,10 +676,6 @@ footer strong{color:var(--fg)}
 const $=q=>document.querySelector(q);
 const $$=q=>[...document.querySelectorAll(q)];
 
-/* =========================================================================
-   1. PURE BAHIAN RHYTHMS (AGNOSTIC · NOT TIED TO SPECIFIC SONGS)
-      + INDEPENDENT BASS & GUITAR RHYTHM COMBINER
-   ========================================================================= */
 const KEYNAMES=['A','B♭','B','C','C♯','D','E♭','E','F','F♯','G','A♭'];
 const KEYSEL=[
   ['Lá (A)',0],['Si (B)',2],['Dó (C)',3],['Ré (D)',5],
@@ -641,21 +693,29 @@ const PROG=[
 ];
 
 const BASS_STYLES=[
-  {n:'Pelourinho',  p:['1...1.3.5..8.7.5','1..1.5.31..L.S.1']},
-  {n:'Timbalada',   p:['1..1.5.8..5.3.5.','1...5.3.1..L.S.1']},
-  {n:'Dub Baiano',  p:['1.....1...5.3...','1...L.1...8.7.5.']},
-  {n:'Swingueira',  p:['1.1.8.7.5.3.4.5.','1..8.7.53.1.L.S.']},
-  {n:'Ijexá',       p:['1..5.3.1..5.3.5.','1..8.5.31..L.1..']},
-  {n:'Caminhada',   p:['1.1.1.5.8..5.3.1','1..1.L..1..3.5.7']}
+  {id:'pelourinho',n:'Pelourinho',  fam:['sambareggae','marchaafro','sambaduro'],bpm:[90,122], p:['1...1.3.5..8.7.5','1..1.5.31..L.S.1']},
+  {id:'timbalada', n:'Timbalada',   fam:['pixote','tamanquinho'],                bpm:[92,118], p:['1..1.5.8..5.3.5.','1...5.3.1..L.S.1']},
+  {id:'dub',       n:'Dub Baiano',  fam:['reggaesamba','sambareggae'],           bpm:[70,98],  p:['1.....1...5.3...','1...L.1...8.7.5.']},
+  {id:'swingueira',n:'Swingueira',  fam:['pagodao','sambaduro','fricote'],       bpm:[106,134],p:['1.1.8.7.5.3.4.5.','1..8.7.53.1.L.S.']},
+  {id:'ijexa',     n:'Ijexá',       fam:['ijexa','caboclo'],                     bpm:[72,102], p:['1..5.3.1..5.3.5.','1..8.5.31..L.1..']},
+  {id:'caminhada', n:'Caminhada',   fam:['marchaafro','sambaafro','sambareggae'],bpm:[88,118], p:['1.1.1.5.8..5.3.1','1..1.L..1..3.5.7']},
+  {id:'onedrop',   n:'One-Drop',    fam:['reggaesamba'],                         bpm:[72,102], p:['....1..5..3.1...','....1..8.7.5.3..']},
+  {id:'pagofunk',  n:'Pagodão Funk',fam:['pagodao'],                             bpm:[105,132],p:['1..1..5...8.5.3.','1..1.L..1.1.8.5.']},
+  {id:'reconcavo', n:'Recôncavo',   fam:['sambaderoda','caboclo'],               bpm:[84,116], p:['1..3.5..1..5.6.5','1..3.5.8..5.3.2.']},
+  {id:'galope',    n:'Galope Axé',  fam:['fricote'],                             bpm:[114,142],p:['1.5.8.5.1.5.8.5.','1.3.5.8.7.5.3.2.']}
 ];
 
 const GTR_STYLES=[
-  {n:'Skank',          p:['..x.m.X...x.m.x.','..x.m.X...x.xxm.']},
-  {n:'Pixote',         p:['..x.m.x...x.m.X.','..x.m.x.3.5.3.1.']},
-  {n:'Guitarra Baiana',p:['1.3.5.8.7.5.3.5.','8.9.8.7.5.3.1.5.']},
-  {n:'Arpejo Ijexá',   p:['1..5.8..3..5.7.5','1..3.5.87..5.3..']},
-  {n:'Riff Bend',      p:['..x...5.^.7.5...','..x...3.5.8.7.5.']},
-  {n:'Sincopada',      p:['..135.8...7.53..','..357.8.9.8.753.']}
+  {id:'skank',    n:'Skank',          fam:['sambareggae','reggaesamba'],bpm:[75,120], p:['..x.m.X...x.m.x.','..x.m.X...x.xxm.']},
+  {id:'pixote',   n:'Pixote',         fam:['pixote'],                   bpm:[92,118], p:['..x.m.x...x.m.X.','..x.m.x.3.5.3.1.']},
+  {id:'baiana',   n:'Guitarra Baiana',fam:['fricote','sambareggae'],    bpm:[106,142],p:['1.3.5.8.7.5.3.5.','8.9.8.7.5.3.1.5.']},
+  {id:'ijexa',    n:'Arpejo Ijexá',   fam:['ijexa','caboclo'],          bpm:[72,105], p:['1..5.8..3..5.7.5','1..3.5.87..5.3..']},
+  {id:'bend',     n:'Riff Bend',      fam:['sambareggae','sambaafro'],  bpm:[84,118], p:['..x...5.^.7.5...','..x...3.5.8.7.5.']},
+  {id:'sincopada',n:'Sincopada',      fam:['tamanquinho','sambaduro'],  bpm:[90,122], p:['..135.8...7.53..','..357.8.9.8.753.']},
+  {id:'dchop',    n:'Double-Chop',    fam:['reggaesamba'],              bpm:[70,104], p:['..xx..xx..xx..xx','..xm..xx..xm..X.']},
+  {id:'viola',    n:'Violão Roda',    fam:['sambaderoda'],              bpm:[80,114], p:['1..3.5..x..5.3.1','1.3..5..x..7.5..']},
+  {id:'frevo',    n:'Galope Frevo',   fam:['fricote','marchaafro'],     bpm:[110,142],p:['x.x.X.x.x.x.X.x.','..x.X.x.1.3.5.8.']},
+  {id:'afromute', n:'Afro-Funk Mute', fam:['pagodao','sambaduro'],      bpm:[100,132],p:['mmx.m.mmX.mmx.mm','mmx.m.X.mmx.m.x.']}
 ];
 
 const RIT=[
@@ -789,27 +849,177 @@ const FILLS=[
   {r:'XXXX',d:'XxXx',f:'XXXX',t:'ssss'}
 ];
 
-/* =========================================================================
-   2. STUDIO WEB AUDIO ENGINE (100% STABLE · ZERO FEEDBACK CYCLES)
-      - Lexicon Prime-Number Hadamard 8x8 FDN Reverb (FIR ConvolverNode)
-      - Round Fender Precision Bass
-      - Warm Non-Shrill Guitar & Guitarra Baiana
-      - Pre-allocated fixed stereo panner pool
-   ========================================================================= */
-let C,drumBus,bassBus,gtrBus,revSend,revWet,mg,NB;
+function patVec(s){
+  const out=new Float32Array(16);
+  for(let i=0;i<16;i++){
+    const c=s[i];
+    out[i]=c==='X'?1.0:(c==='x'||c==='^'||(c>='1'&&c<='9')||c==='L'||c==='S')?0.7:c==='m'?0.35:0.0;
+  }
+  return out;
+}
+function rankCombosForRhythm(r){
+  const clv=patVec(r.clv),f2=patVec(r.f2),f1=patVec(r.f1),db=patVec(r.db[0]);
+  const bTarget=new Float32Array(16);
+  for(let i=0;i<16;i++)bTarget[i]=f2[i]*1.3+f1[i]*1.15+clv[i]*0.85-db[i]*0.12;
+
+  const bassRank=BASS_STYLES.map((bs,i)=>{
+    const bv=patVec(bs.p[0]);
+    let dot=0,sum=0;
+    for(let k=0;k<16;k++){dot+=bv[k]*bTarget[k];sum+=bv[k];}
+    const lock=dot/(sum+1e-6);
+    const [lo,hi]=bs.bpm;
+    const bpmFit=(r.b>=lo&&r.b<=hi)?1.0:Math.max(0,1-Math.min(Math.abs(r.b-lo),Math.abs(r.b-hi))/25);
+    const fam=bs.fam.includes(r.id)?1.2:0;
+    return {i,score:lock*0.45+bpmFit*0.45+fam*0.65};
+  }).sort((a,b)=>b.score-a.score);
+
+  const chosenBV=patVec(BASS_STYLES[bassRank[0].i].p[0]);
+  const gtrRank=GTR_STYLES.map((gs,i)=>{
+    const gv=patVec(gs.p[0]);
+    let off=0,anti=0,echo=0,sum=0;
+    for(let k=0;k<16;k++){
+      sum+=gv[k];
+      if(k%4!==0)off+=gv[k];
+      anti+=gv[k]*(1-chosenBV[k]*0.65);
+      echo+=gv[k]*clv[k];
+    }
+    const den=sum+1e-6;
+    const [lo,hi]=gs.bpm;
+    const bpmFit=(r.b>=lo&&r.b<=hi)?1.0:Math.max(0,1-Math.min(Math.abs(r.b-lo),Math.abs(r.b-hi))/25);
+    const fam=gs.fam.includes(r.id)?1.25:0;
+    return {i,score:(anti/den)*0.30+(off/den)*0.25+(echo/den)*0.20+bpmFit*0.35+fam*0.70};
+  }).sort((a,b)=>b.score-a.score);
+
+  return {bassRank,gtrRank};
+}
+
+let C,drumBus,drumHP,bassBus,gtrBus,revSend,revWet,drumRevSend,mg,NB;
 const panPool={};
 const ksCache=new Map();
+const blocoCache=new Map();
+const rrCounters={};
 const MEM=[1,1.593,2.136,2.296,2.653,2.917];
 const DRUM_CFG={
-  f2:{f:47,dec:.76,n:4,br:1.35,g:1.06,a:.78,noi:.16,ch:'f2'},
-  f1:{f:61,dec:.64,n:4,br:1.30,g:.98,a:.68,noi:.18,ch:'f1'},
-  db:{f:83,dec:.42,n:5,br:1.22,g:.86,a:.46,noi:.26,ch:'db'},
-  rp:{f:224,dec:.155,n:6,br:.84,g:.48,a:.14,noi:.40,ch:'rp'},
-  tr:{f:312,dec:.10,n:6,br:.88,g:.36,a:.12,noi:.34,sn:.10,ch:'tr'},
-  tbo:{f:174,dec:.30,n:5,br:.98,g:.78,a:.30,noi:.25,ch:'tb'},
-  tbs:{f:482,dec:.068,n:6,br:.66,g:.48,a:.06,noi:.72,ch:'tb'},
-  tbb:{f:116,dec:.14,n:3,br:1.45,g:.78,a:.24,noi:.16,ch:'tb'}
+  f2:{f:47,dec:.76,n:4,br:1.35,g:1.06,a:.78,noi:.16,ch:'f2',cnt:14,spr:.55,jit:.022,det:.024},
+  f1:{f:61,dec:.64,n:4,br:1.30,g:.98,a:.68,noi:.18,ch:'f1',cnt:14,spr:.55,jit:.020,det:.024},
+  db:{f:83,dec:.42,n:5,br:1.22,g:.86,a:.46,noi:.26,ch:'db',cnt:18,spr:.72,jit:.019,det:.028},
+  rp:{f:224,dec:.155,n:6,br:.84,g:.48,a:.14,noi:.40,ch:'rp',cnt:20,spr:.88,jit:.016,det:.036},
+  tr:{f:312,dec:.10,n:6,br:.88,g:.36,a:.12,noi:.34,sn:.10,ch:'tr',cnt:20,spr:.90,jit:.015,det:.034},
+  tbo:{f:174,dec:.30,n:5,br:.98,g:.78,a:.30,noi:.25,ch:'tb',cnt:22,spr:.86,jit:.018,det:.032},
+  tbs:{f:482,dec:.068,n:6,br:.66,g:.48,a:.06,noi:.72,ch:'tb',cnt:22,spr:.88,jit:.014,det:.036},
+  tbb:{f:116,dec:.14,n:3,br:1.45,g:.78,a:.24,noi:.16,ch:'tb',cnt:20,spr:.82,jit:.018,det:.028}
 };
+
+function makeRng(seed){
+  let s=seed>>>0;
+  return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296;};
+}
+
+function buildEnsembleBuffer(key,P,rebound,variant){
+  const sr=C.sampleRate;
+  const maxDur=Math.min(1.05,P.dec*1.55+P.jit*1.8+(P.sn||0)+0.06);
+  const len=Math.ceil(sr*maxDur);
+  const buf=C.createBuffer(2,len,sr);
+  const L=buf.getChannelData(0),R=buf.getChannelData(1);
+  const rng=makeRng(7919*(variant+1)+key.charCodeAt(0)*131+key.charCodeAt(key.length-1)*37);
+  const count=P.cnt||16;
+
+  for(let d=0;d<count;d++){
+    const u=Math.max(1e-4,rng()),v=rng();
+    const gauss=Math.abs(Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v));
+    const offset=Math.min(P.jit*1.35,gauss*P.jit*0.48);
+    const startIdx=Math.floor(offset*sr);
+    if(startIdx>=len)continue;
+
+    const det=1+(rng()*2-1)*(P.det||0.025);
+    const decVar=0.86+rng()*0.30;
+    const gainVar=0.62+rng()*0.44;
+    const pan=((d/(count-1))*2-1)*P.spr+(rng()-0.5)*0.18;
+    const pClamped=Math.max(-0.96,Math.min(0.96,pan));
+    const ang=(pClamped+1)*Math.PI*0.25;
+    const gL=Math.cos(ang)*gainVar,gR=Math.sin(ang)*gainVar;
+
+    const nModes=Math.min(P.n,4);
+    for(let m=0;m<nModes;m++){
+      const freq=P.f*MEM[m]*det;
+      if(freq>sr*0.42)continue;
+      const w=2*Math.PI*freq/sr;
+      const c1=Math.cos(w),s1=Math.sin(w);
+      const tau=(P.dec*decVar)/(1+0.58*m);
+      const rDec=Math.exp(-6.9/(tau*sr));
+      const maxS=Math.min(len-startIdx,Math.ceil(tau*sr));
+      const amp=(P.g*0.42)/Math.pow(m+1,P.br);
+      let x=0,y=1;
+      const al=amp*gL,ar=amp*gR;
+      for(let i=0;i<maxS;i++){
+        const idx=startIdx+i;
+        L[idx]+=x*al;
+        R[idx]+=x*ar;
+        const nx=(x*c1+y*s1)*rDec;
+        const ny=(y*c1-x*s1)*rDec;
+        x=nx;y=ny;
+      }
+    }
+
+    const clickLen=Math.min(len-startIdx,Math.floor(sr*(P.sn?0.055:0.015)));
+    let lp=0;
+    const lpAmt=P.sn?0.58:(0.16+0.12*rng());
+    const nAmp=(P.noi*0.48+(rebound?0.18:0))*(0.7+rng()*0.5);
+    for(let i=0;i<clickLen;i++){
+      const env=Math.exp(-i/(clickLen*0.26));
+      const wn=rng()*2-1;
+      lp+=lpAmt*(wn-lp);
+      const sig=(P.sn?wn-lp:lp)*env*nAmp;
+      const idx=startIdx+i;
+      L[idx]+=sig*gL;
+      R[idx]+=sig*gR;
+    }
+
+    if(rebound&&P.sn){
+      const rOff=startIdx+Math.floor(sr*(0.024+rng()*0.016));
+      const rLen=rOff<len?Math.min(len-rOff,Math.floor(sr*0.048)):0;
+      for(let i=0;i<rLen;i++){
+        const env=Math.exp(-i/(rLen*0.28));
+        const sig=(rng()*2-1)*env*0.18;
+        L[rOff+i]+=sig*gL;
+        R[rOff+i]+=sig*gR;
+      }
+    }
+  }
+
+  let peak=0;
+  for(let i=0;i<len;i++){
+    const m=Math.max(Math.abs(L[i]),Math.abs(R[i]));
+    if(m>peak)peak=m;
+  }
+  const norm=peak>1e-5?1/peak:1;
+  const sat=1.35,tNorm=Math.tanh(sat);
+  for(let i=0;i<len;i++){
+    L[i]=(Math.tanh(L[i]*norm*sat)/tNorm)*0.90;
+    R[i]=(Math.tanh(R[i]*norm*sat)/tNorm)*0.90;
+  }
+  return buf;
+}
+
+function getEnsembleVariant(key,P,rebound){
+  if(!blocoCache.has(key)){
+    blocoCache.set(key,[
+      buildEnsembleBuffer(key,P,rebound,0),
+      buildEnsembleBuffer(key,P,rebound,1)
+    ]);
+    rrCounters[key]=0;
+  }
+  const arr=blocoCache.get(key);
+  const idx=rrCounters[key]%arr.length;
+  rrCounters[key]=idx+1;
+  return arr[idx];
+}
+
+function warmupEnsembleBuffers(){
+  if(!C)return;
+  Object.keys(DRUM_CFG).forEach(k=>getEnsembleVariant(k,DRUM_CFG[k],false));
+  getEnsembleVariant('tr_r',DRUM_CFG.tr,true);
+}
 
 function makeSaturationCurve(drive){
   const n=1024,curve=new Float32Array(n),norm=Math.tanh(drive);
@@ -893,7 +1103,6 @@ function initAudio(){
   lim.threshold.value=-3.0;lim.knee.value=6;lim.ratio.value=16;lim.attack.value=.002;lim.release.value=.12;
   comp.connect(mg);mg.connect(hp);hp.connect(lim);lim.connect(C.destination);
 
-  // Lexicon Prime-Number IR Convolver Reverb (100% stable FIR)
   revSend=C.createGain();revSend.gain.value=1;
   const rHP=C.createBiquadFilter();rHP.type='highpass';rHP.frequency.value=180;rHP.Q.value=0;
   const rLP=C.createBiquadFilter();rLP.type='lowpass';rLP.frequency.value=4600;rLP.Q.value=0;
@@ -901,17 +1110,19 @@ function initAudio(){
   revWet=C.createGain();revWet.gain.value=(+$('#rev').value/100)*.75;
   revSend.connect(rHP);rHP.connect(rLP);rLP.connect(lexConv);lexConv.connect(revWet);revWet.connect(comp);
 
-  // 1) Percussion Bus + Gentle Low-Q Surdo Body
-  drumBus=C.createGain();drumBus.gain.value=.65;drumBus.connect(comp);
-  const drumRev=C.createGain();drumRev.gain.value=.28;drumBus.connect(drumRev);drumRev.connect(revSend);
+  drumBus=C.createGain();drumBus.gain.value=.65;
+  drumHP=C.createBiquadFilter();drumHP.type='highpass';drumHP.frequency.value=26;drumHP.Q.value=0;
+  drumBus.connect(drumHP);drumHP.connect(comp);
+  drumRevSend=C.createGain();drumRevSend.gain.value=S.bloco?.44:.28;
+  drumHP.connect(drumRevSend);drumRevSend.connect(revSend);
+
   const sl=C.createBiquadFilter();sl.type='lowpass';sl.frequency.value=250;sl.Q.value=0;
-  const sy=C.createGain();sy.gain.value=.065;drumBus.connect(sl);sl.connect(sy);
+  const sy=C.createGain();sy.gain.value=.065;drumHP.connect(sl);sl.connect(sy);
   [47,61,83].forEach(f=>{
     const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=5;
     const g=C.createGain();g.gain.value=.42;sy.connect(bp);bp.connect(g);g.connect(comp);
   });
 
-  // 2) Round Fender Precision Bass Bus
   bassBus=C.createGain();bassBus.gain.value=.88;
   const bSat=C.createWaveShaper();bSat.curve=makeSaturationCurve(1.35);bSat.oversample='2x';
   const bSub=C.createBiquadFilter();bSub.type='lowshelf';bSub.frequency.value=85;bSub.gain.value=3.4;
@@ -920,7 +1131,6 @@ function initAudio(){
   bassBus.connect(bSat);bSat.connect(bSub);bSub.connect(bWood);bWood.connect(bTone);bTone.connect(comp);
   const bassRev=C.createGain();bassRev.gain.value=.05;bTone.connect(bassRev);bassRev.connect(revSend);
 
-  // 3) Warm Non-Shrill Guitar Bus + Feedforward Stereo Micro-Chorus
   gtrBus=C.createGain();gtrBus.gain.value=.72;
   const gSat=C.createWaveShaper();gSat.curve=makeSaturationCurve(1.15);gSat.oversample='2x';
   const gHP=C.createBiquadFilter();gHP.type='highpass';gHP.frequency.value=145;gHP.Q.value=0;
@@ -948,6 +1158,8 @@ function initAudio(){
   panPool.blk=makeFixedPan(.40,drumBus);
   panPool.bass=makeFixedPan(0,bassBus);
   panPool.gtr=makeFixedPan(.24,gtrBus);
+
+  if(S.bloco)warmupEnsembleBuffers();
 }
 
 function oscMode(t,f,a,dec,v,dest,gl){
@@ -968,7 +1180,19 @@ function noiseBurst(t,dur,type,fq,q,a,dest){
   s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random()*.5);s.stop(t+dur+.02);
 }
 
-function playDrum(P,v,t,rebound){
+function playDrum(key,P,v,t,rebound){
+  if(S.bloco){
+    const bKey=rebound?'tr_r':key;
+    const src=C.createBufferSource();
+    src.buffer=getEnsembleVariant(bKey,P,rebound);
+    src.playbackRate.value=0.988+Math.random()*0.024;
+    const g=C.createGain();
+    const boost=P.ch==='f2'||P.ch==='f1'?0.92:P.ch==='db'?0.78:0.60;
+    g.gain.value=boost*v;
+    src.connect(g);g.connect(drumBus);
+    src.start(t);
+    return;
+  }
   const out=panPool[P.ch];
   for(let i=0;i<P.n;i++)oscMode(t,P.f*MEM[i],P.g*.48/Math.pow(i+1,P.br),P.dec/(1+.52*i),v,out,.18);
   if(P.a)oscMode(t,P.f*.63,P.a*.36,P.dec,v,out,.1);
@@ -983,21 +1207,33 @@ function playDrum(P,v,t,rebound){
 
 function playTriOrAgogo(v,t,ch){
   const out=panPool.tri;
-  if(ch==='H'||ch==='L'){
-    const base=ch==='H'?784:587.3;
-    [1,2.38,4.12].forEach((m,i)=>oscMode(t,base*m,.16/(i+1),(.34/(1+i*.42)),v,out,.01));
-    noiseBurst(t,.008,'bandpass',3400,2.2,.16*v,out);
-    return;
+  const reps=S.bloco?3:1;
+  for(let r=0;r<reps;r++){
+    const dt=r===0?0:(0.008+Math.random()*0.014);
+    const rv=r===0?v:v*0.42;
+    const rp=r===0?1:0.985+Math.random()*0.03;
+    if(ch==='H'||ch==='L'){
+      const base=(ch==='H'?784:587.3)*rp;
+      [1,2.38,4.12].forEach((m,i)=>oscMode(t+dt,base*m,.15/(i+1),(.34/(1+i*.42)),rv,out,.01));
+      if(r===0)noiseBurst(t,.008,'bandpass',3400,2.2,.16*rv,out);
+    }else{
+      const d=ch!=='+'?.74:.075;
+      [1,2.76,5.4].forEach((m,i)=>oscMode(t+dt,1480*rp*m,.042/(i+1),d/(1+i*.36),rv,out,0));
+    }
   }
-  const d=ch!=='+'?.74:.075;
-  [1,2.76,5.4].forEach((m,i)=>oscMode(t,1480*m,.042/(i+1),d/(1+i*.36),v,out,0));
 }
 
 function playBlock(v,t){
   const out=panPool.blk;
-  oscMode(t,900,.32,.066,v,out,.02);
-  oscMode(t,1500,.17,.044,v,out,0);
-  noiseBurst(t,.006,'bandpass',2500,2.2,.24*v,out);
+  const reps=S.bloco?3:1;
+  for(let r=0;r<reps;r++){
+    const dt=r===0?0:(0.006+Math.random()*0.015);
+    const rv=r===0?v:v*0.45;
+    const rp=r===0?1:0.97+Math.random()*0.06;
+    oscMode(t+dt,900*rp,.30,.066,rv,out,.02);
+    oscMode(t+dt,1500*rp,.16,.044,rv,out,0);
+    if(r===0)noiseBurst(t,.006,'bandpass',2500,2.2,.24*rv,out);
+  }
 }
 
 function getKSBuffer(freq,kind){
@@ -1061,7 +1297,7 @@ function playBass(ch,t,v){
 }
 
 function playGuitar(ch,t,v){
-  const h=chordAt(S.cb),out=panPool.gtr,isBaiana=(S.gs===2||S.gs===5);
+  const h=chordAt(S.cb),out=panPool.gtr,isBaiana=(S.gs===2||S.gs===5||S.gs===8);
   if(ch==='m'){noiseBurst(t,.035,'bandpass',1200,1.8,.14*v,out);return 4;}
   if(ch==='X'||ch==='x'){
     const iv=h.q==='m'?[0,3,7,12]:h.q==='7'?[0,4,7,10]:h.q==='M7'?[0,4,7,11]:[0,4,7,12];
@@ -1089,23 +1325,17 @@ function playGuitar(ch,t,v){
   return Math.max(0,Math.min(11,st));
 }
 
-/* =========================================================================
-   3. STATE & SEQUENCER (10 ABSTRACT MUSICIANS · CONTEMPORARY PALETTE)
-   ========================================================================= */
 const BAND=[
-  // Back / higher layer
   {id:'tri', n:'Triângulo', x:16, y:26, sc:.82, z:2, col:'#EDA624', key:'7', bodyType:'diamond'},
   {id:'f2',  n:'Fundo II',  x:36, y:24, sc:.92, z:3, col:'#2447D8', key:'1', bodyType:'monolith'},
   {id:'f1',  n:'Fundo I',   x:64, y:24, sc:.92, z:3, col:'#0E9B88', key:'2', bodyType:'arch'},
   {id:'blk', n:'Bloco',     x:84, y:27, sc:.82, z:2, col:'#C9467C', key:'8', bodyType:'zigzag'},
 
-  // Mid staggered layer
   {id:'bass',n:'Baixo',     x:12, y:60, sc:.98, z:6, col:'#0E9B88', key:'9', bodyType:'curve', isBass:1},
   {id:'db',  n:'Dobrado',   x:29, y:56, sc:1.04,z:7, col:'#E6523A', key:'3', bodyType:'hourglass'},
   {id:'tr',  n:'Tarol',     x:71, y:56, sc:1.02,z:7, col:'#7B74F2', key:'5', bodyType:'tbar'},
   {id:'gtr', n:'Guitarra',  x:88, y:60, sc:.98, z:6, col:'#E6523A', key:'0', bodyType:'wedge', isGtr:1},
 
-  // Hero foreground center-front duo
   {id:'rp',  n:'Repique',   x:43, y:72, sc:1.10,z:11,col:'#EDA624', key:'4', bodyType:'bolt'},
   {id:'tb',  n:'Timbal',    x:58, y:70, sc:1.14,z:12,col:'#C9467C', key:'6', bodyType:'sine'}
 ];
@@ -1114,6 +1344,8 @@ const S={
   run:false,step:0,sec:0,rit:0,bpm:112,brk:false,
   fp:-1,fl:-1,fa:-1,fillLoop:false,endP:false,phase:'verse',
   K:0,pr:0,cb:0,bs:0,gs:0,hum:.45,
+  bassAuto:true,gtrAuto:true,matchRankIdx:0,
+  autoArr:true,phraseBar:0,lastFill:-1,bloco:false,
   solo:null,learn:null
 };
 const ON={f2:1,f1:1,db:1,rp:1,tr:1,tb:1,tri:0,blk:0,bass:1,gtr:1};
@@ -1122,15 +1354,32 @@ let nextT=0,curStep=0,curBar=0,lowPulse=0;
 
 function isMusicianActive(id){return S.solo?S.solo===id:!!ON[id]}
 
+function pickNextSection(cur){
+  const r=Math.random();
+  if(cur===0)return r<.78?1:2;
+  if(cur===1)return r<.68?2:0;
+  return r<.62?1:0;
+}
+function pickNextFill(nextSec){
+  const pool=nextSec===2?[1,2]:nextSec===0?[0,1]:[0,1,2];
+  const filt=pool.filter(x=>x!==S.lastFill);
+  const pick=filt[(Math.random()*filt.length)|0]??0;
+  S.lastFill=pick;
+  return pick;
+}
+
 function triggerSound(id,ch,t,v){
   let pitch=5;
   if(id==='tri')playTriOrAgogo(v,t,ch);
   else if(id==='blk')playBlock(v,t);
   else if(id==='bass')pitch=playBass(ch,t,v);
   else if(id==='gtr')pitch=playGuitar(ch,t,v);
-  else if(id==='tb')playDrum(DRUM_CFG[ch==='s'?'tbs':ch==='+'?'tbb':'tbo'],v,t,false);
-  else if(id==='tr')playDrum(DRUM_CFG.tr,v,t,ch==='r');
-  else playDrum(DRUM_CFG[id],v,t,false);
+  else if(id==='tb'){
+    const k=ch==='s'?'tbs':ch==='+'?'tbb':'tbo';
+    playDrum(k,DRUM_CFG[k],v,t,false);
+  }
+  else if(id==='tr')playDrum('tr',DRUM_CFG.tr,v,t,ch==='r');
+  else playDrum(id,DRUM_CFG[id],v,t,false);
   hitEvents.push({t,id,ch,v,pitch});
 }
 
@@ -1140,11 +1389,18 @@ function tick(t){
   S.cb=bar;
 
   if(s===0&&S.step>0){
-    if(S.phase==='intro'){S.phase='verse';syncConsoleUI();}
+    if(S.phase==='intro'){S.phase='verse';S.phraseBar=0;syncConsoleUI();}
     else if(S.phase==='end'){S.phase='final';syncConsoleUI();}
+    else if(S.phase==='verse'&&S.endP){S.phase='end';S.endP=false;syncConsoleUI();}
+    else if(S.phase==='verse'&&S.autoArr&&!S.brk){
+      S.phraseBar=(S.phraseBar+1)%4;
+      if(S.phraseBar===0){
+        S.sec=pickNextSection(S.sec);
+        syncConsoleUI();
+      }
+    }
   }
-  if(s===0&&S.phase==='verse'&&S.endP){S.phase='end';S.endP=false;syncConsoleUI();}
-  vis.push({t,s,bar});
+  vis.push({t,s,bar,pbar:S.phraseBar});
 
   if(S.phase==='final'){
     if(s){stop();return;}
@@ -1157,8 +1413,11 @@ function tick(t){
     return;
   }
 
-  if(s===12&&S.phase==='verse'){
-    const f=S.fp>=0?S.fp:S.fl;
+  if(s===12&&S.phase==='verse'&&!S.brk){
+    let f=S.fp>=0?S.fp:S.fl;
+    if(f<0&&S.autoArr&&S.phraseBar===3){
+      f=pickNextFill(pickNextSection(S.sec));
+    }
     if(f>=0){S.fa=f;S.fp=-1;syncConsoleUI();}
   }
   if(s===0&&S.fa>=0){S.fa=-1;syncConsoleUI();}
@@ -1210,21 +1469,15 @@ setInterval(()=>{if(C)sched()},24);
 
 function start(intro){
   initAudio();
-  S.step=0;S.phase=intro?'intro':'verse';S.fa=-1;S.fp=-1;S.endP=false;S.brk=false;
+  S.step=0;S.phraseBar=0;S.phase=intro?'intro':'verse';S.fa=-1;S.fp=-1;S.endP=false;S.brk=false;
   nextT=C.currentTime+.06;S.run=true;
   syncConsoleUI();
 }
 function stop(){
-  S.run=false;S.phase='verse';S.cb=0;S.fa=-1;S.fp=-1;S.endP=false;S.brk=false;
+  S.run=false;S.phase='verse';S.cb=0;S.phraseBar=0;S.fa=-1;S.fp=-1;S.endP=false;S.brk=false;
   syncConsoleUI();
 }
 
-/* =========================================================================
-   4. ABSTRACT LINEAR & LOW-POLY HUMANOID SVGs (CONTEMPORARY ART PALETTE)
-      - Each head is divided by ONE single abstract brush line (rotated)
-      - 10 distinct abstract linear body silhouettes (Miró / Calder / Bauhaus)
-      - Modern gallery colors: Cobalt, Terracotta Coral, Teal, Saffron, Orchid, Periwinkle
-   ========================================================================= */
 function buildAbstractFigureSVG(m){
   const pal={
     f2:  {h1:'#2447D8',h2:'#EDA624',hi:'#7FA0FF',mid:'#2447D8',sh:'#152B87',sp:'#EDA624',ang:0},
@@ -1239,11 +1492,9 @@ function buildAbstractFigureSVG(m){
     gtr: {h1:'#E6523A',h2:'#7B74F2',hi:'#FF937E',mid:'#E6523A',sh:'#9C2F1E',sp:'#0E9B88',ang:32}
   }[m.id];
 
-  // Low-poly 3D faceted instrument geometry
   let inst='';
   if(m.id==='f2'||m.id==='f1'||m.id==='db'){
-    const w=m.id==='f2'?30:m.id==='f1'?27:23;
-    const h=m.id==='f2'?40:m.id==='f1'?36:31;
+    const w=m.id==='f2'?30:m.id==='f1'?27:23,h=m.id==='f2'?40:m.id==='f1'?36:31;
     inst=`
       <g class="p-inst">
         <polygon points="${80-w},100 80,109 80,${109+h} ${80-w+2},${100+h}" fill="${pal.mid}"/>
@@ -1302,10 +1553,8 @@ function buildAbstractFigureSVG(m){
       </g>`;
   }
 
-  // 10 DISTINCT ABSTRACT LINEAR BODY VARIATIONS
   let torsoSVG='',legsSVG='',armLSVG='',armRSVG='';
   const bt=m.bodyType;
-
   if(bt==='monolith'){
     legsSVG=`<path d="M69 116 L50 172 M91 116 L112 172" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round"/>`;
     torsoSVG=`<path d="M73 78 V124 M87 78 V124 M64 90 H96" stroke="var(--fg)" stroke-width="8" stroke-linecap="round"/>`;
@@ -1313,19 +1562,16 @@ function buildAbstractFigureSVG(m){
     armRSVG=`<path d="M86 88 L134 84" stroke="var(--fg)" stroke-width="10" stroke-linecap="round"/>`;
   }else if(bt==='arch'){
     legsSVG=`<path d="M74 118 Q58 144 46 170 M86 118 Q102 144 114 170" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round" fill="none"/>`;
-    torsoSVG=`<path d="M80 76 C62 90,62 114,80 124 C98 114,98 90,80 76 Z" fill="none" stroke="var(--fg)" stroke-width="7.8" stroke-linejoin="round"/>
-              <path d="M80 78 V122" stroke="${pal.h2}" stroke-width="4" stroke-linecap="round"/>`;
+    torsoSVG=`<path d="M80 76 C62 90,62 114,80 124 C98 114,98 90,80 76 Z" fill="none" stroke="var(--fg)" stroke-width="7.8" stroke-linejoin="round"/><path d="M80 78 V122" stroke="${pal.h2}" stroke-width="4" stroke-linecap="round"/>`;
     armLSVG=`<path d="M72 88 Q46 78 24 94" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round" fill="none"/>`;
     armRSVG=`<path d="M88 88 Q114 78 136 94" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round" fill="none"/>`;
   }else if(bt==='hourglass'){
     legsSVG=`<path d="M74 120 L44 171 M86 120 L116 171" stroke="var(--fg)" stroke-width="10" stroke-linecap="round"/>`;
-    torsoSVG=`<polygon points="62,80 98,80 80,104" fill="var(--fg)"/>
-              <polygon points="80,100 96,126 64,126" fill="none" stroke="var(--fg)" stroke-width="7.2" stroke-linejoin="round"/>`;
+    torsoSVG=`<polygon points="62,80 98,80 80,104" fill="var(--fg)"/><polygon points="80,100 96,126 64,126" fill="none" stroke="var(--fg)" stroke-width="7.2" stroke-linejoin="round"/>`;
     armLSVG=`<path d="M68 86 L24 78" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round"/>`;
     armRSVG=`<path d="M92 86 L136 96" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round"/>`;
   }else if(bt==='bolt'){
-    legsSVG=`<path d="M78 116 L46 168 M84 116 L118 164" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round"/>
-             <path d="M78 116 L46 168" stroke="${pal.h1}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+    legsSVG=`<path d="M78 116 L46 168 M84 116 L118 164" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round"/><path d="M78 116 L46 168" stroke="${pal.h1}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
     torsoSVG=`<path d="M84 74 L68 98 L90 104 L76 124" stroke="var(--fg)" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
     armLSVG=`<path d="M76 90 L22 98" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round"/>`;
     armRSVG=`<path d="M84 90 L138 80" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round"/>`;
@@ -1336,8 +1582,7 @@ function buildAbstractFigureSVG(m){
     armRSVG=`<path d="M90 86 L134 86 L138 102" stroke="var(--fg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   }else if(bt==='sine'){
     legsSVG=`<path d="M76 118 C66 142,58 156,42 172 M84 118 C96 142,104 156,118 172" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round" fill="none"/>`;
-    torsoSVG=`<path d="M80 74 C66 88,94 106,80 124" stroke="var(--fg)" stroke-width="10" stroke-linecap="round" fill="none"/>
-              <path d="M80 74 C94 88,66 106,80 124" stroke="${pal.hi}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>`;
+    torsoSVG=`<path d="M80 74 C66 88,94 106,80 124" stroke="var(--fg)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M80 74 C94 88,66 106,80 124" stroke="${pal.hi}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>`;
     armLSVG=`<path d="M76 86 C52 74,38 88,24 98" stroke="var(--fg)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
     armRSVG=`<path d="M84 86 C108 74,122 88,136 98" stroke="var(--fg)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
   }else if(bt==='diamond'){
@@ -1352,8 +1597,7 @@ function buildAbstractFigureSVG(m){
     armRSVG=`<path d="M88 90 L132 96" stroke="var(--fg)" stroke-width="9" stroke-linecap="round"/>`;
   }else if(bt==='curve'){
     legsSVG=`<path d="M74 118 L50 172 M88 118 L108 172" stroke="var(--fg)" stroke-width="10" stroke-linecap="round"/>`;
-    torsoSVG=`<path d="M76 76 C68 96,72 110,80 124" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round" fill="none"/>
-              <path d="M86 80 C92 96,90 110,84 122" stroke="${pal.h1}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
+    torsoSVG=`<path d="M76 76 C68 96,72 110,80 124" stroke="var(--fg)" stroke-width="10.5" stroke-linecap="round" fill="none"/><path d="M86 80 C92 96,90 110,84 122" stroke="${pal.h1}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
     armLSVG=`<path d="M74 88 Q48 96 42 114" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round" fill="none"/>`;
     armRSVG=`<path d="M84 86 Q110 82 124 72" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round" fill="none"/>`;
   }else{
@@ -1363,10 +1607,20 @@ function buildAbstractFigureSVG(m){
     armRSVG=`<path d="M88 88 L128 74" stroke="var(--fg)" stroke-width="9.5" stroke-linecap="round"/>`;
   }
 
-  // HEAD: Expressive painted brush circle divided by ONE single abstract line
   const r=26,hy=46;
+  const echoMarkup=m.isBass||m.isGtr?'':`
+    <svg class="actor-echo" width="160" height="188" viewBox="0 0 160 188" fill="none" aria-hidden="true">
+      <circle cx="80" cy="${hy}" r="${r}" fill="${pal.h1}"/>
+      <path d="M66 86 L94 86 L86 126 L74 126 Z M68 122 L46 172 M92 122 L114 172" stroke="${pal.h1}" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <svg class="actor-echo e2" width="160" height="188" viewBox="0 0 160 188" fill="none" aria-hidden="true">
+      <circle cx="80" cy="${hy}" r="${r}" fill="${pal.h2}"/>
+      <path d="M66 86 L94 86 L86 126 L74 126 Z M68 122 L46 172 M92 122 L114 172" stroke="${pal.h2}" stroke-width="10" stroke-linecap="round"/>
+    </svg>`;
+
   return `
   <div class="actor-art">
+    ${echoMarkup}
     <svg class="actor-svg" width="160" height="188" viewBox="0 0 160 188" fill="none" aria-hidden="true">
       <polygon class="p-shadow" points="44,174 80,166 116,174 80,182" fill="rgba(20,22,27,.16)"/>
 
@@ -1399,10 +1653,37 @@ function buildAbstractFigureSVG(m){
   </div>`;
 }
 
-/* =========================================================================
-   5. STAGE CONSTRUCTION (LAYERED INTERACTIVE GROUP)
-   ========================================================================= */
 const rigs={};
+const ripples=[];
+const canvas=$('#soundCanvas');
+const ctx=canvas.getContext('2d');
+
+function resizeCanvas(){
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const rect=canvas.getBoundingClientRect();
+  if(rect.width<10||rect.height<10)return;
+  canvas.width=Math.floor(rect.width*dpr);
+  canvas.height=Math.floor(rect.height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize',resizeCanvas);
+
+function spawnRipple(m,v){
+  if(!m)return;
+  const r=rigs[m.id];
+  const rect=canvas.getBoundingClientRect();
+  let cx=(m.x/100)*rect.width,cy=(m.y/100)*rect.height;
+  if(r&&r.el){
+    const er=r.el.getBoundingClientRect();
+    cx=er.left-rect.left+er.width*0.5;
+    cy=er.top-rect.top+er.height*0.42;
+  }
+  ripples.push({x:cx,y:cy,r:16,maxR:65+v*95+(S.bloco?48:0),a:.48*v,col:m.col,w:S.bloco?3.2:2});
+  if(S.bloco&&!m.isBass&&!m.isGtr){
+    ripples.push({x:cx+(Math.random()-0.5)*36,y:cy+(Math.random()-0.5)*22,r:10,maxR:55+v*80,a:.32*v,col:m.col,w:1.5});
+  }
+  if(ripples.length>48)ripples.splice(0,ripples.length-48);
+}
 
 function buildStage(){
   const stage=$('#stage');
@@ -1434,7 +1715,6 @@ function buildStage(){
       if(e.shiftKey){toggleSolo(m.id);return;}
       toggleMusician(m.id);
     });
-
     el.addEventListener('keydown',e=>{
       if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();toggleMusician(m.id);}
     });
@@ -1442,7 +1722,7 @@ function buildStage(){
     stage.appendChild(el);
 
     rigs[m.id]={
-      el,
+      el,meta:m,
       nm:el.querySelector('.a-nm'),
       soloBtn:el.querySelector('.a-solo'),
       body:el.querySelector('.p-body'),
@@ -1457,21 +1737,20 @@ function buildStage(){
       energy:0,side:1,pitch:5,kind:'o'
     };
   });
+  resizeCanvas();
 }
 
 function toggleMusician(id){
   initAudio();
   if(S.solo){if(S.solo===id)S.solo=null;else{S.solo=null;ON[id]=1;}}
   else ON[id]=ON[id]?0:1;
-  syncBandUI();
-  renderCombos();
+  syncBandUI();renderCombos();
   if(isMusicianActive(id)&&!S.run)auditionMusician(id);
 }
 function toggleSolo(id){
   initAudio();
   S.solo=S.solo===id?null:id;
-  syncBandUI();
-  renderCombos();
+  syncBandUI();renderCombos();
   if(S.solo&&!S.run)auditionMusician(id);
 }
 function auditionMusician(id){
@@ -1496,13 +1775,15 @@ function syncBandUI(){
     rigs.tri.agogoShape.setAttribute('opacity',isAg?'1':'0');
     rigs.tri.nm.textContent=isAg?'Agogô':'Triângulo';
   }
-  $('#bassStatus').textContent=isMusicianActive('bass')?BASS_STYLES[S.bs].n:'OFF';
   $('#gtrStatus').textContent=isMusicianActive('gtr')?GTR_STYLES[S.gs].n:'OFF';
+
+  const bb=$('#bassBadge'),gb=$('#gtrBadge');
+  bb.textContent=isMusicianActive('bass')?(S.bassAuto?'AUTO':'MANUAL'):'OFF';
+  bb.classList.toggle('manual',!S.bassAuto||!isMusicianActive('bass'));
+  gb.textContent=isMusicianActive('gtr')?(S.gtrAuto?'AUTO':'MANUAL'):'OFF';
+  gb.classList.toggle('manual',!S.gtrAuto||!isMusicianActive('gtr'));
 }
 
-/* =========================================================================
-   6. INSTANT-PLAY BAHIAN RHYTHMS + FREE BASS/GUITAR COMBINER UI
-   ========================================================================= */
 function chordName(c){
   const idx=((S.K+c.r)%12+12)%12;
   return KEYNAMES[idx]+(c.q==='m'?'m':c.q==='7'?'7':c.q==='M7'?'7M':'');
@@ -1531,7 +1812,7 @@ function renderCombos(){
   const bOff=document.createElement('button');
   bOff.type='button';bOff.className='gpill off-pill'+(!isMusicianActive('bass')?' on':'');
   bOff.textContent='Off';
-  bOff.onclick=()=>{ON.bass=0;if(S.solo==='bass')S.solo=null;syncBandUI();renderCombos();};
+  bOff.onclick=()=>{ON.bass=0;S.bassAuto=false;if(S.solo==='bass')S.solo=null;syncBandUI();renderCombos();};
   bBox.appendChild(bOff);
 
   BASS_STYLES.forEach((st,i)=>{
@@ -1539,7 +1820,7 @@ function renderCombos(){
     b.type='button';b.className='gpill'+(isMusicianActive('bass')&&S.bs===i?' on':'');
     b.textContent=st.n;
     b.onclick=()=>{
-      S.bs=i;ON.bass=1;if(S.solo&&S.solo!=='bass')S.solo=null;
+      S.bs=i;S.bassAuto=false;ON.bass=1;if(S.solo&&S.solo!=='bass')S.solo=null;
       syncBandUI();renderCombos();
       if(!S.run)start(false);
     };
@@ -1550,7 +1831,7 @@ function renderCombos(){
   const gOff=document.createElement('button');
   gOff.type='button';gOff.className='gpill off-pill'+(!isMusicianActive('gtr')?' on':'');
   gOff.textContent='Off';
-  gOff.onclick=()=>{ON.gtr=0;if(S.solo==='gtr')S.solo=null;syncBandUI();renderCombos();};
+  gOff.onclick=()=>{ON.gtr=0;S.gtrAuto=false;if(S.solo==='gtr')S.solo=null;syncBandUI();renderCombos();};
   gBox.appendChild(gOff);
 
   GTR_STYLES.forEach((st,i)=>{
@@ -1558,7 +1839,7 @@ function renderCombos(){
     b.type='button';b.className='gpill'+(isMusicianActive('gtr')&&S.gs===i?' on':'');
     b.textContent=st.n;
     b.onclick=()=>{
-      S.gs=i;ON.gtr=1;if(S.solo&&S.solo!=='gtr')S.solo=null;
+      S.gs=i;S.gtrAuto=false;ON.gtr=1;if(S.solo&&S.solo!=='gtr')S.solo=null;
       syncBandUI();renderCombos();
       if(!S.run)start(false);
     };
@@ -1566,15 +1847,29 @@ function renderCombos(){
   });
 }
 
+function applyHeuristicMatch(rankOffset=0){
+  const r=RIT[S.rit];
+  const {bassRank,gtrRank}=rankCombosForRhythm(r);
+  S.bs=bassRank[rankOffset%3].i;
+  S.gs=gtrRank[rankOffset%3].i;
+  S.bassAuto=true;
+  S.gtrAuto=true;
+  ON.bass=1;ON.gtr=1;
+}
+
 function selectRhythm(i,autoPlay){
-  S.rit=i;
+  S.rit=i;S.matchRankIdx=0;S.phraseBar=0;
   const r=RIT[i];
   S.bpm=r.b;
   ON.tri=r.triOn?1:0;
   ON.blk=r.blkOn?1:0;
+
+  applyHeuristicMatch(0);
+
   $('#bpm').value=r.b;$('#bv').textContent=r.b;
   renderRepertoire();
   syncBandUI();
+  renderCombos();
   updateClaveVisuals();
   $('#cwChord').textContent=chordName(PROG[S.pr].c[curBar%4]);
   if(autoPlay){
@@ -1593,15 +1888,22 @@ function syncConsoleUI(){
   $('#btnBrk').classList.toggle('on',S.brk);
   $('#btnEnd').classList.toggle('on',S.endP||S.phase==='end');
 
+  $('#blocoBtn').classList.toggle('on',S.bloco);
+  $('#stage').classList.toggle('bloco-on',S.bloco);
+
+  $('#autoArrBtn').classList.toggle('on',S.autoArr);
+  $$('#phraseDots .pd').forEach((d,i)=>d.classList.toggle('on',S.run&&S.autoArr&&i===S.phraseBar));
+
   const hud=$('#hudStatus');
   hud.classList.toggle('live',S.run&&!S.brk);
   const rName=RIT[S.rit].n;
-  if(!S.run)hud.innerHTML=`<strong>${rName}</strong> · toque um ritmo`;
+  const bTag=S.bloco?' · 24×':'';
+  if(!S.run)hud.innerHTML=`<strong>${rName}</strong>${bTag} · toque um ritmo`;
   else if(S.brk)hud.innerHTML=`<strong>BREQUE</strong> · ${rName}`;
   else if(S.phase==='intro')hud.innerHTML=`<strong>INTRO</strong> · ${rName}`;
   else if(S.endP||S.phase==='end')hud.innerHTML=`<strong>FINAL</strong> · ${rName}`;
-  else if(S.fa>=0)hud.innerHTML=`<strong>VIRADA ${S.fa+1}</strong> · ${rName}`;
-  else hud.innerHTML=`<strong>${rName}</strong> · ♩ ${S.bpm}`;
+  else if(S.fa>=0)hud.innerHTML=`<strong>VIRADA ${S.fa+1}</strong> · ${rName}${bTag}`;
+  else hud.innerHTML=`<strong>${rName}</strong>${bTag} · ♩ ${S.bpm}`;
 
   $$('.arch').forEach(b=>b.classList.toggle('on',+b.dataset.sec===S.sec));
 
@@ -1646,9 +1948,6 @@ function updateClaveVisuals(){
   }
 }
 
-/* =========================================================================
-   7. FREE PLAY PADS + KEYBOARD + WEB MIDI
-   ========================================================================= */
 const FREE_PADS=[
   {id:'hf2',n:'Fundo II',v:['f2','X'],key:'z'},
   {id:'hf1',n:'Fundo I',v:['f1','X'],key:'x'},
@@ -1667,10 +1966,10 @@ const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const nn=n=>n<0?'--':NN[n%12]+(Math.floor(n/12)-1);
 
 let savedMap={};
-try{savedMap=JSON.parse(localStorage.getItem('bahia-roda-map3')||'{}')}catch(e){}
+try{savedMap=JSON.parse(localStorage.getItem('bahia-roda-map4')||'{}')}catch(e){}
 FREE_PADS.forEach((p,i)=>{const sv=savedMap[p.id]||[];p.note=sv[0]??36+i;p.key=sv[1]??p.key;});
 function saveMap(){
-  try{const o={};FREE_PADS.forEach(p=>o[p.id]=[p.note,p.key]);localStorage.setItem('bahia-roda-map3',JSON.stringify(o));}catch(e){}
+  try{const o={};FREE_PADS.forEach(p=>o[p.id]=[p.note,p.key]);localStorage.setItem('bahia-roda-map4',JSON.stringify(o));}catch(e){}
 }
 
 function buildFreePads(){
@@ -1726,9 +2025,6 @@ if(!navigator.requestMIDIAccess){
   }).catch(()=>setMidiStatus('Teclado e toque ativos'));
 }
 
-/* =========================================================================
-   8. 60 FPS ABSTRACT CROWD CHOREOGRAPHY
-   ========================================================================= */
 const skyEl=$('#polySky');
 
 function animate(now){
@@ -1737,6 +2033,7 @@ function animate(now){
   while(vis.length&&vis[0].t<=acNow){
     const ev=vis.shift();curStep=ev.s;
     if(ev.bar!==curBar){curBar=ev.bar;barChanged=true;}
+    if(ev.pbar!==undefined)$$('#phraseDots .pd').forEach((d,i)=>d.classList.toggle('on',S.run&&S.autoArr&&i===ev.pbar));
   }
 
   while(hitEvents.length&&hitEvents[0].t<=acNow+.012){
@@ -1744,12 +2041,29 @@ function animate(now){
     if(r){
       r.energy=Math.min(1.4,r.energy+(.68+h.v*.55));
       r.side*=-1;r.pitch=h.pitch;r.kind=h.ch;
+      spawnRipple(r.meta,h.v);
     }
     if(h.id==='f2'||h.id==='f1'||h.id==='bass')lowPulse=Math.min(1,lowPulse+.42);
   }
 
+  const rect=canvas.getBoundingClientRect();
+  ctx.clearRect(0,0,rect.width,rect.height);
+  for(let i=ripples.length-1;i>=0;i--){
+    const rp=ripples[i];
+    rp.r+=(rp.maxR-rp.r)*0.11+0.9;
+    rp.a*=0.91;
+    if(rp.a<0.015){ripples.splice(i,1);continue;}
+    ctx.beginPath();
+    ctx.arc(rp.x,rp.y,rp.r,0,Math.PI*2);
+    ctx.strokeStyle=rp.col;
+    ctx.globalAlpha=rp.a;
+    ctx.lineWidth=rp.w;
+    ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+
   lowPulse*=.88;
-  if(skyEl)skyEl.style.transform=`scale(${(1+lowPulse*.016).toFixed(4)})`;
+  if(skyEl)skyEl.style.transform=`scale(${(1+lowPulse*.018).toFixed(4)})`;
 
   for(let i=0;i<16;i++){
     const isNow=S.run&&i===curStep;
@@ -1803,13 +2117,20 @@ function animate(now){
   requestAnimationFrame(animate);
 }
 
-/* =========================================================================
-   9. WIRING & SHORTCUTS
-   ========================================================================= */
 function triggerFill(v){
   if(!S.run)start(false);
   if(S.fillLoop){S.fl=S.fl===v?-1:v;S.fp=-1;}
   else{S.fp=S.fp===v?-1:v;S.fl=-1;}
+  syncConsoleUI();
+}
+
+function toggleBloco(){
+  S.bloco=!S.bloco;
+  if(C){
+    if(S.bloco)warmupEnsembleBuffers();
+    if(drumHP)drumHP.frequency.setTargetAtTime(S.bloco?36:26,C.currentTime,.05);
+    if(drumRevSend)drumRevSend.gain.setTargetAtTime(S.bloco?.44:.28,C.currentTime,.06);
+  }
   syncConsoleUI();
 }
 
@@ -1827,12 +2148,27 @@ function initApp(){
   $('#vol').oninput=e=>{if(mg)mg.gain.value=+e.target.value/100};
   $('#rev').oninput=e=>{if(revWet)revWet.gain.value=(+e.target.value/100)*.75};
 
+  $('#blocoBtn').onclick=()=>{initAudio();toggleBloco();};
+  $('#mixComboBtn').onclick=()=>{
+    S.matchRankIdx=(S.matchRankIdx+1)%3;
+    applyHeuristicMatch(S.matchRankIdx);
+    syncBandUI();renderCombos();
+    if(!S.run)start(false);
+  };
+  $('#autoArrBtn').onclick=()=>{
+    S.autoArr=!S.autoArr;
+    S.phraseBar=0;
+    syncConsoleUI();
+  };
+
   $('#btnStart').onclick=()=>S.run?stop():start(false);
   $('#btnIntro').onclick=()=>start(true);
   $('#btnBrk').onclick=()=>{if(!S.run)return;S.brk=!S.brk;syncConsoleUI()};
   $('#btnEnd').onclick=()=>{if(S.run&&S.phase==='verse'){S.endP=!S.endP;syncConsoleUI();}};
 
-  $$('.arch').forEach(b=>{b.onclick=()=>{S.sec=+b.dataset.sec;syncConsoleUI()};});
+  $$('.arch').forEach(b=>{
+    b.onclick=()=>{S.sec=+b.dataset.sec;S.phraseBar=0;syncConsoleUI();};
+  });
 
   $('#fillLoopBtn').onclick=()=>{S.fillLoop=!S.fillLoop;if(!S.fillLoop)S.fl=-1;syncConsoleUI();};
   $$('.tri').forEach(b=>{b.onclick=()=>triggerFill(+b.dataset.fill);});
@@ -1860,22 +2196,22 @@ function initApp(){
     if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();S.run?stop():start(false);return;}
     const m=BAND.find(x=>x.key===k);
     if(m){e.preventDefault();toggleMusician(m.id);return;}
-    if(k==='q'){S.sec=0;syncConsoleUI();return;}
-    if(k==='w'){S.sec=1;syncConsoleUI();return;}
-    if(k==='e'){S.sec=2;syncConsoleUI();return;}
+    if(k==='q'){S.sec=0;S.phraseBar=0;syncConsoleUI();return;}
+    if(k==='w'){S.sec=1;S.phraseBar=0;syncConsoleUI();return;}
+    if(k==='e'){S.sec=2;S.phraseBar=0;syncConsoleUI();return;}
     if(k==='r'){triggerFill(0);return;}
     if(k==='t'){triggerFill(1);return;}
     if(k==='y'){triggerFill(2);return;}
     if(k==='b'&&S.run){S.brk=!S.brk;syncConsoleUI();return;}
     if(k==='i'){start(true);return;}
     if(k==='n'&&S.run&&S.phase==='verse'){S.endP=!S.endP;syncConsoleUI();return;}
+    if(k==='m'){initAudio();toggleBloco();return;}
 
     const fp=FREE_PADS.find(q=>q.key===k);
     if(fp){e.preventDefault();fireFreePad(fp,.95);}
   });
 
   selectRhythm(0,false);
-  renderCombos();
   syncConsoleUI();
   requestAnimationFrame(animate);
 }
