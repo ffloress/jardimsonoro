@@ -1,1 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Tambook Groove Station</title>
+<meta name="claude:search" content="Instrumento de percussão no navegador: toque os ritmos de samba-reggae da Escola Olodum (Tambook) com controlador MIDI ou teclado, mais baixo e guitarra afro-reggae. Pads trigger ou latch para verso, refrão, fills, ending e camadas. Sons por síntese modal e Karplus-Strong. Visual amarelo e verde do livro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#00402f;--ink:#fdbd00;--dim:rgba(253,189,0,.6);--line:rgba(253,189,0,.35);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fdbd00;--ink:#00402f;--dim:rgba(0,64,47,.65);--line:rgba(0,64,47,.35);color-scheme:light}}
+:root[data-theme="light"]{--bg:#fdbd00;--ink:#00402f;--dim:rgba(0,64,47,.65);--line:rgba(0,64,47,.35);color-scheme:light}
+:root[data-theme="dark"]{--bg:#00402f;--ink:#fdbd00;--dim:rgba(253,189,0,.6);--line:rgba(253,189,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Space Mono',ui-monospace,monospace;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.w{max-width:980px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;align-items:flex-end;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+header svg{width:clamp(48px,11vw,84px);flex:none}
+h1{font:400 clamp(64px,19vw,176px)/.82 'Bebas Neue',Impact,'Arial Narrow',sans-serif;margin:0;letter-spacing:.01em}
+header p{margin:0 0 6px auto;text-align:right;max-width:15ch;color:var(--dim);font-size:12px}
+h2{font:400 26px/1 'Bebas Neue',Impact,sans-serif;margin:26px 0 10px;letter-spacing:.03em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;color:var(--ink);background:none;border:2px solid var(--ink);padding:6px 10px;cursor:pointer;text-align:left;line-height:1.15}
+.chip small{display:block;color:var(--dim);font-size:11px}
+.chip.on{background:var(--ink);color:var(--bg)}.chip.on small{color:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.bar label{display:flex;gap:8px;align-items:center}
+select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);padding:3px 6px}
+input[type=range]{accent-color:var(--ink);width:150px}
+.dots{display:flex;gap:3px;margin-top:12px}
+.dots i{flex:1;height:10px;border:2px solid var(--ink);max-width:48px}
+.dots i:nth-child(4n+1){height:16px}
+.dots i.on{background:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}
+.pad{position:relative;border:2px solid var(--ink);min-height:112px;padding:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;outline-offset:3px;touch-action:none}
+.pad svg.ic{width:40px;height:40px;margin-bottom:auto}
+.pad b{font:400 22px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em}
+.pad i{font-style:normal;font-size:11px;color:var(--dim)}
+.pad .c{position:absolute;top:4px;right:4px;display:flex;gap:3px}
+.pad u{text-decoration:none;font-size:11px;border:1px solid var(--line);padding:0 5px;color:var(--dim)}
+.pad.on,.pad.hit{background:var(--ink);color:var(--bg)}
+.pad.on i,.pad.on u,.pad.hit i,.pad.hit u{color:var(--bg);border-color:var(--bg)}
+.pad.hit svg.ic{transform:scale(1.18)}
+.pad.learn{border-style:dashed;animation:bl .7s steps(2) infinite}
+@keyframes bl{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.pad.learn{animation:none}.pad.hit svg.ic{transform:none}}
+#ms{margin:0;color:var(--dim)}
+.note{color:var(--dim);font-size:12px;max-width:70ch}
+button:focus-visible,.pad:focus-visible,select:focus-visible{outline:3px solid var(--ink)}
+</style></head><body><div class="w">
+<header>
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="50" cy="50" r="42"/><path d="M50 8v84M50 50 20 80M50 50l30 30"/></svg>
+<h1>Tambook</h1><p>Groove Station da Escola Olodum</p></header>
 
+<h2>Ritmo</h2><div class="chips" id="rit"></div>
+
+<h2>Andamento e harmonia</h2>
+<div class="bar">
+<label>Tempo <input type="range" id="bpm" min="60" max="150" value="116"><b id="bv">116</b></label>
+<label>Volume <input type="range" id="vol" min="0" max="100" value="80"></label>
+<label>Tom <select id="key"></select></label>
+<label>Harmonia <select id="prg"></select></label>
+</div>
+<div class="dots" id="dots"></div>
+
+<div id="pads"></div>
+
+<h2>Controlador</h2>
+<p id="ms">Procurando MIDI...</p>
+<p class="note">Cada pad responde a uma nota MIDI e a uma tecla do computador. Toque em ◎ num pad e depois aperte uma tecla MIDI ou do teclado para reatribuir. T (trigger) age enquanto você segura. L (latch) liga e desliga. No fill, trigger toca uma vez e latch repete a cada compasso. Fill e ending entram no último tempo do compasso. O triângulo está na partitura só em "Búzios do Olodum" e o bloco só em "Angola Jóia Rara": nas outras músicas essas camadas ficam em silêncio, mas os pads de toque livre funcionam sempre. Baixo e guitarra seguem a harmonia escolhida, um acorde por compasso.</p>
+</div>
+<script>
+const $=q=>document.querySelector(q);
+const RIT=[
+{n:'Ponto Principal de Salvador',b:116,db:['X.....x.....xxxx','X..x..x.X..x..xx'],tb:0},
+{n:'Rap do Buzú',b:90,db:['.xx.x.xx.xx.x.xx','x.xxx.xxx.xxx.xx'],tb:1},
+{n:'Olodum Porradão',b:93,db:['..xxx.x...xxx.x.','xxxxx.xxxxxxx.xx'],tb:2},
+{n:'Búzios do Olodum',b:80,db:['X.x..xX.x..xX.x.','X.xxX.x.X.xxX.xx'],tb:0,tri:1},
+{n:'Pout Pourri Afro',b:95,db:['..x..x.x..x..x.x','x.x.xxx.x.x.xxx.'],tb:1},
+{n:'Zumbi Rei',b:112,db:['.x.xx..x.x.xx..x','xxxx.xxxxxxx.xxx'],tb:2},
+{n:'Angola Jóia Rara',b:112,db:['X...x.x.X...x.xx','X.xxx.xxX.xxx.xx'],tb:0,blk:1},
+{n:'Um Canto Para Igualdade',b:128,db:['x..x.x..x..x.x..','x..xx.xxx..xx.xx'],tb:1},
+{n:'Tá na Cara',b:112,db:['x..x..x.x..x..xx','xx.xx.xxxx.xx.xx'],tb:2},
+{n:'Bom Futuro Para Todos Nós',b:102,db:['X.....x.x...xxxx','X..x.xx.X..x.xx.'],tb:0}];
+const RP=['XxxxXxxxXxxxXxxx','XxxXxxXxxxXxxXxx','XxxXxxXxXxxXxxXx'];
+const TB=['o.s.+.s.o.s.o.s.','o.ss+.s.o.ss+.so','o..s+..so..s+.os'];
+const F1='....X.......X...',F2='X.......X.......',TRI='o+++o+++o+++o+++',BLK='X..x..x.X..x.x..',INTRO='....XxxxXxxxXxxx',E='X.xxX.xxX.X.X..X';
+const FILLS=[{r:'xxxX',d:'xxXX',f:'X.X.',t:'ssso'},{r:'X.xX',d:'xXxX',f:'X.XX',t:'o+o+'},{r:'XXXX',d:'XxXx',f:'XXXX',t:'ssss'}];
+const BASS=['1.....1.....5.1.','1..1..5.1..1.58.','1.1.5.1.8.1.5.8.'];
+const GTR=['..x...x...x...x.','x.xx.xx.x.xx.xx.','1.2.3.2.1.2.3.4.'];
+const PROG=[
+{n:'i · ♭VII · ♭VI · ♭VII',c:[{r:0,q:0},{r:-2,q:1},{r:-4,q:1},{r:-2,q:1}]},
+{n:'i · iv · i · V',c:[{r:0,q:0},{r:5,q:0},{r:0,q:0},{r:7,q:1}]},
+{n:'i · i · ♭VI · ♭VII',c:[{r:0,q:0},{r:0,q:0},{r:-4,q:1},{r:-2,q:1}]}];
+const KEYSEL=[['Mi',-5],['Fá',-4],['Sol',-2],['Lá',0],['Si',2],['Dó',3],['Ré',5]];
+const INS=['f1','f2','db','rp','tr','tb','tri','blk'];
+
+/* ---------- áudio ---------- */
+let C,bus,mg,NB;
+const MEM=[1,1.593,2.136,2.296,2.653,2.917];
+const D={f1:{f:62,dec:.95,n:4,br:1.2,g:1.3,a:.9,noi:.2},f2:{f:49,dec:1.1,n:4,br:1.2,g:1.4,a:1,noi:.2},db:{f:84,dec:.6,n:5,br:1.1,g:1,a:.6,noi:.3},
+rp:{f:215,dec:.2,n:6,br:.8,g:.55,a:.25,noi:.5},tr:{f:310,dec:.12,n:6,br:.8,g:.45,a:.2,noi:.4,sn:.12},
+tbo:{f:165,dec:.36,n:5,br:1,g:.8,a:.4,noi:.3},tbs:{f:470,dec:.08,n:6,br:.6,g:.5,noi:.9},tbb:{f:118,dec:.12,n:3,br:1.4,g:.8,a:.3,noi:.2}};
+function init(){if(C)return;C=new(window.AudioContext||window.webkitAudioContext)();
+bus=C.createGain();bus.gain.value=.8;const cp=C.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;
+mg=C.createGain();mg.gain.value=.8;bus.connect(cp);cp.connect(mg);mg.connect(C.destination);
+NB=C.createBuffer(1,C.sampleRate,C.sampleRate);const n=NB.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;
+const cv=C.createConvolver(),L=C.sampleRate*1.8|0,b=C.createBuffer(2,L,C.sampleRate);
+for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<L;i++){y+=((Math.random()*2-1)-y)*.35;d[i]=y*Math.pow(1-i/L,3)*2}}
+cv.buffer=b;const w=C.createGain();w.gain.value=.22;bus.connect(w);w.connect(cv);cv.connect(mg);
+const sy=C.createGain();sy.gain.value=.5;bus.connect(sy);
+[49,62,84,78,99,134,215,310].forEach(f=>{const q=C.createBiquadFilter();q.type='bandpass';q.frequency.value=f;q.Q.value=60;
+const g=C.createGain();g.gain.value=3;sy.connect(q);q.connect(g);g.connect(mg)})}
+function mode(t,f,a,dec,v,dest,gl){const o=C.createOscillator(),g=C.createGain();
+o.frequency.setValueAtTime(f*(1+gl*v),t);o.frequency.exponentialRampToValueAtTime(f,t+.03);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+o.connect(g);g.connect(dest);o.start(t);o.stop(t+dec+.05)}
+function nz(t,dur,type,fq,q,a,dest){const s=C.createBufferSource();s.buffer=NB;const f=C.createBiquadFilter();f.type=type;f.frequency.value=fq;f.Q.value=q;
+const g=C.createGain();g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+function drum(P,v,t){for(let i=0;i<P.n;i++)mode(t,P.f*MEM[i],P.g*.5/Math.pow(i+1,P.br),P.dec/(1+.5*i),v,bus,.18);
+if(P.a)mode(t,P.f*.63,P.a*.5,P.dec*1.5,v,bus,.1);
+nz(t,.012,'bandpass',P.f*4+900,1.2,P.noi*v,bus);if(P.sn)nz(t,P.sn,'highpass',2800,.7,.3*v,bus)}
+function tri(v,t,open){const l=C.createBiquadFilter();l.type='lowpass';l.frequency.value=4500;l.connect(bus);const d=open?.9:.08;
+[1,2.76,5.4].forEach((m,i)=>mode(t,1500*m,.05/(i+1),d/(1+i*.3),v,l,0))}
+function blk(v,t){mode(t,880,.35,.07,v,bus,0);mode(t,1480,.2,.05,v,bus,0);nz(t,.005,'bandpass',2500,2,.3*v,bus)}
+/* corda: Karplus-Strong com linha de atraso e filtro no laço */
+function ks(f,t,dur,fb,fc,v,dest){const dl=C.createDelay(.1),lp=C.createBiquadFilter(),g=C.createGain(),o=C.createGain(),bf=C.createBiquadFilter(),s=C.createBufferSource();
+lp.type='lowpass';lp.frequency.value=fc;lp.Q.value=.707;g.gain.value=fb;
+dl.delayTime.value=Math.max(1/f-.225/fc,128/C.sampleRate);
+bf.type='lowpass';bf.frequency.value=fc*1.5;s.buffer=NB;
+s.connect(bf);bf.connect(dl);dl.connect(lp);lp.connect(g);g.connect(dl);dl.connect(o);
+o.gain.setValueAtTime(v,t);o.gain.setValueAtTime(v,t+dur*.5);o.gain.exponentialRampToValueAtTime(.001,t+dur);
+o.connect(dest);s.start(t,Math.random()*.5);s.stop(t+1/f);
+setTimeout(()=>{o.disconnect();dl.disconnect();g.disconnect()},Math.max(0,(t-C.currentTime+dur)*1000)+300)}
+function chordNow(){return PROG[S.pr].c[S.cb]}
+function bass(c,t,v){const h=chordNow();let f=55*Math.pow(2,(S.K+h.r+(c=='5'?7:c=='8'?12:0))/12);while(f<41)f*=2;
+ks(f,t,.5,.996,900,.9*v,bus);mode(t,f,.45,.45,v,bus,0)}
+function gtr(c,t,v){const h=chordNow(),iv=h.q?[0,7,12,16]:[0,7,12,15];
+const fr=n=>{let f=110*Math.pow(2,(S.K+h.r+iv[n])/12);while(f>340)f/=2;return f};
+if(c>='1'&&c<='4')return ks(fr(c-1),t,.8,.994,2600,.55*v,bus);
+iv.forEach((_,n)=>ks(fr(n),t+n*.006,c=='X'?.45:.09,c=='X'?.99:.95,2200,.3*v,bus))}
+function play(i,c,t,v){const d=Math.max(0,(t-C.currentTime)*1000)+performance.now();
+P.forEach(q=>{if(q.ic==i&&(q.k=='layer'||((q.k=='bass'||q.k=='gtr')&&isOn(q)))){q.t0=d;q.t1=d+110}});
+if(i=='tri')return tri(v,t,c!=='+');if(i=='blk')return blk(v,t);if(i=='bass')return bass(c,t,v);if(i=='gtr')return gtr(c,t,v);
+drum(i=='tb'?D[c=='s'?'tbs':c=='+'?'tbb':'tbo']:D[i],v,t)}
+
+/* ---------- sequenciador ---------- */
+const S={run:false,step:0,sec:0,ps:0,rit:0,bpm:116,brk:false,fp:-1,fl:-1,fa:-1,endP:false,phase:'verse',learn:null,bp:-1,bq:-1,gp:-1,gq:-1,K:0,pr:0,cb:0};
+const L={f1:1,f2:1,db:1,rp:1,tr:1,tb:1,tri:1,blk:1};
+let nextT=0,cur=0;const vis=[];
+function tick(t){
+const s=S.step%16,R=RIT[S.rit];S.cb=(S.step>>4)%4;
+if(s==0&&S.step>0){if(S.phase=='intro')S.phase='verse';else if(S.phase=='end')S.phase='final'}
+if(s==0&&S.phase=='verse'&&S.endP){S.phase='end';S.endP=false}
+vis.push({t,s});
+if(S.phase=='final'){if(s){stop();return}
+['f1','f2','db','rp','tr'].forEach(i=>{if(L[i])play(i,'X',t,1.1)});if(L.tb)play('tb','o',t,1);if(R.tri&&L.tri)play('tri','o',t,1);
+if(S.bp>=0)play('bass','1',t,1.1);if(S.gp>=0)play('gtr','X',t,1);return}
+if(s==12&&S.phase=='verse'){const f=S.fp>=0?S.fp:S.fl;if(f>=0){S.fa=f;S.fp=-1}}
+if(s==0)S.fa=-1;
+let p;const sc=S.sec;
+if(S.phase=='intro')p={rp:INTRO,tr:INTRO};
+else if(S.phase=='end')p={f1:E,f2:E,db:E,rp:E,tr:E,tb:E};
+else p={f1:F1,f2:F2,db:R.db[sc?1:0],rp:RP[sc],tr:RP[sc],tb:TB[(R.tb+(sc?1:0))%3],tri:R.tri?TRI:'',blk:R.blk?BLK:''};
+INS.forEach(i=>{let c;
+if(S.fa>=0&&s>=12&&!'tri,blk'.includes(i)){const F=FILLS[S.fa];c=({rp:F.r,tr:F.r,db:F.d,f1:F.f,f2:F.f,tb:F.t})[i][s-12]}
+else c=(p[i]||'')[s];
+if(!c||c=='.'||!L[i]||S.brk)return;
+const v=({X:1,x:.6,r:.3})[c]||.85;
+play(i,c,t+(Math.random()-.5)*.006,v*(.92+Math.random()*.16))});
+if(S.brk||S.phase=='intro')return;
+const bs=S.phase=='end'?E.replace(/[Xx]/g,'1'):S.bp>=0?BASS[S.bp]:'',gs=S.phase=='end'?E:S.gp>=0?GTR[S.gp]:'';
+let c=bs[s];if(c&&c!='.')play('bass',c,t,.9+Math.random()*.1);
+c=gs[s];if(c&&c!='.')play('gtr',c,t+(Math.random()-.5)*.004,.9+Math.random()*.1)}
+function sched(){while(S.run&&nextT<C.currentTime+.12){tick(nextT);S.step++;nextT+=60/S.bpm/4}}
+setInterval(()=>{if(C)sched()},25);
+function start(intro){init();C.resume();S.step=0;S.phase=intro?'intro':'verse';S.fa=-1;S.fp=-1;S.endP=false;nextT=C.currentTime+.08;S.run=true}
+function stop(){S.run=false;S.phase='verse';S.cb=0}
+
+/* ---------- pads e ícones ---------- */
+const dr=(x,y,rx,ry,h,ex='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/><path d="M${x-rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${rx*2} 0v${-h}"/>${ex}`;
+const peace='<circle cx="30" cy="12" r="4"/><path d="M30 8v8M30 12l-3 3M30 12l3 3"/>';
+const IC={
+f1:dr(30,12,24,7,32,peace+'<path d="M6 28a24 7 0 0 0 48 0M6 38a24 7 0 0 0 48 0"/>'),
+f2:dr(30,10,27,8,34,peace.replace(/12/g,'10')+'<path d="M3 26a27 8 0 0 0 54 0M3 38a27 8 0 0 0 54 0"/>'),
+db:dr(30,16,22,6,26,'<path d="M8 28a22 6 0 0 0 44 0M8 36a22 6 0 0 0 44 0"/>'),
+rp:dr(30,22,17,5,18,'<path d="M13 33a17 5 0 0 0 34 0"/>'),
+tr:dr(30,26,19,5,10,'<path d="M13 33h34"/>'),
+tb:'<ellipse cx="30" cy="9" rx="12" ry="3.5"/><path d="M18 9 24 54h12L42 9M22 24h16M24 38h12"/>',
+tri:'<path d="M30 8 52 48H8z"/><path d="M12 54l10-6"/>',
+blk:'<rect x="6" y="20" width="48" height="22" rx="3"/><path d="M16 31h28M12 26v10M48 26v10"/>',
+bass:'<ellipse cx="20" cy="44" rx="11" ry="9"/><path d="M27 38 53 8M50 5l6 6M15 40l8 8"/>',
+gtr:'<circle cx="21" cy="44" r="11"/><circle cx="31" cy="33" r="6"/><circle cx="21" cy="44" r="3"/><path d="M35 29 53 9M50 6l6 6"/>'};
+const NAMES=['Fundo I','Fundo II','Dobrado','Repique','Tarol','Timbal','Triângulo','Bloco'];
+const P=[
+{id:'start',g:'Transporte',n:'Start / Stop',k:'start',m:'L'},
+{id:'intro',g:'Transporte',n:'Intro',k:'intro'},
+{id:'end',g:'Transporte',n:'Ending',k:'end'},
+{id:'brk',g:'Transporte',n:'Pausa',k:'brk',m:'T'},
+{id:'sA',g:'Seção',n:'Verso A',k:'sec',v:0,m:'L'},
+{id:'sB',g:'Seção',n:'Verso B',k:'sec',v:1,m:'L'},
+{id:'sR',g:'Seção',n:'Refrão',k:'sec',v:2,m:'L'},
+{id:'fl1',g:'Fills',n:'Fill 1',k:'fill',v:0,m:'T'},
+{id:'fl2',g:'Fills',n:'Fill 2',k:'fill',v:1,m:'T'},
+{id:'fl3',g:'Fills',n:'Fill 3',k:'fill',v:2,m:'T'},
+...INS.map((x,i)=>({id:'L'+x,g:'Camadas de percussão',n:NAMES[i],k:'layer',v:x,m:'L',ic:x})),
+{id:'b0',g:'Baixo',n:'Baixo um drop',k:'bass',v:0,m:'L',ic:'bass'},
+{id:'b1',g:'Baixo',n:'Baixo Olodum',k:'bass',v:1,m:'L',ic:'bass'},
+{id:'b2',g:'Baixo',n:'Baixo marcha',k:'bass',v:2,m:'L',ic:'bass'},
+{id:'g0',g:'Guitarra',n:'Skank',k:'gtr',v:0,m:'L',ic:'gtr'},
+{id:'g1',g:'Guitarra',n:'Palhetada',k:'gtr',v:1,m:'L',ic:'gtr'},
+{id:'g2',g:'Guitarra',n:'Arpejo',k:'gtr',v:2,m:'L',ic:'gtr'},
+{id:'hf1',g:'Toque livre',n:'Fundo I',k:'hit',v:['f1','o'],ic:'f1'},
+{id:'hf2',g:'Toque livre',n:'Fundo II',k:'hit',v:['f2','o'],ic:'f2'},
+{id:'hdb',g:'Toque livre',n:'Dobrado',k:'hit',v:['db','o'],ic:'db'},
+{id:'hrp',g:'Toque livre',n:'Repique',k:'hit',v:['rp','o'],ic:'rp'},
+{id:'htr',g:'Toque livre',n:'Tarol',k:'hit',v:['tr','o'],ic:'tr'},
+{id:'hto',g:'Toque livre',n:'Timbal aberto',k:'hit',v:['tb','o'],ic:'tb'},
+{id:'hts',g:'Toque livre',n:'Timbal agudo',k:'hit',v:['tb','s'],ic:'tb'},
+{id:'htb',g:'Toque livre',n:'Timbal baixo',k:'hit',v:['tb','+'],ic:'tb'},
+{id:'ht1',g:'Toque livre',n:'Triângulo aberto',k:'hit',v:['tri','o'],ic:'tri'},
+{id:'ht2',g:'Toque livre',n:'Triângulo abafado',k:'hit',v:['tri','+'],ic:'tri'},
+{id:'hbl',g:'Toque livre',n:'Bloco',k:'hit',v:['blk','x'],ic:'blk'},
+{id:'hba',g:'Toque livre',n:'Nota grave',k:'hit',v:['bass','1'],ic:'bass'},
+{id:'hgc',g:'Toque livre',n:'Acorde',k:'hit',v:['gtr','X'],ic:'gtr'}];
+const KEYS='1234567890qwertyuiopasdfghjklzxcvbnm,';
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const nn=n=>n<0?'--':NN[n%12]+(Math.floor(n/12)-1);
+let saved={};try{saved=JSON.parse(localStorage.getItem('tambook-map2')||'{}')}catch(e){}
+P.forEach((p,i)=>{const s=saved[p.id]||[];p.note=s[0]??36+i;p.key=s[1]??KEYS[i];if(s[2])p.m=s[2]});
+function save(){try{const o={};P.forEach(p=>o[p.id]=[p.note,p.key,p.m]);localStorage.setItem('tambook-map2',JSON.stringify(o))}catch(e){}}
+P.filter(p=>p.k=='layer'&&p.m=='T').forEach(p=>L[p.v]=0);
+
+const root=$('#pads');let grp='';
+P.forEach(p=>{if(p.g!=grp){grp=p.g;root.insertAdjacentHTML('beforeend','<h2>'+grp+'</h2><div class="grid"></div>')}
+const el=document.createElement('div');el.className='pad';el.tabIndex=0;p.el=el;
+const ico=p.ic?'<svg class="ic" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+IC[p.ic]+'</svg>':'';
+el.innerHTML='<span class="c">'+(p.m?'<u data-m>'+p.m+'</u>':'')+'<u data-l title="Reatribuir">◎</u></span>'+ico+'<b>'+p.n+'</b><i></i>';
+root.lastElementChild.appendChild(el);
+p.lab=()=>{el.querySelector('i').textContent=p.key.toUpperCase()+' · '+nn(p.note);const m=el.querySelector('[data-m]');if(m)m.textContent=p.m};p.lab();
+el.addEventListener('pointerdown',e=>{
+if(e.target.closest('[data-m]')){p.m=p.m=='L'?'T':'L';if(p.k=='layer')L[p.v]=p.m=='L'?1:0;p.lab();save();return}
+if(e.target.closest('[data-l]')){S.learn=p;ms('Aperte uma tecla MIDI ou do teclado para "'+p.n+'"');return}
+el.setPointerCapture(e.pointerId);press(p,.9)});
+['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>rel(p)))});
+
+function press(p,vel){init();const lt=p.m=='L';
+if(p.k=='hit'||p.k=='intro'||p.k=='end'){p.t0=performance.now();p.t1=p.t0+120}
+switch(p.k){
+case'start':if(lt)S.run?stop():start();else start();break;
+case'intro':if(!S.run)start(true);break;
+case'brk':S.brk=lt?!S.brk:true;break;
+case'end':if(S.run&&S.phase=='verse')S.endP=true;break;
+case'sec':if(!lt)S.ps=S.sec;S.sec=p.v;break;
+case'fill':if(lt)S.fl=S.fl==p.v?-1:p.v;else S.fp=p.v;break;
+case'layer':L[p.v]=lt?!L[p.v]:1;break;
+case'bass':if(lt)S.bp=S.bp==p.v?-1:p.v;else{S.bq=S.bp;S.bp=p.v}break;
+case'gtr':if(lt)S.gp=S.gp==p.v?-1:p.v;else{S.gq=S.gp;S.gp=p.v}break;
+case'hit':play(p.v[0],p.v[1],C.currentTime+.005,.5+vel*.6)}}
+function rel(p){if(p.m!='T')return;
+if(p.k=='start')stop();if(p.k=='brk')S.brk=false;if(p.k=='sec')S.sec=S.ps;if(p.k=='layer')L[p.v]=0;
+if(p.k=='bass')S.bp=S.bq;if(p.k=='gtr')S.gp=S.gq}
+const isOn=p=>!!({start:S.run,sec:S.sec==p.v,layer:L[p.v],brk:S.brk,fill:S.fl==p.v||S.fp==p.v||S.fa==p.v,end:S.endP||S.phase=='end',bass:S.bp==p.v,gtr:S.gp==p.v})[p.k];
+
+/* ---------- ritmos, tempo, volume, tom ---------- */
+RIT.forEach((r,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML=r.n+'<small>♩ = '+r.b+(r.tri?' · triângulo':'')+(r.blk?' · bloco':'')+'</small>';
+b.onclick=()=>{S.rit=i;S.bpm=r.b;$('#bpm').value=r.b;$('#bv').textContent=r.b;[...$('#rit').children].forEach((c,j)=>c.classList.toggle('on',i==j))};$('#rit').appendChild(b)});
+$('#rit').children[0].classList.add('on');
+KEYSEL.forEach(([n,k])=>$('#key').add(new Option(n+' menor',k,k==0,k==0)));
+PROG.forEach((g,i)=>$('#prg').add(new Option(g.n,i)));
+$('#key').onchange=e=>S.K=+e.target.value;$('#prg').onchange=e=>S.pr=+e.target.value;
+$('#bpm').oninput=e=>{S.bpm=+e.target.value;$('#bv').textContent=S.bpm};
+$('#vol').oninput=e=>{init();mg.gain.value=e.target.value/100};
+const dots=[];for(let i=0;i<16;i++){const d=document.createElement('i');dots.push(d);$('#dots').appendChild(d)}
+(function loop(){if(C)while(vis.length&&vis[0].t<=C.currentTime)cur=vis.shift().s;
+const n=performance.now();
+dots.forEach((d,i)=>d.classList.toggle('on',S.run&&i==cur));
+P.forEach(p=>{p.el.classList.toggle('on',isOn(p));p.el.classList.toggle('hit',n>=(p.t0||1e18)&&n<(p.t1||0));p.el.classList.toggle('learn',S.learn==p)});
+requestAnimationFrame(loop)})();
+
+/* ---------- teclado e MIDI ---------- */
+function assign(p,o){P.forEach(q=>{if(q!==p){if(o.note!=null&&q.note==o.note)q.note=-1;if(o.key&&q.key==o.key)q.key='·'}});
+Object.assign(p,o);P.forEach(q=>q.lab());save();ms('Atribuído: '+p.n)}
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.target.tagName=='SELECT')return;const k=e.key.toLowerCase();
+if(S.learn){if(k.length==1){assign(S.learn,{key:k});S.learn=null;e.preventDefault()}return}
+const p=P.find(q=>q.key==k);if(p){e.preventDefault();press(p,.9)}});
+addEventListener('keyup',e=>{const p=P.find(q=>q.key==e.key.toLowerCase());if(p)rel(p)});
+function ms(t){$('#ms').textContent=t}
+function mm(e){const[s,n,v]=e.data,c=s&240,on=c==144&&v>0;
+if(!on&&!(c==128||c==144))return;
+if(S.learn){if(on){assign(S.learn,{note:n});S.learn=null}return}
+const p=P.find(q=>q.note==n);if(!p)return;on?press(p,v/127):rel(p)}
+if(!navigator.requestMIDIAccess)ms('Web MIDI indisponível neste navegador. Use o teclado ou toque nos pads.');
+else navigator.requestMIDIAccess().then(a=>{const bind=()=>{const n=[];a.inputs.forEach(i=>{i.onmidimessage=mm;n.push(i.name)});
+ms(n.length?'MIDI conectado: '+n.join(', '):'Nenhum controlador MIDI encontrado. Conecte um; teclado e toque funcionam.')};a.onstatechange=bind;bind()})
+.catch(()=>ms('Acesso MIDI bloqueado. Abra esta página em aba própria e permita o MIDI; teclado e toque funcionam.'));
+</script></body></html>
