@@ -28,8 +28,8 @@
   --bg-wash-1:rgba(244,182,0,.13);
   --bg-wash-2:rgba(0,120,73,.09);
   --bg-wash-3:rgba(28,59,158,.08);
-  --glass:rgba(252,248,240,.72);
-  --glass-strong:rgba(252,248,240,.9);
+  --glass:rgba(252,248,240,.74);
+  --glass-strong:rgba(252,248,240,.92);
   --fg:#151615;
   --muted:rgba(21,22,21,.62);
   --hairline:rgba(21,22,21,.15);
@@ -47,8 +47,8 @@
   --bg-wash-1:rgba(244,182,0,.11);
   --bg-wash-2:rgba(0,120,73,.16);
   --bg-wash-3:rgba(216,49,36,.10);
-  --glass:rgba(15,30,34,.68);
-  --glass-strong:rgba(18,36,41,.88);
+  --glass:rgba(15,30,34,.70);
+  --glass-strong:rgba(18,36,41,.90);
   --fg:#F5EFE3;
   --muted:rgba(245,239,227,.64);
   --hairline:rgba(244,182,0,.22);
@@ -88,7 +88,7 @@ body::after{
 /* Full-bleed Alberto Pitta Serigrafia Tapestry Layer (Cowries, Spirals, Birds, Waves) */
 .tapestry-bg{
   position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;
-  opacity:.95;
+  opacity:.95;will-change:transform;
 }
 
 /* Thin Painterly Olodum Ribbon at Top */
@@ -164,7 +164,6 @@ h1.art-title .grn{color:var(--green)}
 
 /* =========================================================================
    HERO STAGE: OPEN SERIGRAPHIC RODA BANTO (10 ORGANIC BRUSH MUSICIANS)
-   Zero rectangular cards · Free-floating painted medallions on open cloth
    ========================================================================= */
 .roda-arena{
   position:relative;padding:12px 0 22px;margin-bottom:20px;
@@ -183,7 +182,6 @@ h1.art-title .grn{color:var(--green)}
   align-items:end;
 }
 
-/* Each Musician stands on a unique organic hand-painted cloth aura (NO BOXES) */
 .musician{
   position:relative;display:flex;flex-direction:column;align-items:center;
   padding:10px 6px 12px;cursor:pointer;background:transparent;border:0;
@@ -194,13 +192,12 @@ h1.art-title .grn{color:var(--green)}
 .musician:nth-child(even){transform:translateY(6px)}
 .musician:hover{transform:translateY(-9px) scale(1.02)}
 
-/* Organic Serigraphic Pigment Blob Behind Each Performer */
 .m-aura{
   position:absolute;top:24px;left:50%;width:min(148px,88%);aspect-ratio:1/1.02;
   transform:translateX(-50%);pointer-events:none;z-index:0;
   background:var(--m-aura,rgba(244,182,0,.22));
   border-radius:var(--m-blob,56% 44% 62% 38% / 48% 58% 42% 52%);
-  transition:transform .25s ease,opacity .28s ease,background .25s ease,filter .28s ease;
+  transition:opacity .28s ease,background .25s ease,filter .28s ease;
 }
 .musician.active .m-aura{opacity:1}
 .musician.muted .m-aura{
@@ -210,7 +207,6 @@ h1.art-title .grn{color:var(--green)}
 .musician.muted .figure-svg{opacity:.26;filter:grayscale(1) contrast(.85)}
 .musician.muted .m-name{opacity:.42}
 
-/* Subtle floating Solo bead & key indicator */
 .m-float-meta{
   position:relative;z-index:2;width:100%;max-width:162px;
   display:flex;align-items:center;justify-content:space-between;padding:0 6px;
@@ -248,7 +244,6 @@ h1.art-title .grn{color:var(--green)}
   color:var(--muted);text-align:center;min-height:15px;
 }
 
-/* Curved Organic Groove Selector for Bass & Guitar */
 .style-pill{
   position:relative;z-index:3;margin-top:7px;
   display:inline-flex;align-items:center;gap:5px;
@@ -270,7 +265,7 @@ h1.art-title .grn{color:var(--green)}
 :root[data-theme="dudu"] .style-name{color:var(--gold)}
 
 /* =========================================================================
-   SCULPTURAL BAUHAUS × PITTA REGÊNCIA RIBBON (FLUID, NON-SQUARE, INTUITIVE)
+   SCULPTURAL BAUHAUS × PITTA REGÊNCIA RIBBON
    ========================================================================= */
 .regencia-cloud{
   position:relative;border-radius:36px 28px 34px 26px;
@@ -302,7 +297,7 @@ h1.art-title .grn{color:var(--green)}
 .phase-pill.gold{background:var(--gold);color:var(--charcoal)}
 .phase-pill.warn{background:var(--red);color:var(--cotton)}
 
-/* 01: SCULPTURAL LIFECYCLE ARC (CRESCENT INTRO · SUN CIRCLE PLAY · TWIN BARS · END) */
+/* 01: SCULPTURAL LIFECYCLE ARC */
 .flow-arc{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   position:relative;padding:4px 0;
@@ -321,11 +316,9 @@ h1.art-title .grn{color:var(--green)}
 .orb-btn svg{width:24px;height:24px;display:block}
 .orb-btn span{font:700 9px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
 
-/* Crescent Intro */
 .orb-btn.intro{width:64px;height:64px;border-radius:50% 24% 24% 50% / 50%}
 .orb-btn.intro.on{background:var(--gold);color:var(--charcoal);border-color:var(--gold)}
 
-/* Monumental Sun Circle Play/Stop */
 .orb-btn.play{
   width:84px;height:84px;border-radius:50%;border:0;
   background:var(--red);color:var(--cotton);
@@ -336,16 +329,14 @@ h1.art-title .grn{color:var(--green)}
 .orb-btn.play.on{background:var(--charcoal);color:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.28)}
 :root[data-theme="dudu"] .orb-btn.play.on{background:var(--gold);color:var(--charcoal)}
 
-/* Twin Pillars Break */
 .orb-btn.brk{width:62px;height:62px;border-radius:20px}
 .orb-btn.brk.on{background:var(--gold);color:var(--charcoal);border-style:dashed;border-color:var(--charcoal)}
 
-/* Cadence End */
 .orb-btn.end{width:64px;height:64px;border-radius:24% 50% 50% 24% / 50%}
 .orb-btn.end.on{background:var(--red);color:var(--cotton);border-color:var(--red);animation:softBlink .75s ease-in-out infinite}
 @keyframes softBlink{50%{opacity:.58}}
 
-/* 02: ASCENDING ORGANIC ARCHES (VERSO A -> VERSO B -> REFRÃO) */
+/* 02: ASCENDING ORGANIC ARCHES */
 .intensity-arches{
   display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;height:86px;
 }
@@ -366,7 +357,7 @@ h1.art-title .grn{color:var(--green)}
 .arch-btn.on[data-sec="1"]{background:var(--gold);color:var(--charcoal);border-color:var(--gold)}
 .arch-btn.on[data-sec="2"]{background:var(--red);color:var(--cotton);border-color:var(--red)}
 
-/* 03: SCULPTURAL BAUHAUS TRIANGLES FOR VIRADAS / FILLS */
+/* 03: SCULPTURAL BAUHAUS TRIANGLES */
 .loop-bead{
   appearance:none;border:1.5px solid var(--hairline);background:var(--glass-strong);color:var(--fg);
   font:700 9.5px/1 'Space Mono',monospace;padding:4px 10px;border-radius:999px;cursor:pointer;
@@ -434,7 +425,6 @@ h1.art-title .grn{color:var(--green)}
 .b-node.on{background:var(--gold);border-color:var(--gold);transform:scale(1.32)}
 .b-node.on:nth-child(4n+1){background:var(--red);border-color:var(--red)}
 
-/* Circular Sankofa / Cosmograma Wheel */
 .clave-wheel{width:92px;height:92px;flex:none;display:block}
 .cw-ring{fill:none;stroke:var(--hairline);stroke-width:2}
 .cw-axis{stroke:var(--hairline);stroke-width:1;stroke-dasharray:2 4}
@@ -444,7 +434,6 @@ h1.art-title .grn{color:var(--green)}
 .cw-chord{font:400 22px/1 'Bebas Neue',sans-serif;fill:var(--fg);text-anchor:middle;dominant-baseline:central}
 .cw-sub{font:700 8px/1 'Space Mono',monospace;fill:var(--muted);text-anchor:middle;letter-spacing:.1em}
 
-/* Floating Studio Sound & Harmony Strip (Tempo · Key · Harmony · Lexicon Reverb · Vol) */
 .sound-ribbon{
   margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline);
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
@@ -455,7 +444,7 @@ h1.art-title .grn{color:var(--green)}
   font:700 9.5px/1 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
 }
 .ctrl b{color:var(--fg);font-size:12px;min-width:28px}
-.ctrl input[type=range]{accent-color:var(--red);width:96px;cursor:pointer}
+.ctrl input[type=range]{accent-color:var(--red);width:94px;cursor:pointer}
 .ctrl select{
   font:700 10.5px/1.2 'Space Mono',monospace;color:var(--fg);background:var(--glass-strong);
   border:1.5px solid var(--hairline);border-radius:999px;padding:6px 12px;cursor:pointer;
@@ -488,9 +477,7 @@ h1.art-title .grn{color:var(--green)}
 .ftab:hover{border-color:var(--gold)}
 .ftab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
-.repertoire-stream{
-  display:flex;flex-wrap:wrap;gap:9px;
-}
+.repertoire-stream{display:flex;flex-wrap:wrap;gap:9px}
 .rit-ribbon{
   appearance:none;cursor:pointer;text-align:left;
   border:1.5px solid var(--hairline);background:var(--glass);color:var(--fg);
@@ -569,7 +556,7 @@ button:focus-visible,.musician:focus-visible,.pad:focus-visible,select:focus-vis
 <div class="olodum-thread" aria-hidden="true"></div>
 
 <!-- AMBIENT SERIGRAPHIC CLOTH LAYER (ALBERTO PITTA · FÚNFÚN DÚDÚ MOTIFS) -->
-<svg class="tapestry-bg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class="tapestry-bg" id="tapestryBg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <!-- Sobre Branco / Richelieu Organic Cowrie Medallion (Top Left) -->
   <g transform="translate(110 130)" fill="none" stroke="var(--stamp)" stroke-width="2.2">
     <circle cx="0" cy="0" r="128" stroke-dasharray="10 8"/>
@@ -579,7 +566,7 @@ button:focus-visible,.musician:focus-visible,.pad:focus-visible,select:focus-vis
     <path d="M0 -54 L0 54 M-54 0 L54 0" stroke-dasharray="3 6"/>
   </g>
 
-  <!-- Stylized Àkùko / Bird & Opaxorô Spiral Stamp (Top Right) -->
+  <!-- Stylized Àkùko / Bird & Opaxorô Stamp (Top Right) -->
   <g transform="translate(1275 185) rotate(8)" fill="none" stroke="var(--stamp-2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-70 10 C-42 -42,42 -42,68 4 C40 46,-42 46,-70 10 Z"/>
     <path d="M-38 -22 L-22 -46 L-4 -26 L14 -50 L30 -24"/>
@@ -593,7 +580,7 @@ button:focus-visible,.musician:focus-visible,.pad:focus-visible,select:focus-vis
     <circle cx="-26" cy="16" r="3" fill="var(--stamp-2)"/>
   </g>
 
-  <!-- Atlântico Undulating Serigraphy Waves (Mid Background) -->
+  <!-- Atlântico Undulating Serigraphy Waves -->
   <g fill="none" stroke="var(--stamp)" stroke-width="2" stroke-linecap="round">
     <path d="M-40 520 Q120 470 280 520 T600 520 T920 520 T1240 520 T1520 520"/>
     <path d="M-40 542 Q120 492 280 542 T600 542 T920 542 T1240 542 T1520 542" stroke-dasharray="8 12"/>
@@ -654,7 +641,7 @@ button:focus-visible,.musician:focus-visible,.pad:focus-visible,select:focus-vis
   </svg>
 
   <!-- =========================================================================
-       SCULPTURAL BAUHAUS × PITTA REGÊNCIA (NO SQUARE CAGES)
+       SCULPTURAL BAUHAUS × PITTA REGÊNCIA
        ========================================================================= -->
   <section class="regencia-cloud" aria-label="Mesa de regência">
     <div class="regencia-top">
@@ -782,7 +769,7 @@ button:focus-visible,.musician:focus-visible,.pad:focus-visible,select:focus-vis
         <label class="ctrl">Harmonia <select id="prg"></select></label>
       </div>
       <div class="sound-cluster">
-        <label class="ctrl">Lexicon <input type="range" id="rev" min="0" max="100" value="36" style="width:82px" title="Ambiência Lexicon com micro-delays primos"></label>
+        <label class="ctrl">Lexicon <input type="range" id="rev" min="0" max="100" value="32" style="width:82px" title="Reverb Lexicon com micro-delays primos"></label>
         <label class="ctrl">Swing <input type="range" id="hum" min="0" max="100" value="45" style="width:74px"></label>
         <label class="ctrl">Vol <input type="range" id="vol" min="0" max="100" value="84" style="width:84px"></label>
       </div>
@@ -1063,24 +1050,26 @@ const FILLS=[
 ];
 
 /* =========================================================================
-   2. WEB AUDIO STUDIO DSP ENGINE
-      - Modal Percussion + Sympathetic Surdo Body
-      - Round Fender Precision Bass Tone Stack + Warm Saturation
-      - Warm Non-Shrill Neck-Pickup Guitar + Cabinet Sim + Stereo Micro-Chorus
-      - Lexicon-Inspired Prime-Number Micro-Delay Modulated Hadamard FDN Reverb
+   2. STUDIO WEB AUDIO DSP ENGINE (ZERO FEEDBACK CYCLES · ZERO NODE LEAKS)
+      - Pre-allocated stereo panner bus per instrument
+      - Unconditionally stable Lexicon Prime-Delay Hadamard 8x8 FDN Reverb
+        synthesized sample-accurately into a ConvolverNode
+      - Round Fender Precision Bass (mono tight low-end, woody warmth)
+      - Warm Non-Shrill Guitar & Guitarra Baiana (neck pickup + warm cab)
    ========================================================================= */
 let C,drumBus,bassBus,gtrBus,revSend,revWet,mg,NB;
+const panPool={};
 const ksCache=new Map();
 const MEM=[1,1.593,2.136,2.296,2.653,2.917];
 const DRUM_CFG={
-  f2:{f:47,dec:.78,n:4,br:1.35,g:1.10,a:.82,noi:.17,pan:-.32},
-  f1:{f:61,dec:.65,n:4,br:1.30,g:1.02,a:.72,noi:.19,pan:.32},
-  db:{f:83,dec:.42,n:5,br:1.22,g:.88,a:.50,noi:.28,pan:-.16},
-  rp:{f:216,dec:.16,n:6,br:.82,g:.52,a:.15,noi:.42,pan:.20},
-  tr:{f:312,dec:.105,n:6,br:.86,g:.40,a:.13,noi:.38,sn:.11,pan:0},
-  tbo:{f:170,dec:.31,n:5,br:.98,g:.78,a:.32,noi:.26,pan:.38},
-  tbs:{f:472,dec:.072,n:6,br:.64,g:.50,a:.06,noi:.76,pan:.38},
-  tbb:{f:115,dec:.14,n:3,br:1.45,g:.80,a:.26,noi:.16,pan:.38}
+  f2:{f:47,dec:.76,n:4,br:1.35,g:1.08,a:.80,noi:.16,ch:'f2'},
+  f1:{f:61,dec:.64,n:4,br:1.30,g:1.00,a:.70,noi:.18,ch:'f1'},
+  db:{f:83,dec:.42,n:5,br:1.22,g:.88,a:.48,noi:.26,ch:'db'},
+  rp:{f:216,dec:.16,n:6,br:.84,g:.50,a:.14,noi:.40,ch:'rp'},
+  tr:{f:312,dec:.10,n:6,br:.88,g:.38,a:.12,noi:.36,sn:.105,ch:'tr'},
+  tbo:{f:170,dec:.30,n:5,br:.98,g:.76,a:.30,noi:.25,ch:'tb'},
+  tbs:{f:470,dec:.070,n:6,br:.66,g:.48,a:.06,noi:.72,ch:'tb'},
+  tbb:{f:115,dec:.14,n:3,br:1.45,g:.78,a:.24,noi:.16,ch:'tb'}
 };
 
 function makeSaturationCurve(drive){
@@ -1093,97 +1082,121 @@ function makeSaturationCurve(drive){
   return curve;
 }
 
-/* Lexicon 224/480L-Inspired Prime-Number Micro-Delay Reverb:
-   1) Prime-millisecond stereo Early Reflections (7,11,13,17,23,29,37,43 ms)
-   2) 4-channel Hadamard Feedback Delay Network with mutually prime sample lengths
-      [1487, 1789, 2113, 2503] samples + quadrature LFO modulation (coprime Hz)
-      + in-loop HF damping so decay is lush, dense, and never metallic. */
-function buildLexiconReverb(inputNode,outputNode){
-  const sr=C.sampleRate;
-  const quantum=128/sr;
+/* Sample-Accurate Lexicon 224/480L Prime-Number Reverb Impulse Generator
+   - 4 cascaded prime-sample input allpass diffusers [149, 211, 379, 547]
+   - 8-channel unitary Hadamard FDN with strictly prime sample delays
+     [1217, 1487, 1789, 2113, 2503, 2909, 3371, 3889]
+   - Fractional-delay coprime LFO modulation (dissolves metallic modes)
+   - Per-branch frequency-dependent damping + prime-ms Early Reflections
+   - 100% FIR playback via ConvolverNode -> mathematically impossible to blow up */
+function createLexiconPrimeIR(sr,rt60=1.65){
+  const dur=2.05;
+  const len=Math.floor(sr*dur);
+  const buf=C.createBuffer(2,len,sr);
+  const outL=buf.getChannelData(0);
+  const outR=buf.getChannelData(1);
 
-  // Input conditioning (keep sub-bass out of reverb & tame ultra-high fizz)
-  const inHP=C.createBiquadFilter();inHP.type='highpass';inHP.frequency.value=165;inHP.Q.value=.707;
-  const inLP=C.createBiquadFilter();inLP.type='lowpass';inLP.frequency.value=5200;inLP.Q.value=.707;
-  inputNode.connect(inHP);inHP.connect(inLP);
+  // 1) 4 Prime-Sample Allpass Diffusers (Lexicon input smear)
+  const apLens=[149,211,379,547];
+  const apGains=[0.62,0.58,0.54,0.50];
+  const apBufs=apLens.map(n=>new Float32Array(n));
+  const apIdx=new Int32Array(4);
 
-  const merger=C.createChannelMerger(2);
+  // 2) 8-Channel Mutually Prime Sample Delay Tank (Hadamard 8x8 FDN)
+  const primes=[1217,1487,1789,2113,2503,2909,3371,3889];
+  const modMax=6;
+  const tankBufs=primes.map(n=>new Float32Array(n+modMax+4));
+  const tankW=new Int32Array(8);
+  const tankG=primes.map(n=>Math.pow(0.001,n/(rt60*sr)));
+  const lfoInc=[0.29,0.41,0.53,0.67,0.79,0.97,1.13,1.31].map(hz=>2*Math.PI*hz/sr);
+  const lfoPh=new Float64Array([0,0.9,1.7,2.6,3.4,4.3,5.1,5.9]);
+  const lpState=new Float32Array(8);
+  const damp=0.38; // silky warm air absorption
+  const readV=new Float32Array(8);
+  const mixV=new Float32Array(8);
+  const invSqrt8=1/Math.sqrt(8);
 
-  // Stage A: Prime-spaced Early Reflections (no feedback, pure micro-delays)
+  // 3) Prime-Millisecond Stereo Early Reflections
   const erPrimesMs=[7,11,13,17,23,29,37,43];
-  const erPans=[-0.78,0.72,-0.54,0.82,-0.38,0.46,-0.86,0.62];
+  const erPans=[-0.76,0.72,-0.52,0.80,-0.36,0.44,-0.84,0.60];
   erPrimesMs.forEach((ms,i)=>{
-    const d=C.createDelay(.12);d.delayTime.value=ms/1000;
-    const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4400-i*260;
-    const gL=C.createGain(),gR=C.createGain();
-    const amp=.19*Math.pow(.86,i);
-    const p=(erPans[i]+1)*.5;
-    gL.gain.value=amp*(1-p*.65);
-    gR.gain.value=amp*(.35+p*.65);
-    inLP.connect(d);d.connect(lp);lp.connect(gL);lp.connect(gR);
-    gL.connect(merger,0,0);gR.connect(merger,0,1);
+    const sIdx=Math.floor(ms*sr/1000);
+    if(sIdx<len){
+      const amp=0.22*Math.pow(0.84,i);
+      const p=(erPans[i]+1)*0.5;
+      outL[sIdx]+=amp*(1-p*0.65);
+      outR[sIdx]+=amp*(0.35+p*0.65);
+    }
   });
 
-  // Stage B: 4-Channel Modulated Prime-Sample Hadamard FDN Tank
-  const primeSamples=[1487,1789,2113,2503];
-  const lfoRates=[0.31,0.43,0.59,0.71]; // coprime LFO frequencies dissolve metallic modes
-  const lfoDepths=[0.00052,0.00046,0.00058,0.00049];
-  const tankLPFreqs=[3600,3250,2950,2700];
+  // Sample-by-sample Lexicon Tank excitation with unit impulse
+  for(let n=0;n<len;n++){
+    // Unit impulse at n=0 smoothed slightly over 2 samples to avoid Nyquist buzz
+    let x=n===0?0.75:n===1?0.25:0;
 
-  const sums=[],delays=[],damps=[];
-  for(let i=0;i<4;i++){
-    const sum=C.createGain();sum.gain.value=1;
-    const del=C.createDelay(.15);
-    // Exact prime sample loop length accounting for Web Audio's 128-sample feedback quantum
-    const baseTime=Math.max(.005,(primeSamples[i]/sr)-quantum);
-    del.delayTime.value=baseTime;
-
-    // Slow Lexicon pitch-wander modulation on delay tap
-    const lfo=C.createOscillator();lfo.type='sine';lfo.frequency.value=lfoRates[i];
-    const lfoG=C.createGain();lfoG.gain.value=lfoDepths[i];
-    lfo.connect(lfoG);lfoG.connect(del.delayTime);lfo.start();
-
-    // In-loop HF damping + LF cleanup (warm Lexicon hall tail)
-    const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=tankLPFreqs[i];lp.Q.value=.55;
-    const hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=145;hp.Q.value=.55;
-
-    sum.connect(del);del.connect(lp);lp.connect(hp);
-    sums.push(sum);delays.push(del);damps.push(hp);
-
-    // Feed input into tank with prime pre-delays [5, 11, 19, 29] ms
-    const pre=C.createDelay(.08);pre.delayTime.value=[.005,.011,.019,.029][i];
-    const inG=C.createGain();inG.gain.value=.34;
-    inLP.connect(pre);pre.connect(inG);inG.connect(sum);
-  }
-
-  // Unitary 4x4 Hadamard Mixing Matrix (scaled by 0.5 * 0.77 for silky ~1.7s tail)
-  const H=[
-    [ 1, 1, 1, 1],
-    [ 1,-1, 1,-1],
-    [ 1, 1,-1,-1],
-    [ 1,-1,-1, 1]
-  ];
-  const fbGain=0.5*0.77;
-  for(let r=0;r<4;r++){
-    for(let c=0;c<4;c++){
-      const m=C.createGain();m.gain.value=H[r][c]*fbGain;
-      damps[c].connect(m);m.connect(sums[r]);
+    // Input Allpass Diffuser Cascade
+    for(let a=0;a<4;a++){
+      const b=apBufs[a],idx=apIdx[a],g=apGains[a];
+      const delayed=b[idx];
+      const vn=x-g*delayed;
+      b[idx]=vn;
+      x=delayed+g*vn;
+      apIdx[a]=(idx+1)%b.length;
     }
+
+    // Read 8 modulated prime delay lines with linear interpolation
+    for(let k=0;k<8;k++){
+      const b=tankBufs[k],bLen=b.length;
+      const d=primes[k]-3.5+2.8*Math.sin(lfoPh[k]);
+      lfoPh[k]+=lfoInc[k];
+      let rPos=tankW[k]-d;
+      if(rPos<0)rPos+=bLen;
+      const i0=rPos|0;
+      const frac=rPos-i0;
+      const i1=(i0+1)%bLen;
+      const raw=b[i0]*(1-frac)+b[i1]*frac;
+      // One-pole lowpass damping inside the tank (strictly passive: |H|<=1)
+      lpState[k]=lpState[k]*damp+raw*(1-damp);
+      readV[k]=lpState[k]*tankG[k];
+    }
+
+    // Fast 8x8 Unitary Walsh-Hadamard Mixing Matrix (3 butterfly stages)
+    for(let k=0;k<8;k++)mixV[k]=readV[k];
+    for(let step=1;step<8;step<<=1){
+      for(let i=0;i<8;i+=step*2){
+        for(let j=0;j<step;j++){
+          const u=mixV[i+j],v=mixV[i+j+step];
+          mixV[i+j]=u+v;
+          mixV[i+j+step]=u-v;
+        }
+      }
+    }
+
+    // Write diffused input + Hadamard feedback back into the 8 prime tanks
+    const inFeed=x*0.36;
+    for(let k=0;k<8;k++){
+      const b=tankBufs[k];
+      b[tankW[k]]=inFeed*(k&1?-1:1)+mixV[k]*invSqrt8;
+      tankW[k]=(tankW[k]+1)%b.length;
+    }
+
+    // Wide decorrelated stereo taps with smooth tail fade-out at end of buffer
+    const env=n>len-4800?(len-n)/4800:1;
+    outL[n]+=(readV[0]-readV[1]+readV[2]-readV[3]+readV[4]+readV[6])*0.26*env;
+    outR[n]+=(readV[1]+readV[3]-readV[4]+readV[5]-readV[6]+readV[7])*0.26*env;
   }
 
-  // Wide Stereo Decorrelated Output Taps
-  const tapL=[0.46,-0.28,0.42,-0.24];
-  const tapR=[-0.26,0.46,-0.24,0.44];
-  for(let i=0;i<4;i++){
-    const gl=C.createGain();gl.gain.value=tapL[i];
-    const gr=C.createGain();gr.gain.value=tapR[i];
-    damps[i].connect(gl);gl.connect(merger,0,0);
-    damps[i].connect(gr);gr.connect(merger,0,1);
-  }
+  return buf;
+}
 
-  // Final silky sheen filter on wet return
-  const wetLP=C.createBiquadFilter();wetLP.type='lowpass';wetLP.frequency.value=4600;wetLP.Q.value=.6;
-  merger.connect(wetLP);wetLP.connect(outputNode);
+function makeFixedPan(panVal,dest){
+  if(C.createStereoPanner){
+    const p=C.createStereoPanner();
+    p.pan.value=panVal;
+    p.connect(dest);
+    return p;
+  }
+  const g=C.createGain();g.gain.value=1;g.connect(dest);return g;
 }
 
 function initAudio(){
@@ -1192,71 +1205,82 @@ function initAudio(){
   NB=C.createBuffer(1,C.sampleRate,C.sampleRate);
   const nd=NB.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
 
-  // Master Glue Compressor & Limiter
+  // Master Glue Compressor & Limiter (all LP/HP Q=0 for zero resonant peaking)
   const comp=C.createDynamicsCompressor();
   comp.threshold.value=-15;comp.knee.value=14;comp.ratio.value=2.8;comp.attack.value=.006;comp.release.value=.19;
   mg=C.createGain();mg.gain.value=+$('#vol').value/100;
-  const hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=28;hp.Q.value=.707;
+  const hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=28;hp.Q.value=0;
   const lim=C.createDynamicsCompressor();
-  lim.threshold.value=-3.5;lim.knee.value=6;lim.ratio.value=16;lim.attack.value=.002;lim.release.value=.11;
+  lim.threshold.value=-3.0;lim.knee.value=6;lim.ratio.value=16;lim.attack.value=.002;lim.release.value=.12;
   comp.connect(mg);mg.connect(hp);hp.connect(lim);lim.connect(C.destination);
 
-  // Lexicon Prime-Number Reverb Send/Return
+  // Lexicon Prime-Number Reverb (FIR ConvolverNode -> Zero live feedback loops!)
   revSend=C.createGain();revSend.gain.value=1;
-  revWet=C.createGain();revWet.gain.value=(+$('#rev').value/100)*.72;
-  buildLexiconReverb(revSend,revWet);
-  revWet.connect(comp);
+  const rHP=C.createBiquadFilter();rHP.type='highpass';rHP.frequency.value=180;rHP.Q.value=0;
+  const rLP=C.createBiquadFilter();rLP.type='lowpass';rLP.frequency.value=4800;rLP.Q.value=0;
+  const lexConv=C.createConvolver();
+  lexConv.normalize=false;
+  lexConv.buffer=createLexiconPrimeIR(C.sampleRate,1.65);
+  revWet=C.createGain();revWet.gain.value=(+$('#rev').value/100)*.75;
+  revSend.connect(rHP);rHP.connect(rLP);rLP.connect(lexConv);lexConv.connect(revWet);revWet.connect(comp);
 
-  // 1) Percussion Bus + Sympathetic Surdo Resonance
+  // 1) Percussion Bus + Subtle Acoustic Surdo Shell Resonance (feedforward, low Q)
   drumBus=C.createGain();drumBus.gain.value=.66;
   drumBus.connect(comp);
   const drumRev=C.createGain();drumRev.gain.value=.28;
   drumBus.connect(drumRev);drumRev.connect(revSend);
 
-  const sl=C.createBiquadFilter();sl.type='lowpass';sl.frequency.value=360;
-  const sy=C.createGain();sy.gain.value=.20;
+  const sl=C.createBiquadFilter();sl.type='lowpass';sl.frequency.value=260;sl.Q.value=0;
+  const sy=C.createGain();sy.gain.value=.07;
   drumBus.connect(sl);sl.connect(sy);
-  [47,61,83,94,122].forEach(f=>{
-    const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=15;
-    const g=C.createGain();g.gain.value=1.05;sy.connect(bp);bp.connect(g);g.connect(comp);
+  [47,61,83].forEach(f=>{
+    const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=5.5;
+    const g=C.createGain();g.gain.value=.45;sy.connect(bp);bp.connect(g);g.connect(comp);
   });
 
-  // 2) Round Fender Precision Bass Bus (Warm Tone Stack + Tube Glue)
-  bassBus=C.createGain();bassBus.gain.value=.84;
-  const bSat=C.createWaveShaper();bSat.curve=makeSaturationCurve(1.45);bSat.oversample='2x';
-  const bSub=C.createBiquadFilter();bSub.type='lowshelf';bSub.frequency.value=88;bSub.gain.value=3.8;
-  const bWood=C.createBiquadFilter();bWood.type='peaking';bWood.frequency.value=195;bWood.Q.value=1.1;bWood.gain.value=2.4;
-  const bTone=C.createBiquadFilter();bTone.type='lowpass';bTone.frequency.value=920;bTone.Q.value=.65;
+  // 2) Round Fender Precision Bass Bus (Warm Tone Stack + Gentle Tube Glue)
+  bassBus=C.createGain();bassBus.gain.value=.86;
+  const bSat=C.createWaveShaper();bSat.curve=makeSaturationCurve(1.35);bSat.oversample='2x';
+  const bSub=C.createBiquadFilter();bSub.type='lowshelf';bSub.frequency.value=85;bSub.gain.value=3.4;
+  const bWood=C.createBiquadFilter();bWood.type='peaking';bWood.frequency.value=180;bWood.Q.value=1.0;bWood.gain.value=2.2;
+  const bTone=C.createBiquadFilter();bTone.type='lowpass';bTone.frequency.value=780;bTone.Q.value=0;
   bassBus.connect(bSat);bSat.connect(bSub);bSub.connect(bWood);bWood.connect(bTone);bTone.connect(comp);
-  const bassRev=C.createGain();bassRev.gain.value=.07;
+  const bassRev=C.createGain();bassRev.gain.value=.06;
   bTone.connect(bassRev);bassRev.connect(revSend);
 
-  // 3) Warm Non-Shrill Guitar Bus (Tube Warmth + Cabinet Roll-off + Micro-Chorus)
+  // 3) Warm Non-Shrill Guitar Bus (Tube Warmth + Speaker Cabinet Roll-off + Micro-Chorus)
   gtrBus=C.createGain();gtrBus.gain.value=.72;
-  const gSat=C.createWaveShaper();gSat.curve=makeSaturationCurve(1.18);gSat.oversample='2x';
-  const gBody=C.createBiquadFilter();gBody.type='peaking';gBody.frequency.value=360;gBody.Q.value=.9;gBody.gain.value=2.8;
-  const gDeHarsh=C.createBiquadFilter();gDeHarsh.type='peaking';gDeHarsh.frequency.value=3200;gDeHarsh.Q.value=1.2;gDeHarsh.gain.value=-4.8;
-  const gCab=C.createBiquadFilter();gCab.type='lowpass';gCab.frequency.value=2450;gCab.Q.value=.62;
-  const gHP=C.createBiquadFilter();gHP.type='highpass';gHP.frequency.value=135;gHP.Q.value=.707;
+  const gSat=C.createWaveShaper();gSat.curve=makeSaturationCurve(1.15);gSat.oversample='2x';
+  const gHP=C.createBiquadFilter();gHP.type='highpass';gHP.frequency.value=140;gHP.Q.value=0;
+  const gBody=C.createBiquadFilter();gBody.type='peaking';gBody.frequency.value=340;gBody.Q.value=.9;gBody.gain.value=2.5;
+  const gDeHarsh=C.createBiquadFilter();gDeHarsh.type='peaking';gDeHarsh.frequency.value=3100;gDeHarsh.Q.value=1.1;gDeHarsh.gain.value=-5.5;
+  const gCab=C.createBiquadFilter();gCab.type='lowpass';gCab.frequency.value=2300;gCab.Q.value=-1.2;
   gtrBus.connect(gSat);gSat.connect(gHP);gHP.connect(gBody);gBody.connect(gDeHarsh);gDeHarsh.connect(gCab);
   gCab.connect(comp);
 
-  // Subtle Studio Stereo Chorus on Guitar (silky, wide, zero shrillness)
+  // Feedforward Stereo Micro-Chorus on Guitar (zero feedback, velvety stereo width)
   const chDel=C.createDelay(.05);chDel.delayTime.value=.013;
-  const chLfo=C.createOscillator();chLfo.frequency.value=.63;
-  const chDepth=C.createGain();chDepth.gain.value=.0014;
+  const chLfo=C.createOscillator();chLfo.frequency.value=.58;
+  const chDepth=C.createGain();chDepth.gain.value=.0013;
   chLfo.connect(chDepth);chDepth.connect(chDel.delayTime);chLfo.start();
-  const chWet=C.createGain();chWet.gain.value=.22;
-  const chPan=makePan(-.28,comp);
+  const chWet=C.createGain();chWet.gain.value=.20;
+  const chPan=makeFixedPan(-.30,comp);
   gCab.connect(chDel);chDel.connect(chWet);chWet.connect(chPan);
 
   const gtrRev=C.createGain();gtrRev.gain.value=.34;
   gCab.connect(gtrRev);gtrRev.connect(revSend);
-}
 
-function makePan(panVal,dest){
-  if(C.createStereoPanner){const p=C.createStereoPanner();p.pan.value=panVal||0;p.connect(dest);return p;}
-  return dest;
+  // Pre-allocated Fixed Stereo Panners (zero per-hit node leaks!)
+  panPool.f2=makeFixedPan(-.30,drumBus);
+  panPool.f1=makeFixedPan(.30,drumBus);
+  panPool.db=makeFixedPan(-.15,drumBus);
+  panPool.rp=makeFixedPan(.18,drumBus);
+  panPool.tr=makeFixedPan(0,drumBus);
+  panPool.tb=makeFixedPan(.36,drumBus);
+  panPool.tri=makeFixedPan(-.36,drumBus);
+  panPool.blk=makeFixedPan(.40,drumBus);
+  panPool.bass=makeFixedPan(0,bassBus);   // tight centered low-end
+  panPool.gtr=makeFixedPan(.24,gtrBus);
 }
 
 function oscMode(t,f,a,dec,v,dest,gl){
@@ -1271,7 +1295,8 @@ function oscMode(t,f,a,dec,v,dest,gl){
 
 function noiseBurst(t,dur,type,fq,q,a,dest){
   const s=C.createBufferSource();s.buffer=NB;
-  const f=C.createBiquadFilter();f.type=type;f.frequency.value=fq;f.Q.value=q;
+  const f=C.createBiquadFilter();f.type=type;f.frequency.value=fq;
+  f.Q.value=(type==='lowpass'||type==='highpass')?0:q;
   const g=C.createGain();g.gain.setValueAtTime(Math.max(.0001,a),t);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   s.connect(f);f.connect(g);g.connect(dest);
@@ -1279,38 +1304,37 @@ function noiseBurst(t,dur,type,fq,q,a,dest){
 }
 
 function playDrum(P,v,t,rebound){
-  const out=makePan(P.pan,drumBus);
+  const out=panPool[P.ch];
   for(let i=0;i<P.n;i++){
     oscMode(t,P.f*MEM[i],P.g*.48/Math.pow(i+1,P.br),P.dec/(1+.52*i),v,out,.18);
   }
   if(P.a)oscMode(t,P.f*.63,P.a*.36,P.dec,v,out,.1);
   noiseBurst(t,.013,'bandpass',P.f*4+900,1.2,P.noi*v,out);
-  if(P.sn)noiseBurst(t,rebound?P.sn*1.4:P.sn,'highpass',2850,.72,(rebound?.36:.27)*v,out);
+  if(P.sn)noiseBurst(t,rebound?P.sn*1.4:P.sn,'highpass',2850,0,(rebound?.34:.25)*v,out);
   if(rebound){
     const t2=t+.028;
-    noiseBurst(t2,.06,'highpass',3100,.8,.20*v,out);
-    oscMode(t2,P.f*1.04,P.g*.20,.05,v*.62,out,.06);
+    noiseBurst(t2,.058,'highpass',3100,0,.18*v,out);
+    oscMode(t2,P.f*1.04,P.g*.19,.048,v*.60,out,.06);
   }
 }
 
 function playTriOrAgogo(v,t,ch){
-  const out=makePan(-.38,drumBus);
+  const out=panPool.tri;
   if(ch==='H'||ch==='L'){
     const base=ch==='H'?784:587.3;
     [1,2.38,4.12].forEach((m,i)=>oscMode(t,base*m,.17/(i+1),(.34/(1+i*.42)),v,out,.01));
-    noiseBurst(t,.008,'bandpass',3400,2.2,.20*v,out);
+    noiseBurst(t,.008,'bandpass',3400,2.2,.18*v,out);
     return;
   }
-  const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4600;lp.connect(out);
-  const d=ch!=='+'?.78:.075;
-  [1,2.76,5.4].forEach((m,i)=>oscMode(t,1520*m,.048/(i+1),d/(1+i*.34),v,lp,0));
+  const d=ch!=='+'?.76:.075;
+  [1,2.76,5.4].forEach((m,i)=>oscMode(t,1500*m,.044/(i+1),d/(1+i*.36),v,out,0));
 }
 
 function playBlock(v,t){
-  const out=makePan(.42,drumBus);
-  oscMode(t,900,.34,.068,v,out,.02);
-  oscMode(t,1500,.19,.045,v,out,0);
-  noiseBurst(t,.006,'bandpass',2500,2.2,.28*v,out);
+  const out=panPool.blk;
+  oscMode(t,900,.34,.066,v,out,.02);
+  oscMode(t,1500,.18,.044,v,out,0);
+  noiseBurst(t,.006,'bandpass',2500,2.2,.26*v,out);
 }
 
 /* Warm Karplus-Strong with physical pluck-position comb filter (neck/middle pickup warmth) */
@@ -1318,7 +1342,7 @@ function getKSBuffer(freq,kind){
   const key=kind+'_'+Math.round(freq*2);
   if(ksCache.has(key))return ksCache.get(key);
   const sr=C.sampleRate;
-  const dur=kind==='fender'?1.1:kind==='baiana'?.95:.82;
+  const dur=kind==='fender'?1.05:kind==='baiana'?.92:.80;
   const len=Math.floor(sr*dur);
   const buf=C.createBuffer(1,len,sr);
   const out=buf.getChannelData(0);
@@ -1329,25 +1353,21 @@ function getKSBuffer(freq,kind){
   const exc=new Float32Array(N+2);
   const ring=new Float32Array(N+2);
 
-  // Smooth warm pluck excitation
-  const smooth=kind==='fender'?.10:kind==='baiana'?.34:.24;
+  const smooth=kind==='fender'?.09:kind==='baiana'?.32:.22;
   let prev=0;
   for(let i=0;i<=N;i++){
     const raw=Math.random()*2-1;
     prev=prev*(1-smooth)+raw*smooth;
-    // Soft Hanning window so pluck has no harsh impulse spike
     const win=0.5-0.5*Math.cos(2*Math.PI*i/N);
     exc[i]=prev*(0.35+0.65*win);
   }
-  // Pluck-position comb filter (plucked ~1/4 from bridge -> sweet warm hollow harmonics)
   const pluckPos=Math.max(1,Math.round(N*(kind==='fender'?.28:.24)));
   for(let i=0;i<=N;i++){
     ring[i]=exc[i]-0.68*exc[(i-pluckPos+N+1)%(N+1)];
   }
 
-  // Gentle loop lowpass damping -> eliminates metallic/shrill upper ring
-  const decay=kind==='fender'?.9965:kind==='baiana'?.9932:.9905;
-  const lpA=kind==='fender'?.13:kind==='baiana'?.36:.26;
+  const decay=kind==='fender'?.9962:kind==='baiana'?.9928:.9902;
+  const lpA=kind==='fender'?.12:kind==='baiana'?.34:.24;
   let lp=0,idx=0;
   for(let i=0;i<len;i++){
     const next=(idx+1)%(N+1);
@@ -1383,38 +1403,35 @@ function playBass(ch,t,v){
   let f=55*Math.pow(2,semi/12);
   while(f<41)f*=2;while(f>108)f/=2;
 
-  const out=makePan(-.06,bassBus);
+  const out=panPool.bass;
 
-  // 1) Woody flatwound Karplus-Strong pluck through dynamic tone filter
+  // 1) Woody flatwound Karplus-Strong pluck through smooth dynamic tone filter (Q=0)
   const src=C.createBufferSource();src.buffer=getKSBuffer(f,'fender');
-  const lp=C.createBiquadFilter();lp.type='lowpass';lp.Q.value=.85;
-  lp.frequency.setValueAtTime(640,t);
-  lp.frequency.exponentialRampToValueAtTime(220,t+.26);
+  const lp=C.createBiquadFilter();lp.type='lowpass';lp.Q.value=0;
+  lp.frequency.setValueAtTime(580,t);
+  lp.frequency.exponentialRampToValueAtTime(200,t+.25);
   const kg=C.createGain();
   kg.gain.setValueAtTime(0,t);
-  kg.gain.linearRampToValueAtTime(.46*v,t+.005);
-  kg.gain.setValueAtTime(.38*v,t+.22);
-  kg.gain.exponentialRampToValueAtTime(.0008,t+.52);
+  kg.gain.linearRampToValueAtTime(.44*v,t+.006);
+  kg.gain.setValueAtTime(.36*v,t+.20);
+  kg.gain.exponentialRampToValueAtTime(.0008,t+.50);
   src.connect(lp);lp.connect(kg);kg.connect(out);
-  src.start(t);src.stop(t+.56);
+  src.start(t);src.stop(t+.54);
 
-  // 2) Round fundamental + warm 2nd & 3rd harmonics (classic P-Bass split-coil bloom)
+  // 2) Round fundamental + warm 2nd & 3rd harmonics (split-coil P-Bass bloom)
   const fOsc=C.createOscillator(),fG=C.createGain();
   fOsc.type='sine';
-  fOsc.frequency.setValueAtTime(f*1.006,t);
+  fOsc.frequency.setValueAtTime(f*1.005,t);
   fOsc.frequency.exponentialRampToValueAtTime(f,t+.018);
   fG.gain.setValueAtTime(0,t);
-  fG.gain.linearRampToValueAtTime(.44*v,t+.006);
+  fG.gain.linearRampToValueAtTime(.45*v,t+.006);
   fG.gain.setValueAtTime(.38*v,t+.18);
-  fG.gain.exponentialRampToValueAtTime(.0008,t+.54);
-  fOsc.connect(fG);fG.connect(out);fOsc.start(t);fOsc.stop(t+.58);
+  fG.gain.exponentialRampToValueAtTime(.0008,t+.52);
+  fOsc.connect(fG);fG.connect(out);fOsc.start(t);fOsc.stop(t+.56);
 
-  // Warm 2nd & subtle 3rd harmonic decaying faster than fundamental
-  oscMode(t,f*2,.16,.24,v,out,.004);
-  oscMode(t,f*3,.048,.14,v,out,.002);
-
-  // Soft finger-pluck thump
-  noiseBurst(t,.015,'bandpass',150,1.4,.14*v,out);
+  oscMode(t,f*2,.15,.22,v,out,.004);
+  oscMode(t,f*3,.042,.13,v,out,.002);
+  noiseBurst(t,.014,'bandpass',145,1.4,.13*v,out);
 
   return (semi%12+12)%12;
 }
@@ -1422,12 +1439,11 @@ function playBass(ch,t,v){
 /* Warm, Rounded Afro-Reggae Guitar & Singing Guitarra Baiana (Zero Shrillness) */
 function playGuitar(ch,t,v){
   const h=chordAt(S.cb);
-  const out=makePan(.24,gtrBus);
+  const out=panPool.gtr;
   const isBaiana=S.gs===2||S.gs===3;
 
   if(ch==='m'){
-    // Warm muted reggae palm-chuck
-    noiseBurst(t,.036,'bandpass',1250,1.8,.16*v,out);
+    noiseBurst(t,.035,'bandpass',1200,1.8,.15*v,out);
     return 4;
   }
   if(ch==='X'||ch==='x'){
@@ -1435,7 +1451,7 @@ function playGuitar(ch,t,v){
     const dur=ch==='X'?.38:.13;
     iv.forEach((st,n)=>{
       let f=196*Math.pow(2,(S.K+h.r+st)/12);
-      while(f<200)f*=2;while(f>520)f/=2;
+      while(f<200)f*=2;while(f>510)f/=2;
       const src=C.createBufferSource();src.buffer=getKSBuffer(f,'gtr');
       const g=C.createGain();
       const t0=t+n*.008;
@@ -1447,12 +1463,11 @@ function playGuitar(ch,t,v){
     return 7;
   }
 
-  // Singing melodic guitar / guitarra baiana line in warm sweet register
   const bend=ch==='^';
   const deg=bend?'7':ch;
   const st=degToSemi(deg,h.q);
   let f=(isBaiana?330:246.94)*Math.pow(2,(S.K+h.r+st)/12);
-  while(f<220)f*=2;while(f>(isBaiana?640:510))f/=2;
+  while(f<220)f*=2;while(f>(isBaiana?620:490))f/=2;
 
   const src=C.createBufferSource();src.buffer=getKSBuffer(f,isBaiana?'baiana':'gtr');
   if(bend){
@@ -1467,7 +1482,6 @@ function playGuitar(ch,t,v){
   src.connect(g);g.connect(out);
   src.start(t);src.stop(t+dur+.05);
 
-  // Subtle warm neck-pickup body resonance
   oscMode(t,f,.07,.24,v,out,0);
   return Math.max(0,Math.min(11,st));
 }
@@ -1496,7 +1510,7 @@ const S={
 };
 const ON={f2:1,f1:1,db:1,rp:1,tr:1,tb:1,tri:0,blk:0,bass:1,gtr:1};
 const vis=[],hitEvents=[];
-let nextT=0,curStep=0,curBar=0;
+let nextT=0,curStep=0,curBar=0,lowPulse=0;
 
 function isMusicianActive(id){return S.solo?S.solo===id:!!ON[id]}
 
@@ -1526,12 +1540,12 @@ function tick(t){
 
   if(S.phase==='final'){
     if(s){stop();return;}
-    ['f2','f1','db','rp','tr'].forEach(i=>{if(isMusicianActive(i))triggerSound(i,'X',t,1.15)});
-    if(isMusicianActive('tb'))triggerSound('tb','o',t,1.05);
-    if(isMusicianActive('tri'))triggerSound('tri',R.agogo?'H':'o',t,1);
-    if(isMusicianActive('blk'))triggerSound('blk','X',t,1);
-    if(isMusicianActive('bass'))triggerSound('bass','1',t,1.12);
-    if(isMusicianActive('gtr'))triggerSound('gtr','X',t,1.05);
+    ['f2','f1','db','rp','tr'].forEach(i=>{if(isMusicianActive(i))triggerSound(i,'X',t,1.12)});
+    if(isMusicianActive('tb'))triggerSound('tb','o',t,1.02);
+    if(isMusicianActive('tri'))triggerSound('tri',R.agogo?'H':'o',t,.98);
+    if(isMusicianActive('blk'))triggerSound('blk','X',t,.98);
+    if(isMusicianActive('bass'))triggerSound('bass','1',t,1.10);
+    if(isMusicianActive('gtr'))triggerSound('gtr','X',t,1.02);
     return;
   }
 
@@ -1667,7 +1681,6 @@ function buildBrushFigureSVG(m){
   }else if(m.id==='bass'){
     instSVG=`
       <g class="p-inst">
-        <!-- Classic Sunburst Fender P-Bass silhouette -->
         <path d="M53 114 C43 105,46 91,59 94 C66 95,72 100,76 105 C84 112,81 129,67 132 C54 135,46 124,53 114 Z" fill="${c.drum1}" stroke="var(--stroke)" stroke-width="3.8" stroke-linejoin="round"/>
         <path d="M58 103 C66 103,72 110,69 122 C63 124,57 120,56 112 Z" fill="${c.drum2}" opacity=".9"/>
         <path d="M72 106 L126 60" stroke="#D9A86C" stroke-width="7.2" stroke-linecap="round"/>
@@ -1703,25 +1716,20 @@ function buildBrushFigureSVG(m){
 
   return `
   <svg class="figure-svg" viewBox="0 0 160 186" fill="none" aria-hidden="true">
-    <!-- Cowrie dotted ceremonial ring behind figure -->
     <circle cx="80" cy="84" r="52" stroke="${c.band}" stroke-width="2" stroke-dasharray="2 9" opacity=".55"/>
     <ellipse class="p-shadow" cx="80" cy="172" rx="40" ry="7" fill="rgba(21,22,21,.18)"/>
 
-    <!-- Brush energy bursts synced to hits -->
     <g class="p-burst" opacity="0">
       <path d="M20 74 C14 62,16 52,24 44 M140 74 C146 62,144 52,136 44 M38 26 L49 38 M122 26 L111 38 M80 6 L80 20" stroke="${c.spark}" stroke-width="4.8" stroke-linecap="round"/>
     </g>
 
-    <!-- Grounded Legs -->
     <g class="p-legs">
       <path d="M70 124 C63 144,58 158,52 170" stroke="var(--stroke)" stroke-width="9" stroke-linecap="round"/>
       <path d="M90 124 C97 144,102 158,108 170" stroke="var(--stroke)" stroke-width="9" stroke-linecap="round"/>
     </g>
 
-    <!-- Articulated Upper Body -->
     <g class="p-body">
       <path d="M62 66 C56 90,59 112,68 128 L92 128 C101 112,104 90,98 66 C88 61,72 61,62 66 Z" fill="${c.body}" stroke="var(--stroke)" stroke-width="3.6" stroke-linejoin="round"/>
-      <!-- Printed silkscreen sash with tiny cowrie dots -->
       <path d="M64 68 C74 86,88 96,98 112" stroke="${c.band}" stroke-width="5.5" stroke-linecap="round"/>
       <path d="M64 68 C74 86,88 96,98 112" stroke="#F5EFE3" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
 
@@ -2007,10 +2015,10 @@ const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const nn=n=>n<0?'--':NN[n%12]+(Math.floor(n/12)-1);
 
 let savedMap={};
-try{savedMap=JSON.parse(localStorage.getItem('olodum-roda-map3')||'{}')}catch(e){}
+try{savedMap=JSON.parse(localStorage.getItem('olodum-roda-map4')||'{}')}catch(e){}
 FREE_PADS.forEach((p,i)=>{const sv=savedMap[p.id]||[];p.note=sv[0]??36+i;p.key=sv[1]??p.key;});
 function saveMap(){
-  try{const o={};FREE_PADS.forEach(p=>o[p.id]=[p.note,p.key]);localStorage.setItem('olodum-roda-map3',JSON.stringify(o));}catch(e){}
+  try{const o={};FREE_PADS.forEach(p=>o[p.id]=[p.note,p.key]);localStorage.setItem('olodum-roda-map4',JSON.stringify(o));}catch(e){}
 }
 
 function buildFreePads(){
@@ -2069,6 +2077,8 @@ if(!navigator.requestMIDIAccess){
 /* =========================================================================
    8. 60 FPS GROOVE & ORGANIC SERIGRAPHIC ANIMATION ENGINE
    ========================================================================= */
+const tapestryEl=$('#tapestryBg');
+
 function animate(now){
   const acNow=C?C.currentTime:0;
   let barChanged=false;
@@ -2085,6 +2095,14 @@ function animate(now){
       r.energy=Math.min(1.35,r.energy+(.65+h.v*.55));
       r.side*=-1;r.pitch=h.pitch;r.kind=h.ch;
     }
+    if(h.id==='f2'||h.id==='f1'||h.id==='bass'){
+      lowPulse=Math.min(1,lowPulse+.45);
+    }
+  }
+
+  lowPulse*=.88;
+  if(tapestryEl){
+    tapestryEl.style.transform=`scale(${(1+lowPulse*.014).toFixed(4)})`;
   }
 
   for(let i=0;i<16;i++){
@@ -2112,7 +2130,6 @@ function animate(now){
     const sway=act?(S.run?Math.sin(beatPhase+idx*.42)*4.4:swayBase*2.4):0;
     const bob=act?(S.run?bounceBase*3.2:0)+e*5.5:0;
 
-    // Organic silkscreen aura blooms on hits
     const auraScale=act?(1+e*.13+(S.run?bounceBase*.025:0)):.92;
     r.aura.style.transform=`translateX(-50%) scale(${auraScale.toFixed(3)}) rotate(${(sway*.6).toFixed(1)}deg)`;
 
@@ -2174,7 +2191,7 @@ function initApp(){
   $('#prg').onchange=e=>{S.pr=+e.target.value;renderChords()};
   $('#bpm').oninput=e=>{S.bpm=+e.target.value;$('#bv').textContent=S.bpm};
   $('#vol').oninput=e=>{if(mg)mg.gain.value=+e.target.value/100};
-  $('#rev').oninput=e=>{if(revWet)revWet.gain.value=(+e.target.value/100)*.72};
+  $('#rev').oninput=e=>{if(revWet)revWet.gain.value=(+e.target.value/100)*.75};
   $('#hum').oninput=e=>{S.hum=+e.target.value/100};
 
   $$('#filters .ftab').forEach(btn=>{
@@ -2197,7 +2214,6 @@ function initApp(){
   };
   $$('.tri-btn').forEach(b=>{b.onclick=()=>triggerFill(+b.dataset.fill);});
 
-  // Theme Toggle: Fúnfún (Algodão Cru) <-> Dúdú (Noite do Terreiro)
   $('#themeBtn').onclick=()=>{
     const root=document.documentElement;
     const next=root.dataset.theme==='dudu'?'funfun':'dudu';
