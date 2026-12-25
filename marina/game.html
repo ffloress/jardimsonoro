@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marina on Vacation</title>
+<meta name="description" content="A 3D storybook adventure with music, secrets and a kitten named Safira.">
+<link rel="canonical" href="https://jardimsonoro.com/marina/game.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marina on Vacation">
+<meta property="og:description" content="A 3D storybook adventure with music, secrets and a kitten named Safira.">
+<meta property="og:url" content="https://jardimsonoro.com/marina/game.html">
+<meta property="og:image" content="https://jardimsonoro.com/marina/game/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7cc8f2">
+<link rel="icon" href="game/icon.png">
+<link rel="preload" href="game/marina.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Marina;src:url(game/marina.woff2) format("woff2");font-display:swap}
+@font-face{font-family:MarinaJa;src:url(game/marina-ja.woff2) format("woff2");font-display:swap;unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+:root{--cream:#fffdf8;--page:#fff5e2;--cocoa:#5b3b44;--soft:#7d5c67;--coral:#e5432f;--deep:#b53224;--gold:#ffd23f;--grass:#8fce4a;--night:#2a1b4d;--ch:#e5432f}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:1.06rem/1.55 Marina,MarinaJa,"Hiragino Maru Gothic ProN",system-ui,sans-serif;color:var(--cocoa);background:var(--page);overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:4px solid #1b6fb8;outline-offset:3px;border-radius:14px}
+h2{font-size:clamp(1.9rem,5.2vw,3.3rem);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;color:var(--coral)}
+.lead{font-size:clamp(1.05rem,2vw,1.25rem);margin-top:.6rem;text-wrap:pretty}
+.head{text-align:center;padding:0 1.25rem;max-width:46rem;margin:0 auto}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;z-index:99;background:var(--cream);padding:.6rem 1rem}
+.btn{background:var(--coral);color:#fff;border-radius:99px;padding:.8rem 1.6rem;min-height:48px;box-shadow:0 5px 0 var(--deep);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+
+/* figuras animadas: --k é a escala, o resto vem da folha */
+.sp{display:block;width:calc(var(--w)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px);background-repeat:no-repeat;background-size:calc(var(--c)*var(--w)*var(--k)*1px) auto;background-position:calc(var(--x,0)*var(--w)*var(--k)*-1px) calc(var(--y,0)*var(--h)*var(--k)*-1px)}
+
+/* barra */
+.bar{position:fixed;z-index:50;inset:max(.75rem,env(safe-area-inset-top)) .75rem auto;display:flex;gap:.5rem;justify-content:flex-end;pointer-events:none}
+.bar>*{pointer-events:auto;background:var(--cream);border-radius:99px;min-height:46px;box-shadow:0 3px 10px #4a2a3a2e;display:flex;align-items:center}
+.hunt{margin-right:auto;padding:0 1rem 0 .5rem;gap:.4rem;transition:opacity .4s,transform .4s}
+.hunt[data-off]{opacity:0;transform:translateY(-70px);visibility:hidden}
+.hunt img{height:30px}
+.bar select{font:inherit;color:inherit;border:0;background:var(--cream);padding:0 .9rem;min-height:46px;border-radius:99px}
+.bar .mus{width:46px;justify-content:center}.mus svg{width:22px}.mus[aria-pressed=false] .on{display:none}.mus[aria-pressed=true] .off{display:none}
+.toast{position:fixed;z-index:60;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:min(34rem,92vw);background:var(--cocoa);color:#fff;border-radius:22px;padding:.85rem 1.4rem;text-align:center;opacity:0;transform:translateY(30px);transition:.35s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+/* abertura */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(#69bdf0,#bfe6fb 58%,#eaf7ff 74%)}
+.hero>*{position:absolute}
+.cloud{animation:drift linear infinite;left:0;will-change:transform}
+@keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(112vw)}}
+.plane{top:15%;left:0;width:clamp(90px,13vw,180px);animation:fly 26s linear infinite;animation-delay:-9s}
+@keyframes fly{from{transform:translate(110vw,20px) rotate(-3deg)}50%{transform:translate(45vw,-26px) rotate(3deg)}to{transform:translate(-20vw,14px) rotate(-3deg)}}
+.hill{left:-2%;width:104%;bottom:0;height:46%}
+.far{height:52%}
+.prop{bottom:var(--b);left:var(--l);width:var(--s)}
+.logo{z-index:3;left:6%;top:50%;translate:0 -66%;text-align:center}
+.logo h1{font-size:clamp(4.4rem,14.5vw,12.5rem);line-height:.92;letter-spacing:-.03em;color:var(--coral);position:relative;font-weight:400;white-space:nowrap}
+.logo h1 b{font-weight:400;position:relative;display:inline-block;cursor:pointer}
+.logo h1 b::before{content:attr(data-c);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.17em #fff;color:#fff;text-shadow:0 .07em 0 #5b3b4426}
+.logo h1{z-index:0;isolation:isolate}
+html[lang=ja] .logo h1{font-size:clamp(3.2rem,11vw,9.4rem)}
+.logo b.hop{animation:hop .55s}
+@keyframes hop{30%{transform:translateY(-.22em) rotate(-5deg)}65%{transform:translateY(.03em) scale(1.06,.94)}}
+.pill{display:inline-block;background:var(--gold);border:.18em solid #fff;border-radius:99px;padding:.12em .8em;font-size:clamp(1.3rem,3.2vw,2.6rem);line-height:1.35;rotate:-2.5deg;margin-top:.1em;box-shadow:0 .14em 0 #5b3b4424}
+.stores{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.6rem}
+.store{display:flex;align-items:center;gap:.7rem;background:var(--cocoa);color:#fff;text-decoration:none;border-radius:18px;padding:.55rem 1.25rem .6rem .95rem;min-height:60px;text-align:left;line-height:1.15;box-shadow:0 5px 0 #371f27;transition:transform .15s,box-shadow .15s}
+.store:hover{transform:translateY(-2px);box-shadow:0 7px 0 #371f27}.store:active{transform:translateY(4px);box-shadow:0 1px 0 #371f27}
+.store svg{width:30px;height:30px;flex:none}.store small{display:block;font-size:.8rem}.store strong{font-weight:400;font-size:1.25rem}
+.who{z-index:4;right:21%;bottom:7%;--k:1.02;padding:0}
+.saf{z-index:4;right:8%;bottom:5%;--k:.92;padding:0}
+.saf.gone{animation:blown 1.9s cubic-bezier(.5,-.1,.8,.6) forwards}
+@keyframes blown{25%{transform:translate(-20px,-10px) rotate(-14deg)}to{transform:translate(45vw,-85vh) rotate(760deg)}}
+.wind{inset:0;z-index:5;pointer-events:none;width:100%;height:100%;opacity:0}
+.wind path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:420 2400;stroke-dashoffset:420}
+.wind.on{opacity:1}.wind.on path{animation:gust 2s ease-in forwards}.wind.on path:nth-child(2){animation-delay:.18s}.wind.on path:nth-child(3){animation-delay:.32s}
+@keyframes gust{to{stroke-dashoffset:-1900}}
+@media (max-aspect-ratio:1/1){
+ .logo{left:0;right:0;top:5.4rem;translate:0 0;padding:0 1rem}
+ .logo h1{font-size:min(25vw,11.5svh)}html[lang=ja] .logo h1{font-size:min(19vw,9svh)}
+ .stores{margin-top:1.1rem}.store{padding:.45rem .9rem .5rem .7rem;min-height:54px;gap:.5rem}.store strong{font-size:1.06rem}.store svg{width:25px}
+ .who{right:38%;bottom:5%;--k:.6}.saf{right:14%;bottom:4%;--k:.56}
+ .plane{top:47%}
+}
+@media (min-width:600px) and (max-aspect-ratio:1/1){.who{--k:1.05}.saf{--k:.95}.logo h1{font-size:min(25vw,15svh)}.store strong{font-size:1.4rem}}
+@media (max-aspect-ratio:1/1) and (max-height:760px){.who{--k:.5}.saf{--k:.46}}
+@media (min-aspect-ratio:1/1) and (max-width:1250px){.who{--k:.82}.saf{--k:.74;right:5%}}
+@media (min-aspect-ratio:1/1) and (max-height:560px){.hero{min-height:330px}.logo{top:54%;translate:0 -50%}.logo h1{font-size:min(13vw,27svh)}html[lang=ja] .logo h1{font-size:min(10vw,22svh)}.pill{font-size:1.25rem}.stores{margin-top:.8rem;gap:.5rem}.store{min-height:50px;padding:.35rem .8rem .4rem .6rem}.store strong{font-size:1rem}.store svg{width:22px}.who{--k:.56;right:23%}.saf{--k:.5;right:8%}}
+
+/* gatinha escondida */
+.kit{position:absolute;padding:0;z-index:2;--k:.4;transition:transform .35s cubic-bezier(.3,1.7,.5,1),opacity .4s}
+.kit::after{content:"";position:absolute;inset:-10px}
+.kit:hover{transform:translateY(-8px)}
+.kit.got{opacity:0;transform:translateY(-90px) scale(1.4);pointer-events:none}
+
+/* livro */
+.book{position:relative;padding:6rem 0 7rem;background-color:#fff;background-image:linear-gradient(90deg,#6db5e58c 50%,transparent 50%),linear-gradient(#6db5e58c 50%,transparent 50%);background-size:92px 92px}
+.book .head{background:var(--cream);border-radius:28px;padding:1.4rem 2rem 1.6rem;width:fit-content;max-width:calc(100% - 2rem);rotate:-1deg;box-shadow:0 8px 0 #5b3b4418}
+.vol{position:relative;width:min(70rem,calc(100% - 2rem));margin:5.4rem auto 0;background:var(--ch);border-radius:26px;padding:12px;transition:background .5s;box-shadow:0 22px 40px #3a22304d}
+.tabs{position:absolute;bottom:calc(100% - 8px);left:0;right:0;display:flex;gap:.35rem;justify-content:center;pointer-events:none}
+.tabs button{pointer-events:auto;width:clamp(48px,9vw,64px);height:58px;border-radius:16px 16px 0 0;color:#fff;font-size:1.35rem;background:var(--t);transform:translateY(12px);transition:transform .25s;padding-bottom:8px}
+.tabs button[aria-selected=true]{transform:none}
+.leaf{display:grid;grid-template-columns:1.15fr 1fr;background:var(--cream);border-radius:16px;overflow:hidden;position:relative;min-height:25rem}
+.leaf::after{content:"";position:absolute;inset:0 auto 0 53.5%;width:44px;translate:-50% 0;background:linear-gradient(90deg,transparent,#5b3b442b,transparent);pointer-events:none}
+.pic{overflow:hidden;margin:14px 0 14px 14px;border-radius:12px;background:#cfe6f5;aspect-ratio:4/3}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease-out}
+.txt{padding:2rem 2.4rem 5.4rem;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.txt h3{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.15;color:var(--ch);text-wrap:balance;margin:.2rem 0 .7rem}
+.txt p{text-wrap:pretty}
+.leaf.turn .pic img{animation:pin .55s}.leaf.turn .txt>*{animation:tin .5s both}
+@keyframes pin{from{transform:scale(1.16) rotate(2deg);opacity:.2}}@keyframes tin{from{transform:translateX(26px);opacity:0}}
+.arrows{position:absolute;right:0;bottom:1.1rem;width:46.5%;display:flex;gap:.8rem;justify-content:center}
+.arrows button{width:50px;height:50px;border-radius:50%;background:var(--page);box-shadow:0 3px 0 #5b3b4430;font-size:1.3rem;color:var(--ch)}
+.k1{right:7%;bottom:calc(100% - 9px);z-index:-1;clip-path:inset(-20px -20px 0 -20px)}.vol{z-index:1}
+@media (max-width:760px){.leaf{grid-template-columns:1fr}.leaf::after{display:none}.pic{margin:12px 12px 0}.txt{padding:1.4rem 1.3rem 5.6rem;min-height:18.5rem}.arrows{width:100%}.k1{right:-2px;--k:.3}.tabs{justify-content:flex-start;left:14px}}
+
+/* caixa de brinquedos */
+.box{position:relative;padding:6.5rem 0 0;background:#ffd977}
+.box h2{color:#a82c1d}
+.box .btn{margin-top:1.3rem}
+.pen{position:relative;height:clamp(480px,64vh,640px);max-width:1500px;margin:0 auto;overflow:clip visible;clip-path:inset(-60vh 0 0);touch-action:pan-y}
+.pen button{position:absolute;left:0;top:0;padding:0;touch-action:pan-y;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
+.pen button:active{cursor:grabbing}
+.pen img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.tag{position:absolute;z-index:5;left:50%;top:1.2rem;translate:-50% 0;background:var(--cream);border-radius:99px;padding:.45rem 1.3rem;font-size:1.25rem;opacity:0;transition:opacity .2s;white-space:nowrap;pointer-events:none}
+.tag.on{opacity:1}
+.edge{height:34px;background:#c98436;border-top:8px solid #e2a052;position:relative;z-index:3}
+
+/* passeio */
+.walk{position:relative;height:420vh;background:#69bdf0}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#69bdf0,#d9f1fd 75%)}
+.sky{position:absolute;inset:0;opacity:0}.dusk{background:linear-gradient(#7a6bc9,#ff9d86 55%,#ffd9a0 78%)}
+.nite{background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 18%,#fff,transparent),radial-gradient(3px 3px at 45% 12%,#ffe9a8,transparent),radial-gradient(2px 2px at 88% 40%,#fff,transparent),radial-gradient(2px 2px at 33% 48%,#fff,transparent),radial-gradient(2px 2px at 8% 14%,#fff,transparent),linear-gradient(#1c1240,#4b2f86 80%)}
+.walk .head{position:absolute;top:5.2rem;left:0;right:0;z-index:4}
+.walk h2,.walk .lead{color:#fff;text-shadow:0 2px 0 #3c235055,0 0 18px #3c235066}
+.back,.road{position:absolute;left:0;height:100%;will-change:transform}
+.back svg{position:absolute;bottom:0;left:0;height:42%;width:6200px}
+.ground{position:absolute;left:0;right:0;bottom:0;height:19%;background:#79bd3c}
+.ground::before{content:"";position:absolute;inset:26% 0 auto;height:44%;background:#f0d9a4}
+.dark{position:absolute;inset:0;background:#24134a;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stop{position:absolute;bottom:17%;display:flex;align-items:flex-end}
+.stop>img{width:clamp(170px,30vh,300px)}
+.stop .pal{--k:clamp(.42,1,1);padding:0;margin-left:-26px;position:relative;z-index:1}
+.sign{position:absolute;bottom:102%;left:0;width:15rem;background:var(--cream);border-radius:20px;padding:.8rem 1.1rem 1rem;line-height:1.25;box-shadow:0 6px 0 #5b3b4422}
+.sign::after{content:"";position:absolute;left:3.2rem;top:calc(100% - 1px);border:12px solid transparent;border-top-color:var(--cream);border-bottom:0}
+.sign b{display:block;font-weight:400;font-size:3.3rem;line-height:1;color:var(--coral)}
+.me{position:absolute;z-index:3;left:18%;bottom:8%;--k:.72;padding:0}
+.k3{--k:.42;bottom:18%;}
+@media (max-height:560px){.me{--k:.42}.stop>img{width:110px}.sign{width:11.5rem;font-size:.9rem;padding:.5rem .9rem .6rem}.sign b{font-size:2rem}.walk .head{top:3.6rem}}
+@media (max-width:760px){.me{left:6%;--k:.5}.stop>img{width:150px}.sign{width:12.5rem;font-size:1rem}.sign b{font-size:2.6rem}}
+
+/* banda */
+.band{position:relative;padding:6.5rem 0 0;background:linear-gradient(#4b2f86,#2a1b4d 55%);color:#fff;overflow:hidden}
+.band h2{color:var(--gold)}
+.band .btn{margin-top:1.3rem}.say{min-height:2em;margin-top:.9rem;font-size:1.2rem;color:var(--gold)}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1.6vw,28px);height:clamp(300px,38vw,520px);max-width:1300px;margin:0 auto;padding:0 1rem 34px;--k:clamp(.2,.9,1)}
+.stage::before{content:"";position:absolute;left:3%;right:3%;bottom:-70px;height:180px;border-radius:50%;background:#c58be0;box-shadow:inset 0 10px 0 #e2b4f3}
+.mus1{position:relative;padding:0;display:flex;flex-direction:column;align-items:center;transition:transform .16s}
+.mus1 span:last-child{margin-top:.5rem;background:var(--c1);color:#2a1b4d;border-radius:99px;padding:.1rem .8rem;font-size:.95rem;white-space:nowrap}
+.mus1.hit{transform:translateY(-16px) scale(1.05)}
+.mus1.hit::before{content:"";position:absolute;inset:-6% -6% 12%;border-radius:50%;background:radial-gradient(closest-side,var(--c1),transparent);opacity:.75;z-index:-1}
+.mus1{z-index:1}
+.note{position:absolute;pointer-events:none;font-size:2rem;animation:up 1.1s ease-out forwards;z-index:4}
+@keyframes up{to{transform:translate(var(--dx),-150px) rotate(24deg);opacity:0}}
+.mus1{flex:none}
+.k4{left:47%;bottom:10px}
+@media (max-width:700px){.stage{padding:0 4px 30px}.mus1 span:last-child{font-size:.7rem;padding:.1rem .45rem}}
+.planet{height:76px;background:#c58be0;position:relative}
+
+/* adultos */
+.grown{position:relative;padding:6.5rem 1.25rem 7rem;background:var(--page)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2rem;max-width:72rem;margin:3rem auto 0;position:relative}
+.cards h3{font-size:1.3rem;line-height:1.2;color:var(--cocoa);margin-bottom:.4rem;text-wrap:balance}
+.cards div{border-top:6px solid var(--c1);padding-top:1.1rem}
+.cards p{color:var(--soft)}
+.k5{right:3%;top:-55px;--k:.55}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}@media (max-width:520px){.cards{grid-template-columns:1fr}}
+
+/* fim */
+.end{position:relative;background:linear-gradient(#69bdf0,#d9f1fd);padding:6.5rem 1.25rem 0;text-align:center;overflow:hidden}
+.end h2{color:#fff;text-shadow:0 3px 0 #2b6b9a80}
+.pair{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:1.4rem;margin-top:2.6rem;z-index:1;--k:.8;margin-bottom:-46px}
+.pair>*{flex:none}.pair .home{opacity:0;transform:translateY(-60vh) rotate(200deg);transition:transform 1.1s cubic-bezier(.3,1.3,.5,1),opacity .4s}.pair .home.on{opacity:1;transform:none}
+@media (max-width:700px){.pair{gap:.5rem;--k:.52}.pair img{width:72px}}
+footer{position:relative;background:#6fb236;border-radius:50% 50% 0 0/70px 70px 0 0;margin:0 -8% ;padding:5rem 14% max(2rem,env(safe-area-inset-bottom));color:#17330a;line-height:1.6}
+footer nav{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;justify-content:center}footer a{padding:.5rem 0}
+.conf{position:fixed;inset:0;z-index:70;pointer-events:none;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.cloud,.plane{animation:none}.cloud{transform:translateX(var(--rest))}.plane{transform:translate(62vw,0)}
+ .saf.gone{animation:none;visibility:hidden}.wind{display:none}.leaf.turn *{animation:none!important}.note{display:none}
+ .walk{height:auto}.view{position:relative;overflow-x:auto}.pair .home{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#book" t="skip">Skip to content</a>
+<div class="bar">
+ <div class="hunt" data-off role="status"><img src="game/safira-sleep.webp" alt=""><span><span class="n">0</span> / 5</span></div>
+ <button class="mus" aria-pressed="false" al="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/><path class="off" d="M3 3l18 18"/></svg></button>
+ <select al="lang"><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option><option value="ja">日本語</option></select>
+</div>
+
+<header class="hero">
+ <img class="cloud" src="game/nuvem.webp" alt="" style="top:9%;width:17vw;min-width:120px;animation-duration:70s;animation-delay:-20s;--rest:12vw">
+ <img class="cloud" src="game/nuvem.webp" alt="" style="top:27%;width:11vw;min-width:90px;animation-duration:95s;animation-delay:-70s;--rest:70vw">
+ <img class="cloud" src="game/nuvem.webp" alt="" style="top:4%;width:9vw;min-width:80px;animation-duration:110s;animation-delay:-55s;--rest:48vw">
+ <img class="plane" src="game/lugar-bagatelle.webp" alt="">
+ <svg class="hill far" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true"><path fill="#7ed0dc" d="M0 250h1440v230H0z"/><path fill="#b5df72" d="M0 260C220 90 420 130 640 230s480 60 800-110v360H0z"/></svg>
+ <img class="prop" src="game/lugar-marte.webp" alt="" style="--b:36%;--l:52%;--s:clamp(60px,9vw,130px)">
+ <img class="prop" src="game/lugar-montmartre.webp" alt="" style="--b:33%;--l:4%;--s:clamp(66px,9vw,135px)">
+ <img class="prop" src="game/lugar-barra.webp" alt="" style="--b:34%;--l:82%;--s:clamp(84px,14vw,215px)">
+ <svg class="hill" viewBox="0 0 1440 440" preserveAspectRatio="none" aria-hidden="true"><path fill="#8fce4a" d="M0 210c260-120 470-60 720 10s470 40 720-70v290H0z"/><path fill="#76b935" d="M0 350c300-90 560-50 800-10s440 20 640-40v140H0z"/></svg>
+ <img class="prop" src="game/lugar-bosque.webp" alt="" style="--b:22%;--l:2%;--s:clamp(80px,13vw,190px)">
+ <div class="logo">
+  <h1 class="name">Marina</h1>
+  <div><span class="pill" t="sub">on Vacation</span></div>
+  <div class="stores"></div>
+ </div>
+ <button class="who sp" data-s="marina-wave" data-d="2.97" al="poke"></button>
+ <span class="saf sp" data-s="safira-idle" data-d="2.4"></span>
+ <svg class="wind" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 620c400-60 620 60 860-60s120-240-10-190 40 190 260 90 300-160 480-220"/><path d="M-60 500c300-40 700 40 900-30s400-130 700-190"/><path d="M-60 710c500-50 800 20 1000-70s300-150 600-230"/></svg>
+</header>
+
+<main id="book">
+<section class="book">
+ <div class="head"><h2 t="bookh">A book you can play</h2><p class="lead" t="bookp">Five chapters, five vacations. Pick one.</p></div>
+ <div class="vol">
+  <button class="kit k1 sp" data-s="safira-idle" data-d="2.4" al="cat"></button>
+  <div class="tabs" role="tablist"></div>
+  <div class="leaf" role="tabpanel" id="leaf" tabindex="0">
+   <div class="pic"><img src="game/cap1.webp" alt="" width="1000" height="750" loading="lazy"></div>
+   <div class="txt"><p class="num"></p><h3></h3><p class="story"></p></div>
+   <div class="arrows"><button class="pv" al="prev">◀</button><button class="nx" al="next">▶</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="box">
+ <div class="head"><h2 t="boxh">The whole world fits in a toy box</h2><p class="lead" t="boxp">Tap a place to hear its name, or throw it around.</p><button class="btn shake" t="shake">Shake the box!</button></div>
+ <div class="pen"><div class="tag" role="status"></div></div>
+ <div class="edge"></div>
+</section>
+
+<section class="walk">
+ <div class="view">
+  <div class="sky dusk"></div><div class="sky nite"></div>
+  <div class="head"><h2 t="walkh">Come for a walk</h2><p class="lead" t="walkp">Keep scrolling: Marina walks with you.</p></div>
+  <div class="back"><svg viewBox="0 0 6200 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#a5d860" d="M0 200c300-160 600-120 900-20s600 60 900-60 700-60 1000 40 700 40 1000-60 700-60 1000 40 700 60 1400-40v300H0z"/></svg></div>
+  <div class="ground"></div>
+  <div class="dark"></div>
+  <div class="road"></div>
+  <span class="me sp" data-s="marina-walk" data-still></span>
+ </div>
+</section>
+
+<section class="band">
+ <div class="head"><h2 t="bandh">The band only needs you</h2><p class="lead" t="bandp">Tap the musicians and make up a tune.</p><button class="btn echo" t="echo">Listen and repeat</button><p class="say" role="status"></p></div>
+ <div class="stage"></div>
+ <div class="planet"></div>
+ <button class="kit k4 sp" data-s="safira-idle" data-d="2.4" al="cat"></button>
+</section>
+
+<section class="grown">
+ <div class="head"><h2 t="grownh">For the grown-ups</h2></div>
+ <div class="cards">
+  <button class="kit k5 sp" data-s="safira-sleep" data-still al="cat"></button>
+  <div style="--c1:#e5432f"><h3 t="g1h">Nothing to buy</h3><p t="g1p">No ads and no purchases, anywhere in the game.</p></div>
+  <div style="--c1:#7e57c2"><h3 t="g2h">Nothing to hand over</h3><p t="g2p">No sign-up. The game collects no data.</p></div>
+  <div style="--c1:#2f7d5b"><h3 t="g3h">No hurry, no losing</h3><p t="g3p">Try as many times as you like. It works offline too.</p></div>
+  <div style="--c1:#1f8fa6"><h3 t="g4h">Good to read aloud</h3><p t="g4p">Stories in English, Portuguese, French and Japanese.</p></div>
+ </div>
+</section>
+</main>
+
+<section class="end">
+ <h2 t="endh">Where shall we go first?</h2>
+ <div class="stores"></div>
+ <div class="pair"><img src="game/mala.webp" alt="" width="120" style="align-self:flex-end;margin-bottom:26px"><button class="sp" data-s="marina-dance" data-d="1.8" al="poke" style="padding:0"></button><span class="home sp" data-s="safira-idle" data-d="2.4"></span></div>
+ <footer><p t="made">Made by a family, as a Christmas present for a girl named Marina.</p><nav><a href="https://jardimsonoro.com">Jardim Sonoro</a><a href="policy/" t="priv">Privacy</a><a href="mailto:oi@jardimsonoro.com">oi@jardimsonoro.com</a></nav></footer>
+</section>
+<div class="toast" role="status"></div>
+
+<script>
+'use strict';
+// Quando o jogo sair, ponha aqui o endereço de cada loja: o botão "em breve" vira link sozinho.
+const STORES={play:'',apple:''};
+
+const L=['en','pt','fr','ja'],T={"title":["Marina on Vacation","Marina Está de Férias","Marina en vacances","マリーナのなつやすみ"],"desc":["A 3D storybook adventure with music, secrets and a kitten named Safira.","Um livro de aventuras em 3D, com música, segredos e uma gatinha chamada Safira.","Un livre d’aventures en 3D, avec de la musique, des secrets et un chaton nommé Safira.","音楽とひみつがいっぱい。子ねこのサフィラとめぐる、3Dの冒険絵本。"],"name":["Marina","Marina","Marina","マリーナ"],"sub":["on Vacation","Está de Férias","en vacances","のなつやすみ"],"skip":["Skip to content","Pular para o conteúdo","Aller au contenu","本文へ"],"music":["Music","Música","Musique","音楽"],"lang":["Language","Idioma","Langue","ことば"],"soon":["Coming soon to","Em breve na","Bientôt sur","もうすぐ"],"get":["Get it on","Baixe na","Disponible sur","ダウンロード"],"soonmsg":["Almost there! Marina is still packing her suitcase.","Quase lá! A Marina ainda está fechando a mala.","Presque ! Marina boucle encore sa valise.","もうすこし！マリーナは、まだ荷づくり中。"],"poke":["Marina, wave","Marina, acenar","Marina, saluer","マリーナ"],"blown":["Whoosh! The wind took Safira. She is hiding in five places on this page.","Fuuu! O vento levou a Safira. Ela se escondeu em cinco lugares desta página.","Fiouuu ! Le vent a emporté Safira. Elle se cache à cinq endroits de cette page.","ヒューッ！風がサフィラをつれていっちゃった。このページの五か所にかくれているよ。"],"hunt":["Safira found","Safira encontrada","Safira trouvée","見つけたサフィラ"],"cat":["A white kitten is hiding here","Uma gatinha branca escondida","Un chaton blanc se cache ici","白い子ねこがかくれている"],"f1":["Meow! Four more to go.","Miau! Faltam quatro.","Miaou ! Encore quatre.","ニャー！あと四つ。"],"f2":["There she is! Three more.","Achou! Faltam três.","La voilà ! Encore trois.","いた！あと三つ。"],"f3":["Sharp eyes! Two more.","Que olho bom! Faltam duas.","Quel œil ! Encore deux.","すごい！あと二つ。"],"f4":["Just one more!","Só falta uma!","Plus qu’une !","あと一つ！"],"f5":["You found Safira! Marina is so happy.","Você achou a Safira! A Marina está tão feliz.","Tu as trouvé Safira ! Marina est ravie.","サフィラが見つかった！マリーナは大よろこび。"],"bookh":["A book you can play","Um livro para jogar","Un livre à jouer","あそべる絵本"],"bookp":["Five chapters, five vacations. Pick one.","Cinco capítulos, cinco férias. Escolha um.","Cinq chapitres, cinq vacances. Choisis-en un.","五つの章、五つの休み。えらんでみてね。"],"ch":["Chapter","Capítulo","Chapitre","章"],"next":["Next page","Próxima página","Page suivante","つぎのページ"],"prev":["Previous page","Página anterior","Page précédente","まえのページ"],"c1h":["The kitten and the wind","A gatinha e o vento","Le chaton et le vent","子ねこと風"],"c1p":["The wind took Safira out for a stroll. Follow her trail through the village, the woods, the beach and the mine tunnel.","O vento levou a Safira para passear. Siga o rastro dela pela vila, pelo bosque, pela praia e pelo túnel da mina.","Le vent a emmené Safira se promener. Suis sa trace dans le village, le bois, la plage et le tunnel de la mine.","風が、サフィラをさんぽにつれていっちゃった。村、森、海辺、鉱山のトンネルへ、足あとをおいかけよう。"],"c2h":["The dream of the stars","O sonho das estrelas","Le rêve des étoiles","星たちの夢"],"c2p":["The ship has crashed on a dancing planet. Find the missing parts and wake up the Pyramid of Rhythm.","A nave caiu num planeta dançante. Encontre as peças e acorde a Pirâmide do Ritmo.","Le vaisseau est tombé sur une planète qui danse. Retrouve les pièces et réveille la Pyramide du Rythme.","宇宙船が、おどる惑星に落ちた。部品をさがして、リズムのピラミッドを起こそう。"],"c3h":["The necklace of time","O colar do tempo","Le collier du temps","時の首かざり"],"c3p":["A magic necklace takes Marina to Paris in 1906, and only the inventor Santos Dumont has an impossible idea to bring her home.","Um colar mágico leva a Marina à Paris de 1906, e só Santos Dumont tem uma ideia impossível para trazê-la de volta.","Un collier magique emmène Marina dans le Paris de 1906, et seul l’inventeur Santos-Dumont a une idée impossible pour la ramener chez elle.","ふしぎな首かざりで、1906年のパリへ。発明家サントス・デュモンの「ふかのうな思いつき」で、おうちに帰れるかな。"],"c4h":["The sea of Bahia","O mar da Bahia","La mer de Bahia","バイーアの海"],"c4p":["Six flavours of ice lolly, a swimming race in the sea and drums in the old town of Salvador.","Seis sabores de picolé, uma prova de natação no mar e tambores no Pelourinho.","Six parfums de glace, une course de natation en mer et des tambours dans la vieille ville de Salvador.","六つの味のアイス、海の水泳大会、サルヴァドールの町にひびく太鼓。"],"c5h":["The day of whispers","O dia dos cochichos","Le jour des chuchotements","ひそひそ話の日"],"c5p":["Her baby sister cries, a castle falls down and everybody in the neighbourhood is whispering. What is it that nobody will tell Marina?","A irmãzinha chora, um castelo cai e todo mundo no bairro anda cochichando. O que será que ninguém conta para a Marina?","Sa petite sœur pleure, un château s’écroule et tout le quartier chuchote. Qu’est-ce que personne ne veut dire à Marina ?","小さな妹は泣きだすし、お城はくずれるし、町じゅうがひそひそ話。みんな、マリーナに何をかくしているの？"],"boxh":["The whole world fits in a toy box","O mundo todo cabe numa caixa de brinquedos","Le monde entier tient dans un coffre à jouets","世界はまるごと、おもちゃ箱のなか"],"boxp":["Tap a place to hear its name, or throw it around.","Toque num lugar para saber o nome dele, ou jogue para o alto.","Touche un lieu pour connaître son nom, ou lance-le en l’air.","さわると場所の名前がわかるよ。なげてもいいよ。"],"shake":["Shake the box!","Chacoalhar a caixa!","Secouer le coffre !","箱をふる！"],"walkh":["Come for a walk","Vem passear","Viens te promener","おさんぽしよう"],"walkp":["Keep scrolling: Marina walks with you.","Continue rolando: a Marina anda com você.","Continue de défiler : Marina marche avec toi.","スクロールすると、マリーナがいっしょに歩くよ。"],"s1":["places in 3D","lugares em 3D","lieux en 3D","3Dの場所"],"s2":["characters and animals","personagens e bichos","personnages et animaux","人と動物"],"s3":["challenges of memory, sound and rhythm","desafios de memória, som e ritmo","défis de mémoire, de sons et de rythme","記憶と音とリズムのチャレンジ"],"s4":["original songs","músicas originais","musiques originales","オリジナル音楽"],"s5":["secrets to find","segredos para descobrir","secrets à découvrir","見つけるひみつ"],"dance":["Dance!","Dançar!","Danse !","おどって！"],"bandh":["The band only needs you","Só falta você na banda","Il ne manque que toi","バンドのメンバー募集中"],"bandp":["Tap the musicians and make up a tune.","Toque nos músicos e invente uma música.","Touche les musiciens et invente un air.","みんなにさわって、曲をつくろう。"],"echo":["Listen and repeat","Escute e repita","Écoute et répète","きいて、まねして"],"listen":["Listen…","Escute…","Écoute…","きいてね…"],"turn":["Your turn!","Sua vez!","À toi !","きみの番！"],"again":["Almost! Listen once more.","Quase! Escute de novo.","Presque ! Écoute encore.","おしい！もう一回きいてね。"],"good":["That’s it! One more note.","Isso! Mais uma nota.","Bravo ! Une note de plus.","そのとおり！もう一音。"],"win":["Bravo! The whole planet is dancing.","Bravo! O planeta inteiro está dançando.","Bravo ! Toute la planète danse.","ブラボー！星じゅうがおどってる。"],"b1":["Keyboard","Teclado","Clavier","キーボード"],"b2":["Bass","Baixo","Basse","ベース"],"b3":["Drums","Bateria","Batterie","ドラム"],"b4":["Voice","Voz","Voix","歌"],"b5":["Bells","Sinos","Clochettes","ベル"],"grownh":["For the grown-ups","Para os adultos","Pour les grands","おとなの方へ"],"g1h":["Nothing to buy","Nada para comprar","Rien à acheter","課金なし"],"g1p":["No ads and no purchases, anywhere in the game.","Sem anúncios e sem compras em nenhum lugar do jogo.","Ni publicité ni achats, nulle part dans le jeu.","広告もアイテム購入も、いっさいありません。"],"g2h":["Nothing to hand over","Nenhum dado","Aucune donnée","データは集めません"],"g2p":["No sign-up. The game collects no data.","Sem cadastro. O jogo não coleta nenhum dado.","Sans inscription. Le jeu ne collecte aucune donnée.","登録なし。ゲームはデータを集めません。"],"g3h":["No hurry, no losing","Sem pressa e sem perder","Sans hâte, sans perdre","いそがない、負けない"],"g3p":["Try as many times as you like. It works offline too.","Tente quantas vezes quiser. Funciona também sem internet.","On essaie autant qu’on veut. Et ça marche sans connexion.","何度でもやりなおせます。インターネットがなくても遊べます。"],"g4h":["Good to read aloud","Bom de ler em voz alta","À lire à voix haute","声に出して読みたい"],"g4p":["Stories in English, Portuguese, French and Japanese.","Histórias em português, inglês, francês e japonês.","Des histoires en français, anglais, portugais et japonais.","お話は、日本語、英語、フランス語、ポルトガル語。"],"endh":["Where shall we go first?","Aonde vamos primeiro?","On commence par où ?","さいしょは、どこへ行く？"],"made":["Made by a family, as a Christmas present for a girl named Marina.","Feito em família, como presente de Natal para uma menina chamada Marina.","Fait en famille, comme cadeau de Noël pour une petite fille qui s’appelle Marina.","マリーナという女の子へのクリスマスプレゼントとして、家族で作りました。"],"priv":["Privacy","Privacidade","Confidentialité","プライバシー"]},FOLHAS={"marina-wave":{"w":293,"h":380,"c":6,"n":24},"marina-dance":{"w":252,"h":401,"c":6,"n":18},"marina-walk":{"w":178,"h":351,"c":6,"n":12},"safira-idle":{"w":159,"h":213,"c":6,"n":12},"safira-walk":{"w":196,"h":169,"c":6,"n":8},"safira-sleep":{"w":179,"h":118,"c":1,"n":1},"lux-dance":{"w":186,"h":369,"c":6,"n":18},"vodisco-dance":{"w":220,"h":371,"c":6,"n":18},"danca1-dance":{"w":227,"h":384,"c":6,"n":18},"tumtum-dance":{"w":365,"h":353,"c":6,"n":18},"grave-dance":{"w":250,"h":485,"c":6,"n":18},"tito-dance":{"w":167,"h":275,"c":6,"n":18},"vovo-dance":{"w":220,"h":310,"c":6,"n":18},"santos-dance":{"w":215,"h":332,"c":6,"n":18},"milton-dance":{"w":259,"h":339,"c":6,"n":18}},PLACES={"aeroporto":["Airport","Aeroporto","Aéroport","空港"],"bagatelle":["Bagatelle","Bagatelle","Bagatelle","バガテル"],"barra":["Barra Lighthouse","Farol da Barra","Phare de Barra","バーハの灯台"],"bosque":["Whispering Woods","Bosque dos Sussurros","Bois des Murmures","ささやきの森"],"cais":["Clock Quay","Cais do Relógio","Quai de l'Horloge","時計の河岸"],"casa":["Marina's home","Casa da Marina","Chez Marina","マリーナのおうち"],"colina":["Hill of Winds","Colina dos Ventos","Colline des Vents","風の丘"],"cratera":["Landing Crater","Cratera do Pouso","Cratère de l'Atterrissage","着陸クレーター"],"dauphine":["Place Dauphine","Place Dauphine","Place Dauphine","ドフィーヌ広場"],"deserto":["Pink Desert","Deserto Rosa","Désert Rose","ピンク砂漠"],"dunas":["Itapuã Dunes","Dunas de Itapuã","Dunes d'Itapuã","イタプアンの砂丘"],"escola":["School","Escola","École","学校"],"farmacia":["Mr. Basílio's pharmacy","Farmácia do Seu Basílio","Pharmacie de Monsieur Basílio","バジリオさんの薬局"],"feira":["Funk Fair","Feira Funk","Foire Funk","ファンクいちば"],"jardim":["Garden of Giants","Jardim dos Gigantes","Jardin des Géants","巨人の庭"],"marte":["Champ de Mars","Champ de Mars","Champ de Mars","シャン・ド・マルス"],"mercado":["Mercado Modelo","Mercado Modelo","Mercado Modelo","メルカド・モデロ"],"montmartre":["Montmartre","Montmartre","Montmartre","モンマルトル"],"notredame":["Notre-Dame","Notre-Dame","Notre-Dame","ノートルダム"],"pelourinho":["Pelourinho","Pelourinho","Pelourinho","ペロウリーニョ"],"piramide":["Pyramid of Rhythm","Pirâmide do Ritmo","Pyramide du Rythme","リズムのピラミッド"],"porto":["Porto da Barra","Porto da Barra","Porto da Barra","ポルト・ダ・バーハ"],"praca":["Ipê Tree Square","Praça do Ipê","Place de l'Ipé","イペー広場"],"praia":["Seashell Beach","Praia dos Búzios","Plage des Coquillages","貝がらの浜"],"quarto":["The girls' room","Quarto das meninas","La chambre des filles","ふたりの部屋"],"rua":["Little Flowers Street","Rua das Flores Miúdas","Rue des Petites Fleurs","小花通り"],"torres":["Gallery of the Chimeras","Galeria das Quimeras","Galerie des Chimères","キマイラの回廊"],"tunel":["Old Mine Tunnel","Túnel da Velha Mina","Tunnel de la Vieille Mine","古い鉱山のトンネル"],"vila":["Windy Village","Vila Ventania","Village des Vents","かぜの村"]};
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang=0;const t=k=>T[k][lang];
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+
+// ---------- figuras: um relógio só, e apenas para quem está na tela ----------
+const onScreen=new Set(),eye=new IntersectionObserver(a=>a.forEach(q=>{if(q.isIntersecting){load(q.target);onScreen.add(q.target)}else onScreen.delete(q.target)}),{rootMargin:'250px'});
+function load(e){if(e._s!==e.dataset.s){e._s=e.dataset.s;e.style.backgroundImage=`url(game/${e._s}.webp)`}}
+function sheet(e,s,d){const f=FOLHAS[s];e.dataset.s=s;if(d)e.dataset.d=d;for(const k of ['w','h','c'])e.style.setProperty('--'+k,f[k]);if(onScreen.has(e))load(e);show(e,0)}
+function show(e,n){const f=FOLHAS[e.dataset.s];n=((n%f.n)+f.n)%f.n;if(e._n===n&&e._f===f)return;e._n=n;e._f=f;e.style.setProperty('--x',n%f.c);e.style.setProperty('--y',Math.floor(n/f.c))}
+function figure(e){sheet(e,e.dataset.s);eye.observe(e)}
+function tick(now){if(!document.hidden)for(const e of onScreen)if(!('still' in e.dataset)&&(!calm||e._go>now)){show(e,Math.floor(now/1000/e.dataset.d*FOLHAS[e.dataset.s].n))}
+ physics(now);requestAnimationFrame(tick)}
+function dance(e,s,back,d){sheet(e,s,1.8);e._go=performance.now()+3600;clearTimeout(e._t);e._t=setTimeout(()=>sheet(e,back,d),3600)}
+
+// ---------- som ----------
+let ac,out;
+function audio(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();const g=ac.createGain();g.gain.value=.7;out.connect(g).connect(ac.destination)}if(ac.state!=='running')ac.resume();return ac}
+function tone(f,type,len,vol,when=0,slide){const a=audio(),n=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(slide,n+len);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(vol,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+len);o.connect(g).connect(out);o.start(n);o.stop(n+len+.05)}
+function hiss(len,vol,f){const a=audio(),b=a.createBuffer(1,a.sampleRate*len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;const s=a.createBufferSource(),q=a.createBiquadFilter(),g=a.createGain();q.type='highpass';q.frequency.value=f;g.gain.value=vol;s.buffer=b;s.connect(q).connect(g).connect(out);s.start()}
+const SCALE=[262,294,330,392,440,523,587,659];
+const pluck=i=>{const f=SCALE[i%8];tone(f,'triangle',.5,.3);tone(f*2,'sine',.3,.1)};
+const meow=()=>{tone(720,'triangle',.16,.25,0,980);tone(960,'triangle',.3,.25,.14,560)};
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>{tone(f,'triangle',.5,.28,i*.12);tone(f*2,'sine',.5,.1,i*.12)});
+let song;$('.mus').onclick=e=>{const b=e.currentTarget;if(!song){song=new Audio('game/title.mp3');song.loop=true;song.volume=.55}
+ if(song.paused)song.play().then(()=>b.setAttribute('aria-pressed',true)).catch(()=>{});else{song.pause();b.setAttribute('aria-pressed',false)}};
+
+// ---------- recados ----------
+let toastT;function toast(k,ms=4200){const e=$('.toast');e._k=k;e.textContent=t(k);e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms)}
+function confetti(){if(calm)return;const c=el('canvas','conf');document.body.append(c);const g=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cs=['#e5432f','#ffd23f','#5fb865','#5caee8','#c58be0','#fff'];
+ const p=Array.from({length:150},(_,i)=>({x:Math.random()*W,y:-Math.random()*H*.7,v:2.5+Math.random()*3.5,a:Math.random()*7,s:6+Math.random()*8,c:cs[i%6]}));let n=0;
+ (function f(){g.clearRect(0,0,W,H);for(const q of p){q.y+=q.v;q.x+=Math.sin(q.a+=.06);g.save();g.translate(q.x,q.y);g.rotate(q.a);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);g.restore()}if(++n<330)requestAnimationFrame(f);else c.remove()})()}
+
+// ---------- lojas ----------
+const ICON={play:'<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 3.6v22.8c0 1.2 1.3 2 2.4 1.300l18.300-11.300c1-.6 1-2.200 0-2.800L8.400 2.300C7.300 1.600 6 2.400 6 3.600z" fill="#5fd38a"/></svg>',apple:'<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="2" width="16" height="26" rx="4" fill="none" stroke="#8fd0ff" stroke-width="2.600"/><path d="M13 24h4" stroke="#8fd0ff" stroke-width="2.400" stroke-linecap="round"/></svg>'};
+function stores(){for(const box of $$('.stores')){box.textContent='';for(const [k,n] of [['play','Google Play'],['apple','App Store']]){const u=STORES[k],b=el(u?'a':'button','store',`${ICON[k]}<span><small>${t(u?'get':'soon')}</small><strong>${n}</strong></span>`);if(u)b.href=u;else b.onclick=()=>{pluck(k==='play'?2:4);toast('soonmsg')};box.append(b)}}}
+
+// ---------- abertura ----------
+const who=$('.who'),saf=$('.saf');
+who.onclick=()=>{fanfare();dance(who,'marina-dance','marina-wave',2.97)};
+let blown=false;function blow(){if(blown)return;blown=true;$('.wind').classList.add('on');setTimeout(()=>saf.classList.add('gone'),calm?0:450);setTimeout(()=>$('.wind').classList.remove('on'),2500);setTimeout(()=>{toast('blown',6500);$('.hunt').removeAttribute('data-off')},calm?200:1900)}
+setTimeout(blow,3200);addEventListener('scroll',()=>scrollY>innerHeight*.4&&blow(),{passive:true});
+
+// ---------- cadê a Safira? ----------
+let found=0;function hide(k){k.addEventListener('click',e=>{e.stopPropagation();if(k.classList.contains('got'))return;blow();k.classList.add('got');k.disabled=true;meow();found++;$('.hunt .n').textContent=found;setTimeout(()=>toast('f'+found,found>4?6000:2800),found===1?300:0);if(found===5){setTimeout(fanfare,350);confetti();$('.home').classList.add('on')}})}
+
+// ---------- livro ----------
+const COR=['#d63f2d','#7e57c2','#2f7d5b','#197d92','#b8620f'];let page=0;
+const tabs=$('.tabs');COR.forEach((c,i)=>{const b=el('button','',i+1);b.style.setProperty('--t',c);b.setAttribute('role','tab');b.setAttribute('aria-controls','leaf');b.onclick=()=>turn(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){turn(page+d);tabs.children[page].focus()}};tabs.append(b)});
+function write(){$('.vol').style.setProperty('--ch',COR[page]);$('.num').textContent=lang===3?`第${page+1}章`:`${t('ch')} ${page+1}`;$('.txt h3').textContent=t(`c${page+1}h`);$('.story').textContent=t(`c${page+1}p`);$('.pic img').src=`game/cap${page+1}.webp`;$('.pic img').alt=t(`c${page+1}h`);[...tabs.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===page);b.tabIndex=i===page?0:-1;b.setAttribute('aria-label',`${t('ch')} ${i+1}: ${t(`c${i+1}h`)}`)})}
+function turn(i){page=(i+5)%5;write();const l=$('.leaf');l.classList.remove('turn');void l.offsetWidth;l.classList.add('turn');pluck(page)}
+$('.pv').onclick=()=>turn(page-1);$('.nx').onclick=()=>turn(page+1);
+{let x0,y0;const l=$('.leaf');l.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});l.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))turn(page+(dx<0?1:-1))});
+ if(!calm)$('.pic').onpointermove=e=>{const r=e.currentTarget.getBoundingClientRect();$('.pic img').style.transform=`scale(1.06) translate(${((e.clientX-r.left)/r.width-.5)*-2.5}%,${((e.clientY-r.top)/r.height-.5)*-2.5}%)`};$('.pic').onpointerleave=()=>$('.pic img').style.transform=''}
+
+// ---------- caixa de brinquedos ----------
+const pen=$('.pen'),toys=[];let penOn=false,tagT,PW=0,PH=0,last=0,still=0;
+Object.keys(PLACES).forEach((k,i)=>{const b=el('button');b.innerHTML=`<img src="game/lugar-${k}.webp" alt="" loading="lazy">`;pen.append(b);const o={b,k,i,x:0,y:0,vx:0,vy:0,a:0,va:0};toys.push(o);
+ let sx,sy,moved,px,py,pt;
+ b.onpointerdown=e=>{o.held=true;moved=false;sx=px=e.clientX;sy=py=e.clientY;pt=e.timeStamp;b.setPointerCapture(e.pointerId);still=0};
+ b.onpointermove=e=>{if(!o.held)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)moved=true;const dt=Math.max(8,e.timeStamp-pt);o.x+=e.clientX-px;o.y+=e.clientY-py;o.vx=(e.clientX-px)/dt*16;o.vy=(e.clientY-py)/dt*16;px=e.clientX;py=e.clientY;pt=e.timeStamp};
+ b.onpointerup=b.onpointercancel=()=>{o.held=false;still=0};
+ b.onclick=()=>{if(moved)return;name(o);pluck(i);o.vy=-13;o.va=(Math.random()-.5)*8;still=0}});
+const kt=el('button','kit sp');kt.dataset.s='safira-idle';kt.dataset.d=2.4;kt.setAttribute('al','cat');kt.style.cssText='z-index:0;--k:.44;top:auto;bottom:0;left:61%';pen.append(kt);
+function name(o){const g=$('.tag');g._o=o;g.textContent=PLACES[o.k][lang];g.classList.add('on');clearTimeout(tagT);tagT=setTimeout(()=>g.classList.remove('on'),2400)}
+function fit(){PW=pen.clientWidth;PH=pen.clientHeight;const s=Math.max(62,Math.min(132,Math.sqrt(PW*PH*.62/28)));toys.forEach((o,i)=>{const was=o.r;o.r=s*.44;o.b.style.width=o.b.style.height=s+'px';if(!was){o.x=o.r+Math.random()*(PW-2*o.r);o.y=-i*s*.45-s}o.x=Math.min(PW-o.r,Math.max(o.r,o.x))});still=0;if(calm){let n=0;for(let i=0;i<900;i++)step();draw()}}
+function step(){for(const o of toys)if(!o.held){o.vy+=.62;o.vx*=.992;o.x+=o.vx;o.y+=o.vy;o.a+=o.va;o.va*=.95}
+ for(let n=0;n<4;n++){for(let i=0;i<toys.length;i++)for(let j=i+1;j<toys.length;j++){const a=toys[i],b=toys[j],dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,d=Math.hypot(dx,dy)||1;if(d<m){const ux=dx/d,uy=dy/d,p=(m-d)/2;if(!a.held){a.x-=ux*p;a.y-=uy*p}if(!b.held){b.x+=ux*p;b.y+=uy*p}const v=(b.vx-a.vx)*ux+(b.vy-a.vy)*uy;if(v<0){const q=v*.62;if(!a.held){a.vx+=ux*q;a.vy+=uy*q}if(!b.held){b.vx-=ux*q;b.vy-=uy*q}}}}
+  for(const o of toys){if(o.x<o.r){o.x=o.r;o.vx=Math.abs(o.vx)*.5}if(o.x>PW-o.r){o.x=PW-o.r;o.vx=-Math.abs(o.vx)*.5}if(o.y>PH-o.r){o.y=PH-o.r;o.vy=-Math.abs(o.vy)*.32;o.vx*=.93}}}
+ let e=0;for(const o of toys){e=Math.max(e,Math.abs(o.vx)+Math.abs(o.vy));o.a+=(0-o.a)*.06}return e}
+function draw(){for(const o of toys)o.b.style.transform=`translate(${o.x-o.r/.88}px,${o.y-o.r/.88}px) rotate(${o.a+o.vx*1.500}deg)`}
+function physics(now){if(!penOn||still>90)return;const n=Math.min(3,Math.round((now-last)/16.7)||1);last=now;let e=0;for(let i=0;i<n;i++)e=step();still=e<1.6?still+1:0;draw()}
+new IntersectionObserver(a=>{penOn=a[0].isIntersecting;last=performance.now()}).observe(pen);
+$('.shake').onclick=()=>{[0,2,4].forEach((n,i)=>setTimeout(()=>pluck(n),i*70));toys.forEach(o=>{o.vy=-14-Math.random()*13;o.vx=(Math.random()-.5)*26;o.va=(Math.random()-.5)*16});still=0;if(calm){for(let i=0;i<900;i++)step();draw()}};
+
+// ---------- passeio ----------
+const STOPS=[['vila','tito','31','s1'],['bagatelle','santos','100+','s2'],['piramide','vovo','26','s3'],['pelourinho','milton','44','s4'],['tunel',null,'50','s5']],road=$('.road');
+STOPS.forEach(([p,c,n,k],i)=>{const s=el('div','stop',`<div class="sign"><b>${n}</b><span t="${k}"></span></div><img src="game/lugar-${p}.webp" alt="" loading="lazy">`);if(c){const b=el('button','pal sp');b.dataset.s=c+'-dance';b.dataset.still='';b.setAttribute('al','dance');b.onclick=()=>{pluck(i);pluck(i+2);delete b.dataset.still;b.dataset.d=1.8;b._go=performance.now()+3600;clearTimeout(b._t);b._t=setTimeout(()=>b.dataset.still='',3600)};s.append(b)}road.append(s)});
+const kw=el('button','kit k3 sp');kw.dataset.s='safira-idle';kw.dataset.d=2.4;kw.setAttribute('al','cat');road.append(kw);
+const me=$('.me');let gap=0,span=0;
+function lay(){const w=innerWidth;gap=Math.max(360,Math.min(760,w*.62));span=gap*4;[...road.querySelectorAll('.stop')].forEach((s,i)=>s.style.left=(w*(w<760?.42:.46)+i*gap)+'px');kw.style.left=(w*.5+gap*2.56)+'px';if(calm)road.style.width=w+span+'px';stroll()}
+function stroll(){if(calm)return;const r=$('.walk').getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),x=p*span;if(r.top>innerHeight||r.bottom<0)return;road.style.transform=`translate3d(${-x}px,0,0)`;$('.back').style.transform=`translate3d(${-x*.35}px,0,0)`;show(me,Math.floor(x/17));
+ $('.dusk').style.opacity=Math.min(1,Math.max(0,(p-.3)/.25));$('.nite').style.opacity=Math.min(1,Math.max(0,(p-.62)/.25));$('.dark').style.opacity=Math.max(0,p-.62)*.95;const h=$('.walk .head');h.style.opacity=Math.max(0,1-p*7);h.style.visibility=p>.15?'hidden':''}
+addEventListener('scroll',stroll,{passive:true});
+
+// ---------- banda ----------
+const BAND=[['danca1','b1','#ffd23f',i=>{for(const f of [392,494,587])tone(f,'triangle',.6,.16)}],['grave','b2','#ff9f5a',()=>{tone(98,'sawtooth',.45,.2);tone(98,'sine',.6,.5);tone(196,'triangle',.3,.2)}],['tumtum','b3','#7fe3c4',()=>{tone(150,'sine',.28,.8,0,48);hiss(.16,.35,3500)}],['vodisco','b4','#ff9fd6',()=>{tone(587,'sine',.55,.3,0,784);tone(1174,'sine',.4,.07,0,1568)}],['lux','b5','#a9c8ff',()=>{tone(1175,'sine',1,.26);tone(2350,'sine',.6,.08);tone(3525,'sine',.3,.04)}]];
+const stage=$('.stage'),mus=BAND.map(([s,k,c,play],i)=>{const b=el('button','mus1',`<span class="sp" data-s="${s}-dance" data-d="1.8"></span><span t="${k}"></span>`);b.style.setProperty('--c1',c);b.hit=()=>{play();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),260);const n=el('span','note','♪');n.style.cssText=`left:${30+Math.random()*40}%;top:4%;color:${c};--dx:${Math.random()*80-40}px`;b.append(n);setTimeout(()=>n.remove(),1100)};b.onclick=()=>{b.hit();heard(i)};stage.append(b);return b});
+let seq=null,at=0,busy=false,sayK='';const say=k=>{sayK=k;$('.say').textContent=k?t(k):''},wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function sing(){busy=true;say('listen');await wait(750);for(const i of seq){mus[i].hit();await wait(620)}busy=false;at=0;say('turn')}
+const more=()=>{let n;do n=Math.floor(Math.random()*5);while(n===seq[seq.length-1]);seq.push(n)};
+$('.echo').onclick=()=>{if(busy)return;audio();seq=[];more();more();sing()};
+async function heard(i){if(!seq||busy)return;if(i!==seq[at]){busy=true;say('again');await wait(1100);return sing()}if(++at<seq.length)return;busy=true;await wait(450);if(seq.length>=5){say('win');seq=null;busy=false;fanfare();confetti();return}say('good');await wait(900);more();sing()}
+function size(){const w=Math.min(1300,document.documentElement.clientWidth)-(innerWidth>700?32:12),sum=BAND.reduce((a,b)=>a+FOLHAS[b[0]+'-dance'].w,0);stage.style.setProperty('--k',Math.min(.92,(w-8)/(sum+(innerWidth>700?120:0))));$$('.pal').forEach(p=>p.style.setProperty('--k',innerWidth<760||innerHeight<560?.42:Math.min(.8,innerHeight/1150)))}
+
+// ---------- língua ----------
+function speak(i){lang=i;document.documentElement.lang=['en','pt-BR','fr','ja'][i];document.title=t('title');$('meta[name=description]').content=t('desc');$$('[t]').forEach(e=>e.textContent=t(e.getAttribute('t')));$$('[al]').forEach(e=>e.setAttribute('aria-label',t(e.getAttribute('al'))));
+ const h=$('.name');h.textContent='';h.setAttribute('aria-label',t('name'));[...t('name')].forEach((c,n)=>{const b=el('b');b.textContent=b.dataset.c=c;b.setAttribute('aria-hidden',true);b.onclick=()=>{pluck(n);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')};h.append(b)});
+ toys.forEach(o=>o.b.setAttribute('aria-label',PLACES[o.k][i]));if($('.tag')._o)$('.tag').textContent=PLACES[$('.tag')._o.k][i];if($('.toast')._k)$('.toast').textContent=t($('.toast')._k);say(sayK);stores();write();$('.bar select').value=L[i]}
+$('.bar select').onchange=e=>{const i=L.indexOf(e.target.value);speak(i);const u=new URL(location);u.searchParams.set('lang',L[i]);history.replaceState(null,'',u)};
+const pick=[new URLSearchParams(location.search).get('lang'),...navigator.languages||[]].filter(Boolean).map(s=>L.indexOf(s.slice(0,2).toLowerCase())).find(i=>i>=0);
+$$('.sp').forEach(figure);$$('.kit').forEach(hide);speak(pick||0);size();lay();fit();
+addEventListener('resize',()=>{size();lay();fit()});requestAnimationFrame(tick);
+</script>
+</body>
+</html>
